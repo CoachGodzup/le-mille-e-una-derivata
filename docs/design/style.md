@@ -121,6 +121,16 @@ Ogni stanza ha **quattro meccanismi**, ciascuno composto da:
 
 I pulsanti hanno un target minimo di 44×44 px. La scena è decorativa (`aria-hidden`): ogni azione passa dai pulsanti.
 
+**Button states (since 26 December 2026).** Touch screens have no `:hover`, so the appearance must tell at once whether a button can be tapped:
+
+| State           | Frame                       | Cue                                  |
+| --------------- | --------------------------- | ------------------------------------ |
+| To reawaken     | `--theme-button` (wood)     | accent `›` + «Tocca · {rule}»        |
+| Reawakened      | `--theme-button` (wood)     | inner `--theme-accent` line + «★ on» |
+| Locked (`exit`) | `--theme-button-off` (grey) | `disabled`, no arrow                 |
+
+Grey is reserved for the locked exit, so open mechanisms no longer look disabled on a phone. The «Tocca · {rule}» status replaces «spento · {rule}» in `it.json` and «Tap · {rule}» replaces «off · {rule}» in `en.json`.
+
 ### 3.1 Stati del meccanismo
 
 Corte delle Meridiane:
