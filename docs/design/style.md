@@ -125,11 +125,11 @@ I pulsanti hanno un target minimo di 44×44 px. La scena è decorativa (`aria-hi
 
 | State           | Frame                       | Cue                                  |
 | --------------- | --------------------------- | ------------------------------------ |
-| To reawaken     | `--theme-button` (wood)     | accent `›` + «Tocca · {rule}»        |
+| To reawaken     | `--theme-button` (wood)     | accent `›`, status shows `{rule}`    |
 | Reawakened      | `--theme-button` (wood)     | inner `--theme-accent` line + «★ on» |
-| Locked (`exit`) | `--theme-button-off` (grey) | `disabled`, no arrow                 |
+| Locked (`exit`) | `--theme-button-off` (grey) | `disabled`, «bloccato · …», no arrow |
 
-Grey is reserved for the locked exit, so open mechanisms no longer look disabled on a phone. The «Tocca · {rule}» status replaces «spento · {rule}» in `it.json` and «Tap · {rule}» replaces «off · {rule}» in `en.json`.
+Grey and the word «bloccato» («locked») are reserved for the locked exit, so open mechanisms no longer look disabled on a phone. Their status shows the rule alone, with no «spento» or «Tocca» (nor the English counterparts).
 
 ### 3.1 Stati del meccanismo
 
