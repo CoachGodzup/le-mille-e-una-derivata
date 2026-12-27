@@ -49,6 +49,12 @@ hiding it is in `game/ui/loader.ts`.
 - **The other language** (19 KB compressed): texts are read synchronously
   everywhere, even while modules load.
 
+The plates of the book and of the passages are **WebP** (`cwebp -q 75 -m 6
+-sharp_yuv`, 27 December 2026): 3.0 MB instead of 4.9 as JPEG, the cover 112 KB
+instead of 289, with no visible difference. The prologue now downloads 900 KB
+instead of 1212 and its LCP went from 3.6 s to 3.0. A new plate goes in as WebP
+with the same settings.
+
 Vite minifies JS and CSS during the build and GitHub Pages compresses them with
 gzip: there is nothing to add.
 

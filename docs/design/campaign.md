@@ -26,7 +26,7 @@ Le derivate si riordinano per temi e **la catena va alla fine**. L'ordine delle 
 
 Fatto il 10 dicembre 2026: torre, specchi, Hammam e osservatorio (esercizi nella sezione 4) e la **Cucina delle Spezie** (`cucina`, capitolo III, tarda mattina), disegnata dall'11 dicembre (`game/rooms/kitchen.ts`). Per scelta dell'utente la cucina sta **fra le fontane e il bazar** (avevo proposto di metterla prima delle fontane). Perché le potenze negative arrivino comunque solo in cucina, le fontane hanno perso le loro: `channels`, `grand` e il segreto usano ora potenze frazionarie e radicali (sezione 4). La derivata di √x resta 1/(2√x), scritta come frazione. Gli id: `c1` fontane, `c2` cucina, `c8` la Camera; la campagna è passata a `gioco-3`: i salvataggi ripartono.
 
-La tavola del passaggio della cucina è la 5 di Dulac, la cucina della storia del pescatore e del genio (`game/assets/tavole/cucina.jpg`). Restano: la Madrasa, poi il pannello docente; porte delle stanze extra e bottino.
+La tavola del passaggio della cucina è la 5 di Dulac, la cucina della storia del pescatore e del genio (`game/assets/tavole/cucina.webp`). Restano: la Madrasa, poi il pannello docente; porte delle stanze extra e bottino.
 
 **Stanze extra e bottino.**
 
