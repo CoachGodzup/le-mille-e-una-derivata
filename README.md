@@ -103,7 +103,7 @@ make stop   # spegne tutto
 - **Elisabetta Repossi**: idea, storia, game design, aspetti didattici.
 - **Matteo Garza**: game design, direzione artistica, programmazione.
 
-Realizzato con l'utilizzo di AI: Claude Code e OpenCode (DeepSeek v4 1015 Flash).
+Realizzato con l'utilizzo di AI: Claude Code e OpenCode (DeepSeek v4 1015 Flash) per lo sviluppo, Suno per la musica di gritz16, ChatGPT per rielaborare una foto nel prologo.
 
 Gli autori degli asset esterni (tavole, musica, grafica) sono in `game/CREDITS.md`.
 
