@@ -47,10 +47,22 @@ Vite copies them to the root of `dist/`:
 
 `game/index.html` also has a `<noscript>` summary in Italian and English for readers and crawlers that do not execute JavaScript; it is real fallback content, not hidden text.
 
+## Per-chapter social cards
+
+Every room in `content/campaign.json` has a 1200×630 card in `game/public/social/<slug>.jpg`:
+
+- the first chapter, `corte`, uses Edmund Dulac's illustration `game/assets/tavole/corte.jpg`;
+- every other chapter uses a screenshot of the lit room background, captured at 1200×630 from `?stanza=<slug>&anteprima` with every layer on and the interface hidden;
+- the card adds the brand, the room eyebrow from `campaign.json` (chapter number and hour, or secret room), the room name in IM Fell English and the tagline “Escape room sulle derivate · Nel browser, gratis”.
+
+The static share pages in `game/public/stanza/<slug>/index.html` give social crawlers, which do not execute JavaScript, the chapter title, the description from `meta.chapterTitle` / `meta.chapterDescription`, and the card image. They are `noindex, follow`, keep the root canonical, set `og:url` to the chapter URL and redirect to `../../?stanza=<slug>` with both `meta refresh` and `location.replace`, with a visible fallback link. To share a card on platforms that do not run JavaScript, share `/palazzo_derivate/stanza/<slug>/` rather than `/?stanza=<slug>`.
+
+When a chapter opens in the game, `game/social.ts` updates the live title, description and image tags (`meta.chapterTitle`, `meta.chapterDescription`, `meta.chapterImageAlt` in the catalogs) for crawlers that do execute the page. The English live tags use the localized chapter name and hour; the static share pages and cards are Italian.
+
 ## Generative engine optimization (GEO)
 
 GEO relies on facts that are reachable without JavaScript and easy to quote: the meta description and JSON-LD name the genre (educational escape room), the subject (derivatives), the chapter count, the languages, the free browser access and the no-game-over rule. When a fact changes (chapters, languages, rules), update `meta` in both catalogs, the static head fallback and the JSON-LD together.
 
 ## Checks
 
-`tests/seo.test.ts` verifies titles and descriptions against the catalogs, canonical and hreflang links, Open Graph and Twitter tags, the JSON-LD graph and its `@id` references, the JPEG dimensions of the social card, `robots.txt`, `sitemap.xml` and the chapter count in both descriptions. `tests/i18n.test.ts` verifies that the `meta.*` keys exist in both catalogs.
+`tests/seo.test.ts` verifies titles and descriptions against the catalogs, canonical and hreflang links, Open Graph and Twitter tags, the JSON-LD graph and its `@id` references, the JPEG dimensions of the social card, `robots.txt`, `sitemap.xml`, the chapter count in both descriptions, and every per-chapter card and share page (image size, title, description, image alt, canonical, noindex and redirect). `tests/i18n.test.ts` verifies that the `meta.*` keys exist in both catalogs.

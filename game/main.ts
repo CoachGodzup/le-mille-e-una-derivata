@@ -15,6 +15,7 @@ import { openGame, withScene, type Game, type Opening } from "./game";
 import { palaceApi } from "./network/client";
 import { initPreview, isPreview } from "./preview/preview";
 import { loadScene } from "./rooms";
+import { updateSocialCard } from "./social";
 import { preloadCover, prologueRequested, showPrologue } from "./story/prologue";
 import { mountAudioControls } from "./ui/audio-controls";
 import { mountCompletion } from "./ui/completion";
@@ -39,6 +40,7 @@ async function start(): Promise<void> {
   const verifier = createVerifier(palaceApi);
   const passage = createPassage(game);
   document.title = `${game.campaign.title} · ${game.room.name}`;
+  if (!game.inLoggia) updateSocialCard(game.room);
 
   mountStage(game, passage.replay);
   // Behind the prologue the room is not visible: it is drawn after the pictures of the book.

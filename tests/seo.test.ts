@@ -214,6 +214,51 @@ describe("published static files", () => {
   });
 });
 
+describe("per-chapter social cards", () => {
+  const fill = (template: string, name: string, hour: string): string =>
+    template.replace("{name}", name).replace("{hour}", hour);
+
+  it.each(campaign.rooms.map((room) => [room.slug, room] as const))(
+    "has a 1200×630 card and a share page for %s",
+    (slug, room) => {
+      const imagePath = `game/public/social/${slug}.jpg`;
+      expect(exists(imagePath), imagePath).toBe(true);
+      const image = readFileSync(new URL(`../${imagePath}`, import.meta.url));
+      expect(jpegSize(image)).toEqual({ width: 1200, height: 630 });
+
+      const title = fill(itMeta.chapterTitle, room.name, room.hour);
+      const description = fill(itMeta.chapterDescription, room.name, room.hour);
+      const imageAlt = fill(itMeta.chapterImageAlt, room.name, room.hour);
+      const page = read(`game/public/stanza/${slug}/index.html`);
+      expect(page).toContain(`<title>${title}</title>`);
+      expect(page).toContain(`content="${description}"`);
+      expect(page).toContain(`content="${SITE}social/${slug}.jpg"`);
+      expect(page).toContain(`content="${imageAlt}"`);
+      expect(page).toContain(`<link rel="canonical" href="${SITE}" />`);
+      expect(page).toContain('name="robots" content="noindex, follow"');
+      expect(page).toContain(`content="0; url=../../?stanza=${slug}"`);
+      expect(page).toContain(`location.replace("../../?stanza=${slug}")`);
+      expect(page).toContain(`href="../../?stanza=${slug}"`);
+    },
+  );
+
+  it("uses a Dulac illustration for the first chapter and screenshots for the rest", () => {
+    const first = campaign.rooms[0]!;
+    expect(first.slug).toBe("corte");
+    const otherCards = campaign.rooms
+      .slice(1)
+      .map((room) =>
+        readFileSync(new URL(`../game/public/social/${room.slug}.jpg`, import.meta.url)),
+      );
+    expect(otherCards.length).toBeGreaterThan(1);
+    const firstCard = readFileSync(
+      new URL(`../game/public/social/${first.slug}.jpg`, import.meta.url),
+    );
+    expect(firstCard.equals(otherCards[0]!)).toBe(false);
+    for (const card of otherCards) expect(card.equals(firstCard)).toBe(false);
+  });
+});
+
 describe("descriptions match the content", () => {
   it("mention the game's nine chapters, not eight any more", () => {
     const chapters = (campaign.rooms as { secret?: boolean }[]).filter((room) => !room.secret);

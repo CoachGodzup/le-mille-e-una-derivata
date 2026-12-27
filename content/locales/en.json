@@ -48,7 +48,10 @@
   "meta": {
     "title": "The Thousand and One Derivatives — derivative escape room",
     "description": "A free browser educational escape room: solve derivative puzzles across nine chapters inspired by the Arabian Nights. In Italian and English, with no game over.",
-    "imageAlt": "Cover of The Thousand and One Derivatives: an Arabian Nights palace glowing gold"
+    "imageAlt": "Cover of The Thousand and One Derivatives: an Arabian Nights palace glowing gold",
+    "chapterTitle": "{name} · The Thousand and One Derivatives",
+    "chapterDescription": "{name} ({hour}): solve derivative puzzles in a palace frozen in time. A free educational escape room, in Italian and English.",
+    "chapterImageAlt": "The room “{name}” from The Thousand and One Derivatives"
   },
   "languageSwitch": {
     "legend": "Lingua · Language",
