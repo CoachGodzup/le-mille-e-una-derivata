@@ -5,8 +5,8 @@
 import { gameAudio } from "../audio/engine";
 import { afterLoggia, afterPassage } from "../campaign/navigation";
 import { sessionSettings } from "../config/session";
-import { openDuel } from "../duel/duel";
 import { sealWon } from "../duel/record";
+import { startDuel } from "../duel/start";
 import type { Game } from "../game";
 import { markRoundCompleted } from "../progress/rounds";
 import { linesFor } from "../story/lines";
@@ -90,7 +90,7 @@ export function createPassage(game: Game): Passage {
      * duello spento dal docente la loggia si attraversa.
      */
     enterLoggia() {
-      if (sessionSettings().duel.enabled) openDuel({ onDone: leaveLoggia });
+      if (sessionSettings().duel.enabled) void startDuel({ onDone: leaveLoggia });
       else leaveLoggia();
     },
     leaveLoggia,

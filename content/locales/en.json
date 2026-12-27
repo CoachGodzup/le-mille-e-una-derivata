@@ -29,6 +29,11 @@
     "engineOffline": "The symbolic engine is not responding. Check that the FastAPI server is running and try again.",
     "verifyUnavailable": "Checking is not available right now."
   },
+  "loader": {
+    "loading": "Loading",
+    "late": "The book is slow to open: check your connection.",
+    "reload": "Reload the page"
+  },
   "localVerify": {
     "empty": "Write a derivative before checking.",
     "syntax": "The syntax is incomplete: check brackets, operators and powers.",

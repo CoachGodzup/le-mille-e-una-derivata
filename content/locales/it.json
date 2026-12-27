@@ -29,6 +29,11 @@
     "engineOffline": "Il motore simbolico non risponde. Verifica che il server FastAPI sia attivo e riprova.",
     "verifyUnavailable": "La verifica non è disponibile in questo momento."
   },
+  "loader": {
+    "loading": "Caricamento",
+    "late": "Il libro fatica ad aprirsi: controlla la connessione.",
+    "reload": "Ricarica la pagina"
+  },
   "localVerify": {
     "empty": "Scrivi una derivata prima di verificare.",
     "syntax": "La sintassi non è completa: controlla parentesi, operatori e potenze.",

@@ -9,22 +9,29 @@ import { nextRoomLabel } from "./completion";
 import { renderInscription } from "./notebook";
 
 export function mountStage(game: Game, onPassage: () => void): void {
-  const { room, scene } = game;
+  const { room } = game;
   document.documentElement.dataset.theme = room.theme;
   byId("room-stage").dataset.scene = room.scene;
   byId("room-intro").textContent = quote(room.intro);
-  mountScene(byId("scene"), scene);
-  const frame = (): void => {
-    const row = byId("device-row");
-    const hud = byId("hud");
-    frameScene(byId("scene"), scene, {
-      top: hud.offsetTop + hud.offsetHeight,
-      bottom: byId("room-stage").clientHeight - row.offsetTop,
-    });
-  };
-  const observer = new ResizeObserver(frame);
+  const observer = new ResizeObserver(() => frameStage(game));
   for (const id of ["room-stage", "hud", "device-row"]) observer.observe(byId(id));
   mountPassageButton(game, onPassage);
+}
+
+/** Draws the room, whose pictures download from here on: behind the prologue it can wait. */
+export function drawStage(game: Game): void {
+  mountScene(byId("scene"), game.scene);
+  frameStage(game);
+  renderStage(game);
+}
+
+function frameStage({ scene }: Game): void {
+  const row = byId("device-row");
+  const hud = byId("hud");
+  frameScene(byId("scene"), scene, {
+    top: hud.offsetTop + hud.offsetHeight,
+    bottom: byId("room-stage").clientHeight - row.offsetTop,
+  });
 }
 
 /**

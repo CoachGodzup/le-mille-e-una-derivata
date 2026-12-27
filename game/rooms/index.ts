@@ -1,34 +1,27 @@
 import { mainMechanisms } from "../campaign/campaign";
 import type { Room } from "../campaign/types";
 import type { SceneDefinition } from "../scene/scene";
-import { BAZAAR } from "./bazaar";
-import { COURT } from "./court";
-import { FOUNTAINS } from "./fountains";
-import { HAMMAM } from "./hammam";
-import { KITCHEN } from "./kitchen";
-import { MADRASA } from "./madrasa";
-import { MIRRORS } from "./mirrors";
-import { OBSERVATORY } from "./observatory";
 import { plainScene } from "./plain";
-import { TIME } from "./time";
-import { TOWER } from "./tower";
-import { TREASURE } from "./treasure";
 
-/** Le sale illustrate, per il campo `scene` di `campaign.json`. */
-const SCENES: Record<string, SceneDefinition> = {
-  court: COURT,
-  kitchen: KITCHEN,
-  fountains: FOUNTAINS,
-  tower: TOWER,
-  treasure: TREASURE,
-  madrasa: MADRASA,
-  bazaar: BAZAAR,
-  hammam: HAMMAM,
-  observatory: OBSERVATORY,
-  mirrors: MIRRORS,
-  time: TIME,
+/**
+ * The illustrated rooms, by the `scene` field of `campaign.json`. A page shows
+ * one room, so each room is loaded on its own.
+ */
+const SCENES: Record<string, () => Promise<SceneDefinition>> = {
+  court: async () => (await import("./court")).COURT,
+  kitchen: async () => (await import("./kitchen")).KITCHEN,
+  fountains: async () => (await import("./fountains")).FOUNTAINS,
+  tower: async () => (await import("./tower")).TOWER,
+  treasure: async () => (await import("./treasure")).TREASURE,
+  madrasa: async () => (await import("./madrasa")).MADRASA,
+  bazaar: async () => (await import("./bazaar")).BAZAAR,
+  hammam: async () => (await import("./hammam")).HAMMAM,
+  observatory: async () => (await import("./observatory")).OBSERVATORY,
+  mirrors: async () => (await import("./mirrors")).MIRRORS,
+  time: async () => (await import("./time")).TIME,
 };
 
-/** La scena di una sala; senza illustrazione si usa la schermata semplice. */
-export const sceneFor = (room: Room): SceneDefinition =>
-  SCENES[room.scene] ?? plainScene(mainMechanisms(room).map((mechanism) => mechanism.icon));
+/** The scene of a room; without an illustration, the plain screen. */
+export const loadScene = async (room: Room): Promise<SceneDefinition> =>
+  (await SCENES[room.scene]?.()) ??
+  plainScene(mainMechanisms(room).map((mechanism) => mechanism.icon));

@@ -3,6 +3,7 @@ import type { MathfieldElement } from "mathlive";
 import { byId } from "../../shared/dom";
 import { t } from "../../shared/i18n";
 import { mountKeyboard, readAnswer } from "../../shared/keyboard";
+import { lazy } from "../../shared/lazy";
 import { gameAudio } from "../audio/engine";
 import type { Mechanism } from "../campaign/types";
 import type { Game } from "../game";
@@ -11,6 +12,7 @@ import { showTangentLesson, tangentLessonSeen } from "../story/tangent";
 import type { AnswerVerifier } from "../verification/verifier";
 import { clearFeedback, shakeAnswer, showFeedback } from "./feedback";
 import { keepFormulaFitted } from "./formula";
+import { withLoader } from "./loader";
 
 const MAX_DIFFICULTY = 3;
 /** Quanto resta aperto il dialogo dopo una risposta giusta. */
@@ -46,6 +48,23 @@ export function mountPuzzle(
   let active: Mechanism | null = null;
   let verifying = false;
 
+  /**
+   * MathLive is almost half of the code and is needed only here: it loads after
+   * the room. Until then the two `math-field` are empty elements, so the
+   * keyboard can be connected only afterwards.
+   */
+  const prepareFields = lazy(async () => {
+    await import("mathlive");
+    mountKeyboard({
+      field: answer,
+      pad: byId("math-pad"),
+      accelerators: byId("accelerators"),
+      switches: [...document.querySelectorAll<HTMLButtonElement>(".keyboard-switch button")],
+    });
+    keepFormulaFitted();
+    return true;
+  });
+
   function open(mechanism: Mechanism): void {
     if (progress.isLocked(mechanism)) return;
     const { solved } = progress.of(mechanism);
@@ -54,6 +73,13 @@ export function mountPuzzle(
       showTangentLesson(() => open(mechanism));
       return;
     }
+    void withLoader(prepareFields).then((ready) => {
+      if (ready) show(mechanism);
+    });
+  }
+
+  function show(mechanism: Mechanism): void {
+    const { solved } = progress.of(mechanism);
     active = mechanism;
     progress.start(mechanism);
     describe(mechanism);
@@ -172,13 +198,6 @@ export function mountPuzzle(
     dialog.close();
   }
 
-  mountKeyboard({
-    field: answer,
-    pad: byId("math-pad"),
-    accelerators: byId("accelerators"),
-    switches: [...document.querySelectorAll<HTMLButtonElement>(".keyboard-switch button")],
-  });
-  keepFormulaFitted();
   if (isPreview) mountSkipButton();
 
   byId("close-puzzle").addEventListener("click", closeByUser);

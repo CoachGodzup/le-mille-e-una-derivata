@@ -41,7 +41,7 @@ import visir from "../assets/tavole/visir.jpg";
 import { gameAudio } from "../audio/engine";
 import { musicFile } from "../audio/tracks";
 import { showArrival } from "./arrival";
-import { showTale, type TalePlate } from "./book";
+import { loadPicture, showTale, type TalePlate } from "./book";
 import { showDialogue, type DialogueLine } from "./dialogue";
 
 const SEEN_KEY = "palazzo-derivate:prologo-visto";
@@ -111,6 +111,11 @@ export interface PassageRoom {
   restart?: () => void;
 }
 
+/** Asks for the cover before the rest of the game has arrived: it is the first thing one sees. */
+export function preloadCover(): void {
+  void loadPicture(cover, "high");
+}
+
 /** Il prologo si apre con `?prologo` o da solo alla prima entrata nella corte. */
 export function prologueRequested(firstChapter: boolean): boolean {
   if (new URLSearchParams(window.location.search).has("prologo")) return true;
@@ -124,9 +129,10 @@ export function prologueRequested(firstChapter: boolean): boolean {
 
 /**
  * Mostra il prologo e poi l'arrivo al palazzo (`arrival.ts`), e chiama `onDone`
- * alla fine. «Salta» nel prologo salta anche l'arrivo.
+ * alla fine. «Salta» nel prologo salta anche l'arrivo. `onPicturesReady`: see
+ * `TaleOptions`.
  */
-export function showPrologue(onDone: () => void): void {
+export function showPrologue(onDone: () => void, onPicturesReady?: () => void): void {
   // Visto solo quando finisce o si salta: chi ricarica a metà (o sulla
   // copertina) lo ritrova alla visita successiva.
   const done = (): void => {
@@ -151,6 +157,7 @@ export function showPrologue(onDone: () => void): void {
     credit: t("story.prologue.credit"),
     // La musica del prologo continua nell'arrivo e sfuma quando si entra.
     keepMusic: true,
+    ...(onPicturesReady ? { onPicturesReady } : {}),
     onDone: (skipped, release) =>
       skipped
         ? done()

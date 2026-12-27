@@ -101,6 +101,8 @@ make             # avvia gioco e backend e apre il browser; make help per gli al
 
 Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `main`; `make deploy` (da `main`, albero pulito) lancia `scripts/deploy-online.sh`: test, build, push, attesa del workflow e verifica delle pagine.
 
+La build è divisa in parti caricate quando servono: `docs/design/loading.md`.
+
 ## Fuori scope per ora
 
 Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, clessidra nell'HUD, account e classi.

@@ -33,10 +33,6 @@ export interface DuelOptions {
   onDone: () => void;
 }
 
-/** `?duello` apre il duello subito, per provarlo. */
-export const duelRequested = (): boolean =>
-  new URLSearchParams(window.location.search).has("duello");
-
 /** Apre il duello con le impostazioni della sessione (bonus, durata, temi). */
 export function openDuel({ onDone }: DuelOptions): void {
   const { duel: settings, themes: allowed } = sessionSettings();
