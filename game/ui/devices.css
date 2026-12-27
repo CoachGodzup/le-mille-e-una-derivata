@@ -75,6 +75,7 @@ body:has(dialog[open]) .room-stage.is-complete.is-admiring .room-next {
 }
 
 .device {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
@@ -93,12 +94,39 @@ body:has(dialog[open]) .room-stage.is-complete.is-admiring .room-next {
   transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
 }
 
+/* I meccanismi da riattivare usano la cornice calda dei pulsanti attivi:
+   il grigio resta solo per l'uscita bloccata, così su touch non sembrano
+   disattivati. La freccia a destra dice che il pulsante apre qualcosa. */
+.device:not(.is-solved):not(.is-locked) {
+  border-image-source: var(--theme-button);
+}
+
+.device:not(.is-solved):not(.is-locked)::after {
+  content: "›";
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: var(--theme-accent);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.device:not(.is-solved):not(.is-locked) .device-name,
+.device:not(.is-solved):not(.is-locked) .device-status {
+  padding-right: 12px;
+}
+
 .device:hover {
   transform: translateY(-5px) scale(1.02);
 }
 
+/* Il risolto conserva la cornice calda e si distingue per il filo d'ottone
+   e il ★ nello stato. */
 .device.is-solved {
   border-image-source: var(--theme-button);
+  box-shadow: inset 0 0 0 2px var(--theme-accent);
 }
 
 /* L'uscita bloccata resta leggibile: cambia l'icona, non il contrasto del testo. */

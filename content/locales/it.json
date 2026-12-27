@@ -74,7 +74,7 @@
     "todoLabel": "Da riattivare",
     "solved": "★ acceso · {score} punti",
     "locked": "bloccato · prima gli altri {count}",
-    "off": "spento · {rule}"
+    "off": "{rule}"
   },
   "welcome": {
     "tale": "Sherazade",

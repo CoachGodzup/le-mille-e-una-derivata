@@ -74,7 +74,7 @@
     "todoLabel": "Still to reawaken",
     "solved": "★ on · {score} points",
     "locked": "locked · the other {count} first",
-    "off": "off · {rule}"
+    "off": "{rule}"
   },
   "welcome": {
     "tale": "Scheherazade",
