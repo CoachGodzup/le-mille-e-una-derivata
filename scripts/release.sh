@@ -13,8 +13,9 @@
 #       (merge commit) and goes on. Without one: releases what is on main now.
 #       Then waits for the GitHub Pages deploy of that commit, checks the pages
 #       online, creates the annotated tag vX.Y.Z (version read from main's
-#       package.json), pushes it and creates the GitHub Release with generated
-#       notes. Pushing main deploys the site: run it only when asked to.
+#       package.json), pushes it and creates the GitHub Release. Its notes are
+#       the "## vX.Y.Z" section of CHANGELOG.md, which must exist: without it
+#       nothing is merged or tagged. Pushing main deploys the site: run it only when asked to.
 #
 # It never force-pushes and never moves an existing tag. The checks before a
 # release are the pull request's CI (lint, build, API, unit, full E2E).
@@ -34,7 +35,7 @@ die() {
 }
 
 usage() {
-  sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 need() {
@@ -80,6 +81,16 @@ bump() {
 
 # --- publish ------------------------------------------------------------------
 
+# Prints the CHANGELOG.md section of the version found in the given commit.
+release_notes() {
+  local ref="$1" version notes
+  version="$(git show "$ref:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')"
+  notes="$(git show "$ref:CHANGELOG.md" 2>/dev/null |
+    awk -v title="## v$version" '$0 == title { on = 1; next } /^## / { on = 0 } on')"
+  [[ -n "${notes//[[:space:]]/}" ]] || die "CHANGELOG.md has no '## v$version' section"
+  printf '%s\n' "$notes"
+}
+
 wait_deploy() {
   local sha="$1" run=""
   echo "▶ Looking for the Pages deploy of ${sha:0:7}"
@@ -124,6 +135,8 @@ publish() {
 
   if [[ -n "$pr" ]]; then
     [[ "$(gh pr view "$pr" --json state --jq .state)" == "OPEN" ]] || die "PR #$pr is not open"
+    git fetch -q "$REMOTE" "pull/$pr/head"
+    release_notes FETCH_HEAD >/dev/null
     echo "▶ Waiting for the checks of PR #$pr"
     gh pr checks "$pr" --watch --fail-fast --interval 20 >/dev/null || die "PR #$pr checks failed"
     echo "  ✓ checks"
@@ -132,12 +145,13 @@ publish() {
   fi
 
   git fetch -q --tags "$REMOTE" main
-  local sha version tag
+  local sha version tag notes
   sha="$(git rev-parse "$REMOTE/main")"
   version="$(git show "$REMOTE/main:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')"
   tag="v$version"
   git rev-parse -q --verify "refs/tags/$tag" >/dev/null &&
     die "tag $tag already exists: bump the version first (scripts/release.sh bump)"
+  notes="$(release_notes "$sha")"
   echo "▶ Releasing $tag at ${sha:0:7}"
 
   wait_deploy "$sha"
@@ -146,7 +160,7 @@ publish() {
   git tag -a "$tag" -m "Le Mille e Una Derivata $tag" "$sha"
   git push -q "$REMOTE" "$tag"
   echo "  ✓ tag $tag pushed"
-  gh release create "$tag" --title "$tag" --generate-notes --verify-tag >/dev/null
+  gh release create "$tag" --title "$tag" --notes "$notes" --verify-tag >/dev/null
   [[ "$(git rev-parse "$tag^{commit}")" == "$sha" ]] || die "tag $tag does not point at ${sha:0:7}"
   echo "  ✓ $(gh release view "$tag" --json url --jq .url)"
   echo "  ✓ $PAGES_BASE/"

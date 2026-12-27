@@ -52,6 +52,13 @@ verificata, ti fermi e lo segnali.
 - Se l'utente non ha indicato la versione, proponi tu la prossima semver in base
   ai commit e chiedi conferma prima di creare il tag.
 
+## Changelog (every release)
+
+Every release publishes a changelog online. Before deploying, add a `## vX.Y.Z`
+section at the top of `CHANGELOG.md`: in English, a short line per change that a
+player or teacher would notice. Commit it with the release, and use the same text
+as the GitHub Release notes. Never release without it.
+
 ## Procedura
 
 1. **Stato**: `git fetch origin`, verifica `main` allineato o in anticipo, elenca
@@ -72,10 +79,10 @@ verificata, ti fermi e lo segnali.
    git tag -a vX.Y.Z -m "Le Mille e Una Derivata vX.Y.Z"
    git push origin vX.Y.Z
    ```
-5. **GitHub Release** con note generate dai commit, integrate a mano con i punti
-   salienti (demo nuove, correzioni, limiti noti):
+5. **GitHub Release** con la sezione della versione di `CHANGELOG.md` come note
+   (salvala in un file temporaneo):
    ```bash
-   gh release create vX.Y.Z --title "vX.Y.Z" --generate-notes
+   gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <file>
    ```
    In alternativa usa il server MCP `release`, ma non creare due release per lo
    stesso tag.

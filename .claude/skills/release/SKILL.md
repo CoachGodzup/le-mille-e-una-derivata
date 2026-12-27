@@ -42,6 +42,13 @@ When more than one branch goes into the same version, collect them in
 - One draft pull request, `release/vX.Y.Z` → `main`, runs CI on everything together.
   When the user says to release, mark it ready and `publish` that one.
 
+## Changelog (every release)
+
+Before publishing, add a `## vX.Y.Z` section at the top of `CHANGELOG.md`, commit
+it on the same branch as the bump and push. Write it in English, a short line per
+change that a player or teacher would notice, from the commits since the last
+tag. The script uses it as the GitHub Release notes and stops if it is missing.
+
 ## 3. Publish
 
 Run it in the background: it waits for CI (~9 min) and for the Pages deploy.
@@ -65,5 +72,5 @@ the site URL. If it stopped, the exact step and its output.
   delete a published tag without asking. Roll back with a revert and a new patch.
 - The PR's CI is the test gate (lint, build, API, unit, full E2E desktop and
   portrait): do not rerun the whole suite locally just for the release.
-- Release notes come from `--generate-notes`. If the user wants highlights,
-  edit them afterwards with `gh release edit vX.Y.Z --notes-file …`, in English.
+- Every release publishes its changelog online: never release without the
+  `CHANGELOG.md` section.
