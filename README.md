@@ -98,6 +98,15 @@ make stop   # spegne tutto
 - `make online` apre il gioco pubblicato; `make anteprima` serve la build di produzione in locale.
 - `make help` elenca gli altri comandi, tra cui `make fighter` per Derivator.
 
+## Autori
+
+- **Elisabetta Repossi**: idea, storia, game design, aspetti didattici.
+- **Matteo Garza**: game design, direzione artistica, programmazione.
+
+Realizzato con l'utilizzo di AI: Claude Code e OpenCode (DeepSeek v4 1015 Flash).
+
+Gli autori degli asset esterni (tavole, musica, grafica) sono in `game/CREDITS.md`.
+
 ## Come contribuire
 
 - Leggi `AGENTS.md` e `docs/GIOCO.md`; le decisioni di design sono in `docs/design/` e nel game design document `docs/GDD.md`.

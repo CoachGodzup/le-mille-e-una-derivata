@@ -201,6 +201,62 @@
   },
   "book": {
     "credit": "Tavole di Edmund Dulac (1907)",
+    "authors": [
+      { "role": "Idea, storia, game design, aspetti didattici", "name": "Elisabetta Repossi" },
+      { "role": "Game design, direzione artistica, programmazione", "name": "Matteo Garza" }
+    ],
+    "creditsTitle": "Crediti",
+    "credits": [
+      {
+        "label": "Illustrazioni di",
+        "items": [
+          {
+            "text": "Edmund Dulac (1907), da {link}",
+            "link": {
+              "text": "Wikimedia\u00a0Commons",
+              "url": "https://commons.wikimedia.org/wiki/Category:Stories_from_The_Arabian_Nights_(Dulac,_1907)_(London)"
+            }
+          },
+          {
+            "text": "al-Jazari (1315), {link}",
+            "link": {
+              "text": "The\u00a0Met",
+              "url": "https://www.metmuseum.org/art/collection/search/451402"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Musica",
+        "items": [
+          {
+            "text": "Suspended time, The Shadow of the Caliph, The Triumph of Al-Zahra, di {link}",
+            "link": {
+              "text": "gritz16",
+              "url": "https://pixabay.com/music/suspended-time-647249/"
+            }
+          },
+          {
+            "text": "Arabian Epic music, di Copyright Free Music (CC\u00a0BY\u00a03.0), da {link}",
+            "link": {
+              "text": "Wikimedia\u00a0Commons",
+              "url": "https://commons.wikimedia.org/wiki/File:Arabian_Epic_music.opus"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Realizzato con l'utilizzo di AI",
+        "items": [
+          {
+            "text": "Sviluppo: Claude\u00a0Code, OpenCode (DeepSeek\u00a0v4\u00a01015\u00a0Flash)"
+          },
+          {
+            "text": "Musica di gritz16: Suno"
+          }
+        ]
+      }
+    ],
     "music": "Musica",
     "musicOn": "Musica sì",
     "musicOff": "Musica no",
