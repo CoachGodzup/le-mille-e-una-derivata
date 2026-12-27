@@ -4,6 +4,7 @@
  * stay consistent with the canonical GitHub Pages address and the catalogs.
  */
 import { existsSync, readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import campaign from "../content/campaign.json";
 import enCatalog from "../content/locales/en.json";
@@ -82,6 +83,15 @@ function jpegSize(data: Buffer): { width: number; height: number } {
     offset += 2 + length;
   }
   throw new Error("JPEG without dimensions");
+}
+
+/** Where the script of a share page sends the browser, with this query in its address. */
+function redirect(page: string, search: string): string {
+  const script = /<script>([\s\S]*?)<\/script>/.exec(page)![1]!;
+  let target = "";
+  const location = { search, replace: (url: string) => (target = url) };
+  runInNewContext(script, { location, URLSearchParams });
+  return target;
 }
 
 describe("HTML head", () => {
@@ -237,7 +247,10 @@ describe("per-chapter social cards", () => {
       expect(page).toContain(`<link rel="canonical" href="${SITE}" />`);
       expect(page).toContain('name="robots" content="noindex, follow"');
       expect(page).toContain(`content="0; url=../../?stanza=${slug}"`);
-      expect(page).toContain(`location.replace("../../?stanza=${slug}")`);
+      // Social crawlers follow og:url: it must lead back to these tags, not to the home card.
+      expect(page).toMatch(new RegExp(`property="og:url"\\s+content="${SITE}stanza/${slug}/"`));
+      expect(redirect(page, "")).toBe(`../../?stanza=${slug}`);
+      expect(redirect(page, "?lang=en")).toBe(`../../?stanza=${slug}&lang=en`);
       expect(page).toContain(`href="../../?stanza=${slug}"`);
     },
   );

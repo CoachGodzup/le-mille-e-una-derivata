@@ -86,7 +86,7 @@ release_notes() {
   local ref="$1" version notes
   version="$(git show "$ref:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')"
   notes="$(git show "$ref:CHANGELOG.md" 2>/dev/null |
-    awk -v title="## v$version" '$0 == title { on = 1; next } /^## / { on = 0 } on')"
+    awk -v title="## v$version" '$0 == title { on = 1; next } /^## / { on = 0 } on')" || true
   [[ -n "${notes//[[:space:]]/}" ]] || die "CHANGELOG.md has no '## v$version' section"
   printf '%s\n' "$notes"
 }

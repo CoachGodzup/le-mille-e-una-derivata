@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="Le mille e una derivata" />
     <meta
       property="og:url"
-      content="https://coachgodzup.github.io/palazzo_derivate/?stanza=osservatorio"
+      content="https://coachgodzup.github.io/palazzo_derivate/stanza/osservatorio/"
     />
     <meta property="og:title" content="L'Osservatorio delle Stelle · Le mille e una derivata" />
     <meta
@@ -50,7 +50,10 @@
     />
     <meta http-equiv="refresh" content="0; url=../../?stanza=osservatorio" />
     <script>
-      location.replace("../../?stanza=osservatorio");
+      const lang = new URLSearchParams(location.search).get("lang");
+      location.replace(
+        "../../?stanza=osservatorio" + (lang ? "&lang=" + encodeURIComponent(lang) : ""),
+      );
     </script>
     <style>
       body {
