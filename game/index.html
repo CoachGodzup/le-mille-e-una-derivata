@@ -163,6 +163,41 @@
         ]
       }
     </script>
+    <script>
+      // Before any other code: does the page certainly open with the prologue?
+      // Only on a first visit (no ?stanza=, prologue not seen, nothing saved). Then
+      // the cover is requested at once; otherwise the part with the game, together
+      // with the entry. `game/story/opening.ts` reads the answer; the addresses are
+      // filled in by `vite.config.ts` (`docs/design/loading.md`).
+      (() => {
+        let prologue = false;
+        try {
+          const query = new URLSearchParams(location.search);
+          prologue =
+            !query.has("stanza") &&
+            (query.has("prologo") ||
+              localStorage.getItem("palazzo-derivate:prologo-visto") !== "1") &&
+            !Object.keys(localStorage).some((key) => key.startsWith("palazzo-derivate:gioco"));
+        } catch {
+          // Without localStorage the game decides, as before.
+        }
+        const hint = (rel, href) => {
+          if (!href) return;
+          const link = document.createElement("link");
+          link.rel = rel;
+          link.href = href;
+          if (rel === "preload") {
+            link.as = "image";
+            link.fetchPriority = "high";
+          } else link.crossOrigin = "";
+          document.head.append(link);
+        };
+        if (prologue) {
+          document.documentElement.dataset.opening = "prologue";
+          hint("preload", "__COVER__");
+        } else for (const part of __GAME_PARTS__) hint("modulepreload", part);
+      })();
+    </script>
     <style>
       /* The loader is here, and not in a stylesheet, because it comes before everything else. */
       .loader {

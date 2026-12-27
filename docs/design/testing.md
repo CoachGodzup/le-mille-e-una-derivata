@@ -88,13 +88,13 @@ phone that Lighthouse simulates (slow 4G, processor four times slower) and takes
 Google's **Core Web Vitals**, plus the weight of the page. It uses Playwright,
 already in the project, so there is no new dependency.
 
-| Measure   | Meaning                                                    | Good for Google | Measured                               | Limit               |
-| --------- | ---------------------------------------------------------- | --------------- | -------------------------------------- | ------------------- |
-| `lcp`     | Largest Contentful Paint: the main content is on screen    | 2.5 s           | kitchen 1.8 s, prologue 3.0, rooms 3.5 | 3 s, others 5       |
-| `inp`     | Interaction to Next Paint: the slowest answer to a touch   | 200 ms          | rooms 100–190 ms, prologue 220–380     | 500 ms              |
-| `cls`     | Cumulative Layout Shift: how much the page moves by itself | 0.1             | 0.03 at most                           | 0.1                 |
-| `codeKB`  | compressed JS and CSS before the loading book closes       |                 | 132–143 KB                             | 160 KB              |
-| `totalKB` | everything downloaded once the page is at rest             |                 | 765–818 KB, prologue 900               | 1000, prologue 1100 |
+| Measure   | Meaning                                                                                 | Good for Google | Measured                                   | Limit               |
+| --------- | --------------------------------------------------------------------------------------- | --------------- | ------------------------------------------ | ------------------- |
+| `lcp`     | Largest Contentful Paint: the main content is on screen                                 | 2.5 s           | kitchen 1.9 s, prologue 3.3, rooms 3.7–3.9 | 3 s, others 5       |
+| `inp`     | Interaction to Next Paint: the slowest answer to a touch                                | 200 ms          | rooms 100–160 ms, prologue 250–340         | 500 ms              |
+| `cls`     | Cumulative Layout Shift: how much the page moves by itself                              | 0.1             | 0.03 at most                               | 0.1                 |
+| `codeKB`  | compressed JS and CSS before the loading book closes (in the prologue: before it opens) |                 | 116 KB, prologue 73                        | 160, prologue 100   |
+| `totalKB` | everything downloaded once the page is at rest                                          |                 | 766–820 KB, prologue 984                   | 1000, prologue 1200 |
 
 - **The limits are a warning, not a certificate**: they are wide because CI is
   slower than a laptop (with a processor ten times slower everything still
@@ -103,6 +103,8 @@ already in the project, so there is no new dependency.
 - If a limit is exceeded, first look for what has started loading too early
   (`loading.md`). Raise it only for something the player really gets, and update
   the table.
+- In the prologue the page is at rest without MathLive, which arrives only in
+  the room (`loading.md`); in the rooms the test waits for it.
 - INP needs touches, so the test plays: it enters, opens a mechanism, writes and
   checks an answer; in the prologue it turns a page.
 - Google's thresholds are for the visits of real people, most of them on faster

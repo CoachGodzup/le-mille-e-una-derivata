@@ -59,8 +59,9 @@ test("the prologue downloads the music and the plates only when they are needed"
   const start = page.locator(".book-start");
   await expect(start).toBeVisible();
   await expect.poll(() => asked(/tavola-1/)).toBe(true);
-  // By now the page is idle: MathLive has arrived, the rest is still waiting.
-  await expect.poll(() => asked(MATHLIVE)).toBe(true);
+  // MathLive waits until the player is in the room, the next plates until the reader gets close.
+  await page.waitForLoadState("networkidle");
+  expect(asked(MATHLIVE)).toBe(false);
   expect(asked(/meccanismo|tavola-[23]/)).toBe(false);
   expect(asked(/prologo[^/]*\.mp3$/)).toBe(false);
 

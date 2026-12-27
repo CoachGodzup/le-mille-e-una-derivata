@@ -7,7 +7,7 @@ import { byId, query } from "../../shared/dom";
 
 const pages = (): SVGSVGElement => query<SVGSVGElement>(byId("loader"), "svg");
 
-function hideLoader(): void {
+export function hideLoader(): void {
   byId("loader").classList.add("is-done");
   pages().pauseAnimations();
 }

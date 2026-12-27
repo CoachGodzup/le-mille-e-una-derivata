@@ -55,7 +55,7 @@ Stato: **implementato** in `shared/keyboard.ts` (30 novembre 2026). Sostituisce 
 
 **Virgola decimale** (24 dicembre 2026). In italiano `2,5x` vale `2.5x`: `readAnswer` in `shared/keyboard.ts` cambia in punto la virgola fra due cifre prima della verifica, e MathLive la disegna senza spazio. Il punto resta accettato. In inglese la virgola separa le migliaia e non è supportata.
 
-La tastiera fisica funziona sempre e il valore inviato è `getValue("ascii-math")`, a parte la virgola decimale. I font matematici arrivano solo da `mathlive/fonts.css`: `--ML__static-fonts` in `game/styles/document.css`, caricato prima di MathLive in `main.ts`, evita che MathLive li cerchi in una cartella che Vite non serve (prima finiva in un errore in console). Il menu contestuale e il pulsante della tastiera virtuale del campo MathLive sono nascosti (`::part(menu-toggle)`, `::part(virtual-keyboard-toggle)`).
+La tastiera fisica funziona sempre e il valore inviato è `getValue("ascii-math")`, a parte la virgola decimale. I font matematici arrivano solo da `mathlive/fonts.css`: `--ML__static-fonts` in `game/styles/document.css`, caricato prima di MathLive in `main.ts` (l'ingresso), evita che MathLive li cerchi in una cartella che Vite non serve (prima finiva in un errore in console). Il menu contestuale e il pulsante della tastiera virtuale del campo MathLive sono nascosti (`::part(menu-toggle)`, `::part(virtual-keyboard-toggle)`).
 
 Vincoli invariati: MathLive resta un elemento HTML dentro il `dialog`, il focus resta nativo e il layout non introduce overflow sul portrait.
 
