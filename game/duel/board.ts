@@ -7,6 +7,8 @@ import { t } from "../../shared/i18n";
 import { mountKeyboard, readAnswer } from "../../shared/keyboard";
 
 const FEEDBACK_MS = 1800;
+/** Quanto resta acceso il lampo prima di sfumare. */
+const FLASH_MS = 420;
 /** Quanti termini già giocati restano scritti sotto quello nuovo. */
 const CHAIN_LENGTH = 4;
 
@@ -21,6 +23,7 @@ export class Board {
   private readonly play: HTMLElement;
   private readonly feedback: HTMLElement;
   private feedbackTimer: number | undefined;
+  private flashTimer: number | undefined;
 
   constructor(
     private readonly dialog: HTMLDialogElement,
@@ -54,6 +57,7 @@ export class Board {
 
   dispose(): void {
     window.clearTimeout(this.feedbackTimer);
+    window.clearTimeout(this.flashTimer);
   }
 
   focus(): void {
@@ -98,6 +102,30 @@ export class Board {
   /** Lo strattone della borsa a ogni risposta giusta. */
   tug(): void {
     restartAnimation(query(this.dialog, ".duel-bag"), "is-tugged");
+  }
+
+  /** Flash and halo for both outcomes; a wrong answer also shakes the tablet. */
+  judge(correct: boolean): void {
+    const tablet = query(this.dialog, ".duel-tablet");
+    window.clearTimeout(this.flashTimer);
+    tablet.classList.remove("is-right", "is-wrong", "is-shaking");
+    if (correct) tablet.classList.add("is-right");
+    else {
+      tablet.classList.add("is-wrong");
+      restartAnimation(tablet, "is-shaking");
+    }
+    this.flashTimer = window.setTimeout(
+      () => tablet.classList.remove("is-right", "is-wrong"),
+      FLASH_MS,
+    );
+
+    const halo = document.createElement("span");
+    halo.className = `duel-halo ${correct ? "is-right" : "is-wrong"}`;
+    halo.setAttribute("aria-hidden", "true");
+    halo.textContent = correct ? "✓" : "✗";
+    halo.addEventListener("animationend", () => halo.remove());
+    tablet.querySelector(".duel-halo")?.remove();
+    tablet.append(halo);
   }
 
   /** La derivata che andava scritta, dopo un errore (`✗`) o un termine passato. */

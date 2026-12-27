@@ -120,6 +120,7 @@ class Arena {
 
   private answer(correct: boolean): void {
     if (!this.isPlaying()) return;
+    this.board.judge(correct);
     if (correct) this.board.tug();
     this.advanceExercise(this.duel.answer(correct));
   }
