@@ -8,6 +8,8 @@ const GAME = /\/(main\.ts|assets\/index-[^/]+\.js)/;
 const MATHLIVE = /mathlive[^/]*\.js/;
 const KITCHEN = /\/(rooms\/kitchen\.ts|assets\/kitchen-[^/]+\.js)/;
 const DUEL = /\/(duel\/duel\.ts|assets\/duel-[^/]+\.js)/;
+const START = /\/(start\.ts|assets\/start-[^/]+\.js)$/;
+const COURT = /\/(rooms\/court\.ts|assets\/court-[^/]+\.js)$/;
 
 /** Holds the matching requests until the returned function is called. */
 async function hold(page: Page, url: RegExp): Promise<() => void> {
@@ -206,3 +208,31 @@ test("skipping the prologue before its pictures arrive still shows the room", as
   await expect(page.locator("#welcome-dialog")).toBeVisible();
   await expect(page.locator("#scene .layer-mechanism")).toHaveCount(4);
 });
+
+/** Makes the first matching request fail; the next ones arrive. */
+async function failOnce(page: Page, url: RegExp): Promise<() => boolean> {
+  let failed = false;
+  await page.route(url, async (route: Route) => {
+    if (failed) return route.continue();
+    failed = true;
+    return route.abort();
+  });
+  return () => failed;
+}
+
+for (const [part, url] of [
+  ["the game", START],
+  ["the court", COURT],
+] as const) {
+  test(`if ${part} fails once behind the prologue, the room is drawn when the book closes`, async ({
+    page,
+  }) => {
+    await prepareGame(page, { prologue: true });
+    const failed = await failOnce(page, url);
+    await page.goto("/");
+    await expect.poll(failed).toBe(true);
+    await page.locator("dialog.book .book-skip").click();
+    await expect(page.locator("#welcome-dialog")).toBeVisible();
+    await expect(page.locator("#scene .layer-mechanism")).toHaveCount(4);
+  });
+}

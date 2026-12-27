@@ -55,14 +55,24 @@ export async function startGame(): Promise<void> {
   ready.startPreview();
 }
 
+/**
+ * With the prologue the room is drawn once, behind the book or, if that failed
+ * (a part that did not arrive), when the book closes.
+ */
+const preparedAndDrawn = lazy(async (): Promise<Ready> => {
+  const ready = await prepare();
+  drawStage(ready.game);
+  return ready;
+});
+
 /** The prologue is open: the room is drawn behind it. */
 export async function behindPrologue(): Promise<void> {
-  drawStage((await prepare()).game);
+  await preparedAndDrawn();
 }
 
 /** The prologue is over: the player lands in the first chapter. */
 export async function afterPrologue(): Promise<void> {
-  const ready = await withLoader(prepare);
+  const ready = await withLoader(preparedAndDrawn);
   if (!ready) return;
   land(ready.game, true);
   ready.startPreview();

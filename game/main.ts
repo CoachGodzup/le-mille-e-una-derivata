@@ -21,12 +21,11 @@ if (prologueOpensFirst()) {
   hideLoader();
   showPrologue(
     () => void withLoader(loadGame).then((game) => game?.afterPrologue()),
-    // A failure shows up when the book closes, under the loader.
+    // A failure here is retried when the book closes, under the loader.
     () =>
-      void loadGame().then(
-        (game) => game.behindPrologue(),
-        () => undefined,
-      ),
+      void loadGame()
+        .then((game) => game.behindPrologue())
+        .catch(() => undefined),
   );
 } else {
   void withLoader(loadGame).then((game) => game?.startGame());
