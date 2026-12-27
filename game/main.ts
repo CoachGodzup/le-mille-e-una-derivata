@@ -1,39 +1,48 @@
-// Lo stile va caricato prima di MathLive: dichiara i font matematici
-// (`--ML__static-fonts`), che MathLive altrimenti cerca in una cartella che
-// Vite non serve.
+// The style comes before MathLive, which loads later: it declares the maths fonts
+// (`--ML__static-fonts`), otherwise MathLive looks for them in a folder that Vite
+// does not serve.
 import "./styles/index.css";
-import "mathlive";
 import { applyStaticTranslations } from "../shared/i18n";
+import { preloadWhenIdle } from "../shared/lazy";
 import { startRoomAudio } from "./audio/room-audio";
 import { LOGGIA, resumesInLoggia } from "./campaign/navigation";
-import { duelRequested, openDuel } from "./duel/duel";
 import { duelDebugTool } from "./duel/duel-debug";
+import { duelRequested, loadDuel, startDuel } from "./duel/start";
 import { createPassage, type Passage } from "./flow/passage";
 import { startRoom } from "./flow/room";
 import { goToRoom, resetEverything } from "./flow/travel";
-import { createGame, type Game } from "./game";
+import { openGame, withScene, type Game, type Opening } from "./game";
 import { palaceApi } from "./network/client";
 import { initPreview, isPreview } from "./preview/preview";
-import { prologueRequested, showPrologue } from "./story/prologue";
+import { loadScene } from "./rooms";
+import { preloadCover, prologueRequested, showPrologue } from "./story/prologue";
 import { mountAudioControls } from "./ui/audio-controls";
 import { mountCompletion } from "./ui/completion";
 import { mountConfirmation } from "./ui/confirm";
 import { mountCarousel } from "./ui/devices";
 import { mountHud } from "./ui/hud";
+import { withLoader } from "./ui/loader";
 import { mountMap } from "./ui/map";
 import { mountNotebook } from "./ui/notebook";
-import { admireRoom, mountStage } from "./ui/stage";
+import { admireRoom, drawStage, mountStage } from "./ui/stage";
 import { mountWelcome, showWelcome } from "./ui/welcome";
 import { createVerifier } from "./verification/verifier";
 
-function start(): void {
+async function start(): Promise<void> {
   applyStaticTranslations();
-  const game = createGame();
+  const game = await withLoader(() => {
+    const opening = openGame();
+    if (opensWithPrologue(opening)) preloadCover();
+    return withScene(opening);
+  });
+  if (!game) return;
   const verifier = createVerifier(palaceApi);
   const passage = createPassage(game);
   document.title = `${game.campaign.title} · ${game.room.name}`;
 
   mountStage(game, passage.replay);
+  // Behind the prologue the room is not visible: it is drawn after the pictures of the book.
+  if (!opensWithPrologue(game)) drawStage(game);
   const room = startRoom(game, verifier, passage);
   mountCarousel(game);
   mountHud(game, { resetRoom: room.reset, resetAll: resetEverything });
@@ -58,17 +67,39 @@ function start(): void {
     room.completeForPreview,
     isPreview ? [duelDebugTool()] : [],
   );
+  preloadWhenIdle(upcomingParts(game));
+}
+
+/** What the player will need soon, in the order in which it is needed. */
+function upcomingParts({ campaign, room, nextRoom }: Game): (() => Promise<unknown>)[] {
+  return [
+    () => import("mathlive"),
+    ...(room === campaign.duelRoom ? [loadDuel] : []),
+    ...(nextRoom ? [() => loadScene(nextRoom)] : []),
+  ];
+}
+
+/** Without `?stanza=`, a game left before the duel starts again from the loggia. */
+function returnsToLoggia({ campaign, journey, room }: Opening): boolean {
+  const chosen = new URLSearchParams(window.location.search).has("stanza");
+  return !chosen && resumesInLoggia(campaign, journey, room);
 }
 
 /** Il prologo e l'arrivo precedono il benvenuto alla prima entrata nella corte. */
+function opensWithPrologue(opening: Opening): boolean {
+  if (opening.inLoggia || returnsToLoggia(opening)) return false;
+  return prologueRequested(opening.room === opening.campaign.sequence[0]);
+}
+
 function openFirstPage(game: Game, passage: Passage): void {
-  const { campaign, journey, room } = game;
-  const chosen = new URLSearchParams(window.location.search).has("stanza");
   if (game.inLoggia) passage.enterLoggia();
-  else if (!chosen && resumesInLoggia(campaign, journey, room)) goToRoom(LOGGIA);
-  else if (prologueRequested(room === campaign.sequence[0])) {
-    showPrologue(() => showWelcome(game, true));
-  } else if (duelRequested()) openDuel({ onDone: () => showWelcome(game) });
+  else if (returnsToLoggia(game)) goToRoom(LOGGIA);
+  else if (opensWithPrologue(game)) {
+    showPrologue(
+      () => showWelcome(game, true),
+      () => drawStage(game),
+    );
+  } else if (duelRequested()) void startDuel({ onDone: () => showWelcome(game) });
   else showWelcome(game);
 }
 
@@ -81,4 +112,4 @@ function previewRooms({ campaign }: Game): { slug: string; number: number; name:
   );
 }
 
-start();
+void start();

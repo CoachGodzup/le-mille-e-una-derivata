@@ -100,6 +100,8 @@ test("nel duello il tema del racconto lascia il posto al brano della sfida", asy
   await page.goto("/?stanza=specchi&duello");
   // Il browser vuole un gesto prima di suonare.
   const next = page.locator("dialog.arrival .book-next");
+  // The duel loads on its own, after the page.
+  await expect(next).toBeVisible();
   while (await next.isVisible()) await next.click();
   await expect(page.locator("dialog.duel")).toBeVisible();
   await expectRestart(page, "duello");

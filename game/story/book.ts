@@ -60,6 +60,11 @@ export interface TaleOptions {
    */
   keepMusic?: boolean;
   /**
+   * With a cover: called once, when the cover and the first plate have arrived
+   * (or the book closes before). What is behind the book can download from here on.
+   */
+  onPicturesReady?: () => void;
+  /**
    * `skipped` è vero se il giocatore ha chiuso con «Salta» o Esc; `release`
    * sfuma la musica rimasta accesa con `keepMusic` e restituisce la stanza.
    */
@@ -114,8 +119,9 @@ export interface StoryMusic {
  */
 export function storyMusic(from = 0, url = themeUrl): StoryMusic {
   const music = new Audio(url);
-  // A musica spenta il file non si scarica.
-  music.preload = musicOn() ? "auto" : "none";
+  // The file is large (3 MB for the theme): it is downloaded when it plays, not
+  // on the cover, where it would slow down the plates.
+  music.preload = "none";
   music.loop = true;
   music.volume = 0;
   music.currentTime = from;
@@ -144,6 +150,16 @@ const HTML_ENTITIES: Record<string, string> = {
 
 const escapeHtml = (text: string): string =>
   text.replace(/[&<>"]/g, (char) => HTML_ENTITIES[char] ?? char);
+
+/** Downloads a picture; if it does not arrive the book goes on without it. */
+export function loadPicture(url: string, priority: "high" | "auto" = "auto"): Promise<void> {
+  return new Promise((resolve) => {
+    const picture = new Image();
+    picture.fetchPriority = priority;
+    picture.onload = picture.onerror = () => resolve();
+    picture.src = url;
+  });
+}
 
 /** Apre il libro e chiama `onDone` quando il giocatore lo finisce o lo salta. */
 export function showTale(options: TaleOptions): void {
@@ -197,7 +213,22 @@ export function showTale(options: TaleOptions): void {
   const skip = q<HTMLButtonElement>(".book-skip");
   const dots = [...dialog.querySelectorAll<HTMLLIElement>(".book-dots li")];
   if (cover) q<HTMLElement>(".book-cover").style.setProperty("--cover", `url("${cover.image}")`);
-  for (const plate of plates) new Image().src = plate.image;
+  /** One plate ahead of the reader: all together they weigh 1.2 MB. */
+  const preload = async (i: number): Promise<void> => {
+    const plate = plates[i];
+    if (plate) await loadPicture(plate.image);
+  };
+  let picturesReady = options.onPicturesReady;
+  const announcePictures = (): void => {
+    picturesReady?.();
+    picturesReady = undefined;
+  };
+  if (cover) {
+    // One after the other: together they would slow each other down.
+    void loadPicture(cover.image, "high")
+      .then(() => preload(0))
+      .then(announcePictures);
+  }
 
   const music = storyMusic(options.musicFrom, options.music?.url);
 
@@ -233,6 +264,15 @@ export function showTale(options: TaleOptions): void {
     figure.classList.remove("is-shown");
     void figure.offsetWidth;
     image.src = plate.image;
+    // Until the new picture arrives the browser keeps the old one, with the wrong caption.
+    image.style.visibility = "hidden";
+    void image
+      .decode()
+      .catch(() => undefined)
+      .then(() => {
+        if (index === i) image.style.visibility = "";
+      });
+    void preload(i + 1);
     image.alt = plate.alt;
     text.textContent = plate.text;
     voice.hidden = !plate.voice;
@@ -253,6 +293,7 @@ export function showTale(options: TaleOptions): void {
   const finish = async (skipped = false): Promise<void> => {
     if (finished) return;
     finished = true;
+    announcePictures();
     dialog.classList.add("is-leaving");
     if (options.keepMusic && !skipped) {
       // La musica accompagna anche la scena che segue; la stanza resta muta.

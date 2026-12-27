@@ -1,0 +1,41 @@
+/**
+ * The book that turns its pages while something loads. Markup and style are in
+ * `index.html`, because it has to be on screen before this code arrives
+ * (`docs/design/loading.md`).
+ */
+import { byId, query } from "../../shared/dom";
+
+const pages = (): SVGSVGElement => query<SVGSVGElement>(byId("loader"), "svg");
+
+function hideLoader(): void {
+  byId("loader").classList.add("is-done");
+  pages().pauseAnimations();
+}
+
+/** On the first load the book is already open; later it opens over the room. */
+function showLoader(): void {
+  const { classList } = byId("loader");
+  if (!classList.contains("is-done")) return;
+  classList.add("is-waiting");
+  classList.remove("is-done");
+  pages().unpauseAnimations();
+}
+
+/**
+ * Keeps the book open until `load` ends. If it fails (no network, or a new
+ * release has replaced the files) the book offers to reload the page, and the
+ * result is `undefined`.
+ */
+export async function withLoader<T>(load: () => Promise<T>): Promise<T | undefined> {
+  showLoader();
+  try {
+    const result = await load();
+    hideLoader();
+    return result;
+  } catch (error) {
+    console.error(error);
+    byId("loader").classList.add("is-failed");
+    pages().pauseAnimations();
+    return undefined;
+  }
+}

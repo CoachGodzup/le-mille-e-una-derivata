@@ -8,8 +8,8 @@
 import { DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../../fighter/duel";
 import { query } from "../../shared/dom";
 import { clearSession, saveSession, sessionSettings } from "../config/session";
-import { openDuel } from "./duel";
 import { duelRecord, forceDuelOutcome, resetDuel, sealWon } from "./record";
+import { startDuel } from "./start";
 
 const LEVEL_HINT: Record<DuelLevel, string> = {
   facile: "3 giuste, anche sparse",
@@ -93,7 +93,7 @@ export function duelDebugTool(): HTMLButtonElement {
       forceDuelOutcome(action);
     } else if (action === "open") {
       panel.hidden = true;
-      openDuel({ onDone: () => undefined });
+      void startDuel({ onDone: () => undefined });
       return;
     }
     if (action !== "close") render(panel);

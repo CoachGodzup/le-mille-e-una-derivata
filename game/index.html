@@ -10,8 +10,157 @@
       content="Le mille e una derivata: un giovane ladro resta intrappolato in un palazzo fermo nel tempo e ne esce calcolando derivate. Otto capitoli, meccanismi da risvegliare."
     />
     <title>Le mille e una derivata</title>
+    <style>
+      /* The loader is here, and not in a stylesheet, because it comes before everything else. */
+      .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 16px;
+        padding: 24px;
+        color: #f3e6c8;
+        background: radial-gradient(ellipse at 50% 35%, #2a1c33 0%, #120c1a 70%);
+        font:
+          1.1rem/1.4 Georgia,
+          serif;
+        text-align: center;
+      }
+      /* On a fast connection the book does not even appear. */
+      .loader-book,
+      .loader-label {
+        opacity: 0;
+        animation: loader-in 0.3s 0.3s forwards;
+      }
+      .loader-book {
+        width: min(240px, 60vw);
+        overflow: visible;
+        stroke: #3a2418;
+        stroke-width: 4;
+        stroke-linejoin: round;
+      }
+      .loader-binding {
+        fill: #b5554a;
+      }
+      .loader-page {
+        fill: #fff3d6;
+      }
+      .loader-label {
+        margin: 0;
+        font-style: italic;
+      }
+      .loader-late {
+        max-height: 0;
+        visibility: hidden;
+        animation: loader-late 0s 12s forwards;
+      }
+      .loader-late p {
+        max-width: 30rem;
+        margin: 0 0 16px;
+      }
+      .loader-late button {
+        min-height: 44px;
+        padding: 0.5rem 1.4rem;
+        border: 0;
+        border-radius: 999px;
+        color: #120c1a;
+        background: #d9b56a;
+        font: inherit;
+        cursor: pointer;
+      }
+      /* Inside a room it appears only if the wait is noticeable. */
+      .loader.is-waiting {
+        animation: loader-in 0.3s 0.3s backwards;
+      }
+      .loader.is-failed .loader-late {
+        max-height: none;
+        visibility: visible;
+      }
+      .loader.is-failed .loader-label {
+        display: none;
+      }
+      .loader.is-done {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .loader.is-done:not(.is-waiting) {
+        transition:
+          opacity 0.3s,
+          visibility 0.3s;
+      }
+      .loader.is-done,
+      .loader.is-done * {
+        animation: none;
+      }
+      @keyframes loader-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes loader-late {
+        to {
+          max-height: 20rem;
+          visibility: visible;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        /* `document.css` removes every delay, but these are waits, not movements. */
+        .loader .loader-book,
+        .loader .loader-label,
+        .loader.is-waiting {
+          animation-delay: 0.3s !important;
+        }
+        .loader .loader-late {
+          animation-delay: 12s !important;
+        }
+        .loader-page:has(animate) {
+          display: none;
+        }
+        .loader.is-done:not(.is-waiting) {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <!-- The book that turns its pages while the game loads (`ui/loader.ts`). The texts are in
+         two languages until the game arrives and picks its own. -->
+    <div id="loader" class="loader">
+      <svg class="loader-book" viewBox="0 0 240 150" aria-hidden="true">
+        <path
+          class="loader-binding"
+          d="M20 44Q20 38 26 38H214Q220 38 220 44V128Q220 134 214 134H132Q120 142 108 134H26Q20 134 20 128Z"
+        />
+        <path class="loader-page" d="M120 122C89 108 58 106 32 118V36C58 24 89 26 120 40Z" />
+        <path class="loader-page" d="M120 122C151 108 182 106 208 118V36C182 24 151 26 120 40Z" />
+        <path class="loader-page" d="M120 122C151 108 182 106 208 118V36C182 24 151 26 120 40Z">
+          <animate
+            attributeName="d"
+            dur="1.7s"
+            repeatCount="indefinite"
+            keyTimes="0;0.2;0.36;0.47;0.58;0.74;0.9;1"
+            values="M120 122C151 108 182 106 208 118V36C182 24 151 26 120 40Z;M120 122C156 103 183 96 200 101V19C183 14 156 21 120 40Z;M120 122C153 103 165 90 164 85V3C165 8 153 21 120 40Z;M120 122C140 108 136 94 120 82V0C136 12 140 26 120 40Z;M120 122C122 103 103 90 76 85V3C103 8 122 21 120 40Z;M120 122C101 103 71 96 40 101V19C71 14 101 21 120 40Z;M120 122C89 108 58 106 32 118V36C58 24 89 26 120 40Z;M120 122C89 108 58 106 32 118V36C58 24 89 26 120 40Z"
+          />
+        </path>
+      </svg>
+      <p class="loader-label" role="status" data-i18n="loader.loading">Caricamento · Loading</p>
+      <div class="loader-late">
+        <p data-i18n="loader.late">
+          Il libro fatica ad aprirsi: controlla la connessione. · The book is slow to open: check
+          your connection.
+        </p>
+        <button type="button" onclick="location.reload()" data-i18n="loader.reload">
+          Ricarica · Reload
+        </button>
+      </div>
+    </div>
+
     <main id="room-stage" class="room-stage">
       <!-- Scena illustrata, generata da `scene.ts`. -->
       <div id="scene" class="scene" aria-hidden="true"></div>
@@ -168,7 +317,7 @@
       <h2 id="welcome-title"></h2>
       <figure class="tale">
         <span class="portrait" data-who="racconto" aria-hidden="true"
-          ><img id="tale-portrait" alt=""
+          ><img id="tale-portrait" alt="" loading="lazy"
         /></span>
         <blockquote id="room-intro"></blockquote>
         <figcaption data-i18n="welcome.tale">Sherazade</figcaption>
