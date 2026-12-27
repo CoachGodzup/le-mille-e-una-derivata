@@ -41,7 +41,7 @@ const PAGES: MeasuredPage[] = [
     url: "/",
     prologue: true,
     play: readTale,
-    limits: { lcp: 5000, totalKB: 1450 },
+    limits: { lcp: 5000, totalKB: 1100 },
   },
   { name: "kitchen", url: "/?stanza=cucina", play: tryMechanism, limits: { lcp: 3000 } },
   // The heaviest room to draw.

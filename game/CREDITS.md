@@ -341,7 +341,7 @@ dichiarati di pubblico dominio (CC0 1.0; testo in
 attribuzione. La sala usa anche `assets/tower/arch/dado.png` (maiolica),
 `assets/sky/cloud2.png` (vapore, fumo e polvere,
 tinta con un filtro) già presenti, più il cielo comune `sky("mattina")`. Riferimento
-visivo: la tavola di Dulac `assets/tavole/cucina.jpg` (pavimento a scacchi, fornello
+visivo: la tavola di Dulac `assets/tavole/cucina.webp` (pavimento a scacchi, fornello
 tondo, nicchia ad arco acuto con le trecce d'aglio).
 
 | File                                                                                                          | Originale                                                                                                                                              | Ritocco                                                                                                                                                                           |
@@ -520,25 +520,25 @@ pubblicate prima del 1929. File presi da Wikimedia Commons, scansioni
 dell'Internet Archive; ritocco comune: ridimensionate a 1200 px sul lato lungo,
 JPEG qualità 72.
 
-| File            | Originale su Wikimedia Commons                                      | Soggetto nel prologo  |
-| --------------- | ------------------------------------------------------------------- | --------------------- |
-| `copertina.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 07.jpg` | il palazzo            |
-| `tavola-1.jpg`  | `File:Stories from the Arabian nights - frontipiece.jpg`            | Sherazade             |
-| `tavola-2.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 03.jpg` | il Visir              |
-| `tavola-3.jpg`  | composizione (vedi sotto)                                           | il ladro nella loggia |
+| File             | Originale su Wikimedia Commons                                      | Soggetto nel prologo  |
+| ---------------- | ------------------------------------------------------------------- | --------------------- |
+| `copertina.webp` | `File:Stories from the Arabian nights - London 1907 - plate 07.jpg` | il palazzo            |
+| `tavola-1.webp`  | `File:Stories from the Arabian nights - frontipiece.jpg`            | Sherazade             |
+| `tavola-2.webp`  | `File:Stories from the Arabian nights - London 1907 - plate 03.jpg` | il Visir              |
+| `tavola-3.webp`  | composizione (vedi sotto)                                           | il ladro nella loggia |
 
 La copertina torna nell'ultima tavola del finale, l'alba.
 
-`tavola-3.jpg` è una composizione: lo sfondo è una foto dell'autore del
+`tavola-3.webp` è una composizione: lo sfondo è una foto dell'autore del
 progetto, una loggia moresca, rielaborata con un filtro in stile Dulac
 (ChatGPT); il ladro è il ritaglio `assets/personaggi/ladro.webp`, da Dulac
 (pubblico dominio), tinto di blu, con ombra e grana, sfumato in basso.
 
 La seconda tavola del prologo, il Meccanismo del Tempo, non è di Dulac:
 
-| File             | Originale                                                                                                                                                                                                                                                                                  | Soggetto nel prologo |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
-| `meccanismo.jpg` | «The Elephant Clock», foglio dal _Libro della conoscenza dei congegni meccanici ingegnosi_ di al-Jazari, copia del 1315 (Farrukh ibn ʿAbd al-Latif). The Metropolitan Museum of Art, 57.51.23, Open Access (pubblico dominio, CC0): https://www.metmuseum.org/art/collection/search/451402 | il palazzo-macchina  |
+| File              | Originale                                                                                                                                                                                                                                                                                  | Soggetto nel prologo |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| `meccanismo.webp` | «The Elephant Clock», foglio dal _Libro della conoscenza dei congegni meccanici ingegnosi_ di al-Jazari, copia del 1315 (Farrukh ibn ʿAbd al-Latif). The Metropolitan Museum of Art, 57.51.23, Open Access (pubblico dominio, CC0): https://www.metmuseum.org/art/collection/search/451402 | il palazzo-macchina  |
 
 Ridimensionata a 1200 px sul lato lungo, JPEG qualità 72, come le altre.
 
@@ -548,33 +548,33 @@ Altre tavole dello stesso libro di Dulac (stessa licenza, fonte e ritocco del
 prologo). Ognuna chiude un capitolo insieme all'outro di Sherazade e alla frase
 della Voce (`game/story/prologue.ts`).
 
-| File                 | Originale su Wikimedia Commons                                      | Dove                                                            |
-| -------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `corte.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 06.jpg` | fine della corte                                                |
-| `cucina.jpg`         | `File:Stories from the Arabian nights - London 1907 - plate 05.jpg` | fine della cucina (la cucina del pescatore e del genio)         |
-| `fontane.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 28.jpg` | fine delle fontane                                              |
-| `bazar.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 23.jpg` | fine del bazar                                                  |
-| `torre.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 12.jpg` | fine della torre                                                |
-| `specchi.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 30.jpg` | fine degli specchi                                              |
-| `campane.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 27.jpg` | fine dell'hammam (da sostituire: tavola dell'ex sala del vento) |
-| `osservatorio.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 10.jpg` | fine dell'osservatorio                                          |
-| `visir.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 17.jpg` | finale, il Visir                                                |
-| `tesoro.jpg`         | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta                                       |
-| `madrasa.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 35.jpg` | fine della Madrasa delle Geometrie (stanza segreta)             |
-| `finale-acqua.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 33.jpg` | finale, l'acqua riparte                                         |
-| `finale-ombre.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 36.jpg` | finale, le ombre avanzano                                       |
-| `finale-stelle.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 41.jpg` | finale, le stelle ripartono                                     |
-| `finale-destino.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 49.jpg` | finale, il destino del Visir                                    |
-| `finale-alba.jpg`    | `File:Stories from the Arabian nights - London 1907 - plate 16.jpg` | finale, il ladro all'alba                                       |
+| File                  | Originale su Wikimedia Commons                                      | Dove                                                            |
+| --------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `corte.webp`          | `File:Stories from the Arabian nights - London 1907 - plate 06.jpg` | fine della corte                                                |
+| `cucina.webp`         | `File:Stories from the Arabian nights - London 1907 - plate 05.jpg` | fine della cucina (la cucina del pescatore e del genio)         |
+| `fontane.webp`        | `File:Stories from the Arabian nights - London 1907 - plate 28.jpg` | fine delle fontane                                              |
+| `bazar.webp`          | `File:Stories from the Arabian nights - London 1907 - plate 23.jpg` | fine del bazar                                                  |
+| `torre.webp`          | `File:Stories from the Arabian nights - London 1907 - plate 12.jpg` | fine della torre                                                |
+| `specchi.webp`        | `File:Stories from the Arabian nights - London 1907 - plate 30.jpg` | fine degli specchi                                              |
+| `campane.webp`        | `File:Stories from the Arabian nights - London 1907 - plate 27.jpg` | fine dell'hammam (da sostituire: tavola dell'ex sala del vento) |
+| `osservatorio.webp`   | `File:Stories from the Arabian nights - London 1907 - plate 10.jpg` | fine dell'osservatorio                                          |
+| `visir.webp`          | `File:Stories from the Arabian nights - London 1907 - plate 17.jpg` | finale, il Visir                                                |
+| `tesoro.webp`         | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta                                       |
+| `madrasa.webp`        | `File:Stories from the Arabian nights - London 1907 - plate 35.jpg` | fine della Madrasa delle Geometrie (stanza segreta)             |
+| `finale-acqua.webp`   | `File:Stories from the Arabian nights - London 1907 - plate 33.jpg` | finale, l'acqua riparte                                         |
+| `finale-ombre.webp`   | `File:Stories from the Arabian nights - London 1907 - plate 36.jpg` | finale, le ombre avanzano                                       |
+| `finale-stelle.webp`  | `File:Stories from the Arabian nights - London 1907 - plate 41.jpg` | finale, le stelle ripartono                                     |
+| `finale-destino.webp` | `File:Stories from the Arabian nights - London 1907 - plate 49.jpg` | finale, il destino del Visir                                    |
+| `finale-alba.webp`    | `File:Stories from the Arabian nights - London 1907 - plate 16.jpg` | finale, il ladro all'alba                                       |
 
-Le tavole `finale-*.jpg` sono state ricompresse con qualità JPEG 55 (le altre 72) per tenerle sotto i 300 KB. Il finale riprende anche `meccanismo.jpg` del
+Le tavole `finale-*` erano state ricompresse con qualità JPEG 55 (le altre 72) per tenerle sotto i 300 KB; dal 27 dicembre 2026 tutte le tavole e i fogli del prologo sono WebP (`cwebp -q 75 -m 6 -sharp_yuv`), circa il 38% più leggeri. Il finale riprende anche `meccanismo.webp` del
 prologo e la copertina.
 
 Il finale ha anche un foglio di al-Jazari, come il prologo:
 
-| File                    | Originale                                                                                                                                                                                                                                                                                                                                                                                                                                       | Soggetto nel finale    |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| `finale-ingranaggi.jpg` | «Design on Each Side for Waterwheel Worked by Donkey Power», foglio dal _Libro della conoscenza dei congegni meccanici ingegnosi_ di al-Jazari, copia del 1315. The Metropolitan Museum of Art, 55.121.11, Open Access (pubblico dominio, CC0); file su Wikimedia Commons: `File:"Design on Each Side for Waterwheel Worked by Donkey Power", Folio from a Book of the Knowledge of Ingenious Mechanical Devices by al-Jazari MET DT221792.jpg` | gli ingranaggi ruotano |
+| File                     | Originale                                                                                                                                                                                                                                                                                                                                                                                                                                       | Soggetto nel finale    |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `finale-ingranaggi.webp` | «Design on Each Side for Waterwheel Worked by Donkey Power», foglio dal _Libro della conoscenza dei congegni meccanici ingegnosi_ di al-Jazari, copia del 1315. The Metropolitan Museum of Art, 55.121.11, Open Access (pubblico dominio, CC0); file su Wikimedia Commons: `File:"Design on Each Side for Waterwheel Worked by Donkey Power", Folio from a Book of the Knowledge of Ingenious Mechanical Devices by al-Jazari MET DT221792.jpg` | gli ingranaggi ruotano |
 
 ## Personaggi — `assets/personaggi/`
 

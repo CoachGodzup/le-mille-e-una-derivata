@@ -152,7 +152,7 @@ test("a slow duel keeps the book open, then the Vizier speaks", async ({ page })
 
 test("a slow plate never shows the previous picture under the new text", async ({ page }) => {
   await prepareGame(page, { prologue: true });
-  const release = await hold(page, /meccanismo[^/]*\.jpg$/);
+  const release = await hold(page, /meccanismo[^/]*\.webp$/);
   await page.goto("/", { waitUntil: "commit" });
   await page.locator(".book-start").click();
   const picture = page.locator(".book-frame img");
@@ -188,7 +188,7 @@ test("with the data saver on nothing is downloaded in advance", async ({ page })
 
 test("the room behind the prologue waits for the pictures of the book", async ({ page }) => {
   await prepareGame(page, { prologue: true });
-  const release = await hold(page, /copertina[^/]*\.jpg$/);
+  const release = await hold(page, /copertina[^/]*\.webp$/);
   await page.goto("/", { waitUntil: "commit" });
   await expect(page.locator(".book-start")).toBeVisible();
   await expect(page.locator("#scene .layer")).toHaveCount(0);
@@ -199,7 +199,7 @@ test("the room behind the prologue waits for the pictures of the book", async ({
 
 test("skipping the prologue before its pictures arrive still shows the room", async ({ page }) => {
   await prepareGame(page, { prologue: true });
-  await hold(page, /(copertina|tavola-1)[^/]*\.jpg$/);
+  await hold(page, /(copertina|tavola-1)[^/]*\.webp$/);
   await page.goto("/", { waitUntil: "commit" });
   await page.locator("dialog.book .book-skip").click();
   await expect(page.locator("#welcome-dialog")).toBeVisible();
