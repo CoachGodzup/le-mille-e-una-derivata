@@ -59,6 +59,10 @@ section at the top of `CHANGELOG.md`: in English, a short line per change that a
 player or teacher would notice. Commit it with the release, and use the same text
 as the GitHub Release notes. Never release without it.
 
+When several pull requests are pending, collect them in `release/vX.Y.Z` and
+release once, after all of them are in, as a **MINOR**. Each pull request adds
+its line to the upcoming section; before publishing, check that none is missing.
+
 ## Procedura
 
 1. **Stato**: `git fetch origin`, verifica `main` allineato o in anticipo, elenca

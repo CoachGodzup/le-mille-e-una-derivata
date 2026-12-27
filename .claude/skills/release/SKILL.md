@@ -41,6 +41,11 @@ When more than one branch goes into the same version, collect them in
 - Bump once, on the release branch; the other branches do not touch the version.
 - One draft pull request, `release/vX.Y.Z` → `main`, runs CI on everything together.
   When the user says to release, mark it ready and `publish` that one.
+- A release that collects several pull requests is a **MINOR**, whatever they
+  contain. Release once, after all of them are in: never one release per branch.
+- Each pull request adds its own line to the upcoming `## vX.Y.Z` section of
+  `CHANGELOG.md`. Before publishing, compare the section with the merged pull
+  requests and add what is missing.
 
 ## Changelog (every release)
 
