@@ -254,7 +254,8 @@ describe("gate di coerenza con il documento di progetto", () => {
   it("rispetta le decisioni confermate (§2, §15)", () => {
     expect((campaign as { title: string }).title).toBe("Le mille e una derivata");
     expect(itCatalog.story.title).toBe("Le mille e una derivata");
-    expect(read("game/index.html")).toContain("<title>Le mille e una derivata</title>");
+    expect(itCatalog.meta.title).toContain("Le mille e una derivata");
+    expect(read("game/index.html")).toContain('data-i18n="meta.title"');
     // Il protagonista è il ladro, e parla.
     expect(spoken.some((line) => line.who === "ladro")).toBe(true);
     // Sherazade resta la narratrice, e racconta al Sultano.

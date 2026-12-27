@@ -46,7 +46,9 @@
   "numbers": ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto"],
   "quote": { "open": "«", "close": "»" },
   "meta": {
-    "description": "Le mille e una derivata: un giovane ladro resta intrappolato in un palazzo fermo nel tempo e ne esce calcolando derivate. Otto capitoli, meccanismi da risvegliare."
+    "title": "Le mille e una derivata — escape room sulle derivate",
+    "description": "Escape room didattica gratuita nel browser: risolvi enigmi di derivate in nove capitoli ispirati alle Mille e una notte. In italiano e inglese, senza game over.",
+    "imageAlt": "La copertina de Le mille e una derivata: un palazzo delle Mille e una notte illuminato d'oro"
   },
   "languageSwitch": {
     "legend": "Lingua · Language",
