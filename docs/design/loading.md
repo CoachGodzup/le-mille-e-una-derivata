@@ -40,6 +40,8 @@ what it needs, and a book covers the wait.
   an empty cache a room appears about 0.2 s later (kitchen LCP 1.7 → 1.9 s on the
   simulated phone). A new player always starts from the prologue, and later
   rooms find the code in the cache.
+- **Together with the WebP plates** the prologue LCP went from 3.6 s to about
+  1.6 s: the cover (112 KB) is requested before any code.
 - **A part needed before it arrives** (a mechanism opened at once, the duel) is
   requested immediately with `withLoader`, which opens the book over the room.
 - **Data saver**: if the browser asks to save data nothing is loaded in advance.
