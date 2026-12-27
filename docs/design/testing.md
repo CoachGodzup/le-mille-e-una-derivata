@@ -18,7 +18,7 @@ Esegue:
 2. `npm run test:unit` — tutti i test unitari TypeScript;
 3. `npm run test:e2e:smoke` — solo il progetto `desktop-chromium` con i test taggati `@smoke`.
 
-La suite E2E (`tests/e2e/`: `game.spec.ts` per la partita, `keyboard.spec.ts` per la risposta, `story.spec.ts` per il racconto, `music.spec.ts` per i brani, `performance.spec.ts` per le Fontane, `support.ts` per i gesti comuni) prova il gioco con il backend reale: Playwright avvia `npm run dev` (gioco sulla porta 5173 e API sulla 8000) e aspetta `/api/health`. Le risposte passano quindi dalla verifica SymPy; la verifica di prova (`shared/verify.ts`) è coperta dai test unitari.
+La suite E2E (`tests/e2e/`: `game.spec.ts` per la partita, `keyboard.spec.ts` per la risposta, `story.spec.ts` per il racconto, `music.spec.ts` per i brani, `performance.spec.ts` per le Fontane, `loading.spec.ts` per i caricamenti lenti, `support.ts` per i gesti comuni) prova il gioco con il backend reale: Playwright avvia `npm run dev` (gioco sulla porta 5173 e API sulla 8000) e aspetta `/api/health`. Le risposte passano quindi dalla verifica SymPy; la verifica di prova (`shared/verify.ts`) è coperta dai test unitari.
 
 **Effetti spenti nei test (20 dicembre 2026).** `playwright.config.ts` chiede `reducedMotion: "reduce"`: acqua, vapore e sabbia disegnano un solo fotogramma e le animazioni CSS si fermano. Nei browser headless il WebGL gira sul processore ed era quasi tutto il costo della suite. Il gioco è lo stesso, senza codice riservato ai test. Il gruppo «effetti» tiene le animazioni accese e controlla che acqua e vapore si disegnino senza errori.
 
@@ -46,7 +46,8 @@ npm test                 # suite completa, come in CI
 3. esegue `npm run test:api` e `npm run test:unit`;
 4. installa Chromium con dipendenze di sistema;
 5. esegue `npm run test:e2e` in due lavori paralleli, uno per progetto (`desktop-chromium`, `portrait-chromium`): in fila supererebbero i 20 minuti;
-6. carica `playwright-report/` e `test-results/` come artifact, uno per progetto, anche in caso di fallimento.
+6. in un terzo lavoro esegue `npm run test:loading` (sezione «Prestazioni di caricamento»);
+7. carica `playwright-report/` e `test-results/` come artifact, uno per progetto, anche in caso di fallimento.
 
 Il workflow di deploy Pages resta separato e non esegue i test.
 
@@ -79,6 +80,43 @@ contano quindi il **lavoro** che il gioco chiede, uguale ovunque.
   stessi perché il generatore ha un seme, e le espressioni più costose sotto i
   100 ms.
 - Un test di prestazioni nuovo va provato rompendo apposta ciò che protegge.
+
+## Prestazioni di caricamento
+
+Decision of 27 December 2026. `npm run test:loading` opens four pages on the
+phone that Lighthouse simulates (slow 4G, processor four times slower) and takes
+Google's **Core Web Vitals**, plus the weight of the page. It uses Playwright,
+already in the project, so there is no new dependency.
+
+| Measure   | Meaning                                                    | Good for Google | Measured                          | Limit               |
+| --------- | ---------------------------------------------------------- | --------------- | --------------------------------- | ------------------- |
+| `lcp`     | Largest Contentful Paint: the main content is on screen    | 2.5 s           | kitchen 1.7 s, the others 3.4–3.6 | 3 s, others 5       |
+| `inp`     | Interaction to Next Paint: the slowest answer to a touch   | 200 ms          | rooms 80–110 ms, prologue 220–300 | 500 ms              |
+| `cls`     | Cumulative Layout Shift: how much the page moves by itself | 0.1             | 0.03 at most                      | 0.1                 |
+| `codeKB`  | compressed JS and CSS before the loading book closes       |                 | 129–140 KB                        | 160 KB              |
+| `totalKB` | everything downloaded once the page is at rest             |                 | 762–816 KB, prologue 1212         | 1000, prologue 1450 |
+
+- **The limits are a warning, not a certificate**: they are wide because CI is
+  slower than a laptop (with a processor ten times slower everything still
+  passes). The weights are the same on every machine, so they are the tightest
+  and the first to notice a small mistake.
+- If a limit is exceeded, first look for what has started loading too early
+  (`loading.md`). Raise it only for something the player really gets, and update
+  the table.
+- INP needs touches, so the test plays: it enters, opens a mechanism, writes and
+  checks an answer; in the prologue it turns a page.
+- Google's thresholds are for the visits of real people, most of them on faster
+  connections: here they are a reference, not the goal.
+- It measures the **build**, compressed as it is online: the development server
+  sends hundreds of separate files. That is why it has its own configuration
+  (`playwright.loading.config.ts`) and its own CI job.
+- A failed test is repeated once: a slower page fails twice. Keep the computer
+  awake (`caffeinate -i npm run test:loading` on a Mac): if it goes to sleep the
+  test fails by timeout.
+
+What the player sees while something is late (code of the room, MathLive, duel,
+plates, a file that never arrives, data saver) is in `tests/e2e/loading.spec.ts`.
+There the files are held back on purpose, so the result does not depend on time.
 
 ## Qualità del codice
 
