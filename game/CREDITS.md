@@ -5,7 +5,7 @@
 - **Elisabetta Repossi**: idea, storia, game design, aspetti didattici.
 - **Matteo Garza**: game design, direzione artistica, programmazione.
 
-Realizzato con l'utilizzo di AI: Claude Code e OpenCode (DeepSeek v4 1015 Flash).
+Realizzato con l'utilizzo di AI: Claude Code e OpenCode (DeepSeek v4 1015 Flash) per lo sviluppo, Suno per la musica di gritz16, ChatGPT per rielaborare una foto nel prologo.
 
 Il gioco li mostra nella pagina dei crediti, l'ultima del libro di Sherazade (finale
 e fine della demo), con gli autori delle illustrazioni e della musica: se cambia un
@@ -712,7 +712,8 @@ lontani e due camminate di pantofole, filtrati e con una leggera eco.
 
 ## Musica — `assets/audio/music/`
 
-Brani pubblicati su Pixabay dall'account del progetto (gritz16), senza Content
+Brani pubblicati su Pixabay dall'account del progetto
+([gritz16](https://pixabay.com/users/gritz16-52233696/)), senza Content
 ID, compreso il brano del prologo. Per ogni file indicare qui titolo, pagina e capitolo.
 
 | File           | Brano                                                             | Pagina                                                       | Capitolo                                                                                                                 |
