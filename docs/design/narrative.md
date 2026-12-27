@@ -149,7 +149,7 @@ Poi la cornice si chiude. Fuori dal palazzo del sultano spunta l'alba, e la mill
 
 «Salta» nelle prime tavole porta al dialogo, che non si salta mai insieme alle tavole: è il pezzo più divertente. **Avanti e indietro (24 dicembre 2026, `game/story/turning.ts`).** Nel libro e in tutti i dialoghi il pulsante «‹» torna alla pagina o alla battuta precedente; sulla prima non si vede, e nei passaggi con una tavola sola non c'è. Si sfoglia anche con le frecce della tastiera.
 
-**The authors (27 December 2026).** The last plate of the closing book (and of the end of the demo) names the authors under Sherazade's text: Elisabetta Repossi (idea, story, game design, educational design) and Matteo Garza (game design, art direction, programming). They appear only on that plate, so they never interrupt the tale; the names are in `book.authors` in the catalogs, and also in `README.md` and `game/CREDITS.md`.
+**The authors (27 December 2026).** The last plate of the closing book (and of the end of the demo) names the authors under Sherazade's text: Elisabetta Repossi (idea, story, game design, educational design) and Matteo Garza (game design, art direction, programming). They appear only on that plate, so they never interrupt the tale; on short screens the plate shrinks to make room for them; the names are in `book.authors` in the catalogs, and also in `README.md` and `game/CREDITS.md`.
 
 A Camera completata, poco dopo che la clessidra si è girata, in fondo alla sala compare «Ascolta il finale», che avvia subito tutto il finale senza aspettare; resta anche dopo aver ricaricato la pagina.
 

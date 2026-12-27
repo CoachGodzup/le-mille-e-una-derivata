@@ -304,6 +304,12 @@
   display: none;
 }
 
+/* The authors take room from the plate: on a short screen it shrinks, so the text
+   never ends up on its frame. The length is all that is not the plate. */
+.book:has(.book-authors:not([hidden])) .book-frame img {
+  max-height: min(58svh, max(5rem, 100svh - 23.5rem));
+}
+
 .book-authors dt {
   opacity: 0.75;
 }
