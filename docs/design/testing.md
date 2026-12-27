@@ -88,13 +88,13 @@ phone that Lighthouse simulates (slow 4G, processor four times slower) and takes
 Google's **Core Web Vitals**, plus the weight of the page. It uses Playwright,
 already in the project, so there is no new dependency.
 
-| Measure   | Meaning                                                    | Good for Google | Measured                          | Limit               |
-| --------- | ---------------------------------------------------------- | --------------- | --------------------------------- | ------------------- |
-| `lcp`     | Largest Contentful Paint: the main content is on screen    | 2.5 s           | kitchen 1.7 s, the others 3.4–3.6 | 3 s, others 5       |
-| `inp`     | Interaction to Next Paint: the slowest answer to a touch   | 200 ms          | rooms 80–110 ms, prologue 220–300 | 500 ms              |
-| `cls`     | Cumulative Layout Shift: how much the page moves by itself | 0.1             | 0.03 at most                      | 0.1                 |
-| `codeKB`  | compressed JS and CSS before the loading book closes       |                 | 129–140 KB                        | 160 KB              |
-| `totalKB` | everything downloaded once the page is at rest             |                 | 762–816 KB, prologue 1212         | 1000, prologue 1450 |
+| Measure   | Meaning                                                    | Good for Google | Measured                               | Limit               |
+| --------- | ---------------------------------------------------------- | --------------- | -------------------------------------- | ------------------- |
+| `lcp`     | Largest Contentful Paint: the main content is on screen    | 2.5 s           | kitchen 1.8 s, prologue 3.0, rooms 3.5 | 3 s, others 5       |
+| `inp`     | Interaction to Next Paint: the slowest answer to a touch   | 200 ms          | rooms 100–190 ms, prologue 220–380     | 500 ms              |
+| `cls`     | Cumulative Layout Shift: how much the page moves by itself | 0.1             | 0.03 at most                           | 0.1                 |
+| `codeKB`  | compressed JS and CSS before the loading book closes       |                 | 132–143 KB                             | 160 KB              |
+| `totalKB` | everything downloaded once the page is at rest             |                 | 765–818 KB, prologue 900               | 1000, prologue 1100 |
 
 - **The limits are a warning, not a certificate**: they are wide because CI is
   slower than a laptop (with a processor ten times slower everything still
