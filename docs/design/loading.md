@@ -7,21 +7,41 @@ what it needs, and a book covers the wait.
 
 ## Order
 
-| When                       | What                                                 | Where                                |
-| -------------------------- | ---------------------------------------------------- | ------------------------------------ |
-| at once                    | page, style, common code, both languages             | `game/main.ts`                       |
-| before the room appears    | the code of that room only                           | `loadScene` in `game/rooms/index.ts` |
-| when the page is idle      | MathLive, the duel (only in its room), the next room | `upcomingParts` in `game/main.ts`    |
-| when the reader gets close | the next plate of the book, one at a time            | `game/story/book.ts`                 |
-| when it plays              | the music of the tale (3 MB)                         | `storyMusic` in `game/story/book.ts` |
+| When                       | What                                                 | Where                                 |
+| -------------------------- | ---------------------------------------------------- | ------------------------------------- |
+| before any code            | the cover of the prologue, or the game part          | first `<script>` of `game/index.html` |
+| at once                    | page, style, both languages, the prologue            | `game/main.ts`                        |
+| with a room, at once       | the rest of the game                                 | `game/start.ts`                       |
+| with the prologue          | the rest of the game, once its pictures have arrived | `behindPrologue` in `game/start.ts`   |
+| before the room appears    | the code of that room only                           | `loadScene` in `game/rooms/index.ts`  |
+| idle, once in the room     | MathLive, the duel (only in its room), the next room | `upcomingParts` in `game/start.ts`    |
+| when the reader gets close | the next plate of the book, one at a time            | `game/story/book.ts`                  |
+| when it plays              | the music of the tale (3 MB)                         | `storyMusic` in `game/story/book.ts`  |
 
 - **The prologue** is the first thing a new player sees, so its pictures go
-  first. The cover is requested as soon as the game knows that the prologue will
-  open, without waiting for the code of the room (`preloadCover`); then comes the
-  first plate, and only then the court behind the book (`drawStage`, called by
-  `onPicturesReady`). If the player skips, the court is drawn at once. The code
-  of the prologue is not a separate part: it is small, and the cover would have
-  to wait for it.
+  first. Since 27 December 2026 the entry (`main.ts`, 37 KB compressed instead
+  of 79) holds only the prologue; the rest of the game (`start.ts`) is a part of
+  its own. A small script at the top of `index.html` decides, before any other
+  code, whether the page certainly opens with the prologue: a first visit, with
+  no `?stanza=`, the prologue not seen and nothing saved under
+  `palazzo-derivate:gioco`. Then it requests the cover at once, and the game
+  downloads only after the cover and the first plate (`onPicturesReady`), which
+  also draws the court behind the book. Otherwise it requests the game part
+  together with the entry (`modulepreload`), and in the rare other cases (a
+  `?stanza=` of the first chapter, `?prologo` with a saved game) the game opens
+  the prologue itself, as before. The decision lives only in that script;
+  `game/story/opening.ts` reads it. The addresses of the files have hashes, so
+  `openingHints` in `vite.config.ts` writes them into the script at build time;
+  the development server has no files to hint and the script asks for nothing.
+- **MathLive** (215 KB compressed, the largest part) downloads only once the
+  player is in the room, when the page is idle: during the prologue nothing
+  competes with the plates, and the first answer comes later anyway.
+- **The price** is one more file in a row before a room: on a first visit with
+  an empty cache a room appears about 0.2 s later (kitchen LCP 1.7 → 1.9 s on the
+  simulated phone). A new player always starts from the prologue, and later
+  rooms find the code in the cache.
+- **Together with the WebP plates** the prologue LCP went from 3.6 s to about
+  1.6 s: the cover (112 KB) is requested before any code.
 - **A part needed before it arrives** (a mechanism opened at once, the duel) is
   requested immediately with `withLoader`, which opens the book over the room.
 - **Data saver**: if the browser asks to save data nothing is loaded in advance.

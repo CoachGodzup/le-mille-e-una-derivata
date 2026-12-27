@@ -27,7 +27,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 
 - `shared/`: ciò che usano sia il gioco sia Derivator: `i18n.ts` (lingue italiano e inglese, `?lang=`), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `dom.ts` (accesso al DOM che fallisce subito se manca un elemento), `storage.ts` (`localStorage` che non fallisce mai), `lazy.ts` (parti caricate quando servono).
 - `game/`: il gioco. Le dipendenze vanno in una sola direzione, `game` → `fighter` → `shared`.
-  - `main.ts`: solo l'avvio, monta i moduli nell'ordine giusto. `game.ts`: la partita aperta nella pagina (campagna, sala, progressi, scena), passata a tutti gli altri.
+  - `main.ts`: the entry, only the prologue (book, dialogues, music); `start.ts`: the rest of the game, a separate part that mounts the modules in the right order (`docs/design/loading.md`). The first `<script>` of `index.html` decides whether the prologue opens and asks for the cover or for `start.ts` at once; `vite.config.ts` fills in the addresses. `game.ts`: la partita aperta nella pagina (campagna, sala, progressi, scena), passata a tutti gli altri.
   - `campaign/`: tipi dei contenuti, sequenza dei capitoli (`campaign.ts`) e percorso fra le sale (`navigation.ts`, funzioni pure).
   - `progress/`: progressi di una sala (`room-progress.ts`), controllo dei dati salvati e punteggio (`progress.ts`), dove si salvano (`store.ts`, interfaccia `ProgressStore`), iscrizioni trovate, giri e reset.
   - `network/client.ts`: client dell'API REST, l'unico punto che usa la rete. `verification/verifier.ts`: SymPy se il server c'è, altrimenti la verifica di prova.
