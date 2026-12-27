@@ -72,6 +72,38 @@ async function browseAtRandom(page: Page, dialog: Locator, texts: string[], seed
   while (at < last) await go(true);
 }
 
+/** From the last plate of the tale: the page of the credits, and back again. */
+async function expectCredits(page: Page): Promise<void> {
+  const credits = book(page).locator(".book-colophon");
+  const plate = book(page).locator(".book-plate");
+  await expect(credits).toBeHidden();
+  await turn(book(page), 1);
+  await expect(plate).toBeHidden();
+  const lines = [
+    ...it.book.authors.flatMap(({ role, name }) => [role, name]),
+    ...it.book.credits.flatMap(({ label, text }) => [label, text]),
+  ];
+  for (const line of lines) {
+    await expect(credits.getByText(line, { exact: true })).toBeInViewport({ ratio: 1 });
+  }
+  // The text never covers the picture.
+  const picture = (await credits.locator("img").boundingBox())!;
+  const words = (await credits.locator(".book-colophon-text").boundingBox())!;
+  expect(picture.height).toBeGreaterThan(80);
+  expect(
+    picture.x + picture.width <= words.x || picture.y + picture.height <= words.y,
+    "picture and text side by side, or one above the other",
+  ).toBe(true);
+  await expect(book(page).locator(".book-next")).toContainText(it.story.finale.restart);
+  await expect(skipButton(book(page))).toHaveText(it.story.finale.closeButton);
+  await book(page).locator(".book-back").click();
+  await expect(credits).toBeHidden();
+  await expect(plate).toBeVisible();
+  await turn(book(page), 1);
+  await skipButton(book(page)).click();
+  await expect(book(page)).toHaveCount(0);
+}
+
 test.beforeEach(({ page }, { title }) =>
   prepareGame(page, { prologue: title.includes("prologo"), dialogues: true }),
 );
@@ -118,6 +150,7 @@ test.describe("avanti e indietro", () => {
       [...finale.epilogue.map(({ text }) => text), finale.close],
       5,
     );
+    await expectCredits(page);
   });
 });
 

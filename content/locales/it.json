@@ -205,7 +205,18 @@
       { "role": "Idea, storia, game design, aspetti didattici", "name": "Elisabetta Repossi" },
       { "role": "Game design, direzione artistica, programmazione", "name": "Matteo Garza" }
     ],
-    "authorsLabel": "Autori",
+    "creditsTitle": "Crediti",
+    "credits": [
+      { "label": "Illustrazioni di", "text": "Edmund Dulac (1907) e al-Jazari (1315)" },
+      {
+        "label": "Musica",
+        "text": "Suspended time, The Shadow of the Caliph, The Triumph of Al-Zahra di gritz16, generati con Suno; Arabian Epic music di Copyright Free Music (CC\u00a0BY\u00a03.0)"
+      },
+      {
+        "label": "Realizzato con l'utilizzo di AI",
+        "text": "Claude Code e OpenCode (DeepSeek\u00a0v4\u00a01015\u00a0Flash)"
+      }
+    ],
     "music": "Musica",
     "musicOn": "Musica sì",
     "musicOff": "Musica no",

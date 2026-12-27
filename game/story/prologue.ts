@@ -77,6 +77,12 @@ interface CatalogPlate {
 const withImages = (key: string, images: string[]): TalePlate[] =>
   catalogValue<CatalogPlate[]>(key).map((plate, i) => ({ image: images[i] ?? cover, ...plate }));
 
+/** The flying horse, for the page of the credits: neither closing plate uses it. */
+const creditsPicture = (): { image: string; alt: string } => ({
+  image: campane,
+  alt: t("story.passage.plates.hammam"),
+});
+
 /** Il prologo nella lingua del gioco: immagini qui, testi nel catalogo. */
 const prologuePlates = (): TalePlate[] => withImages("story.prologue.plates", PROLOGUE_IMAGES);
 
@@ -245,7 +251,7 @@ function finaleStory(onDone: () => void, treasure = false, restart?: () => void)
     // libro» lascia il giocatore nella Camera.
     finalLabel: t(restart ? "story.finale.restart" : "story.finale.closeButton"),
     finalSkipLabel: restart ? t("story.finale.closeButton") : undefined,
-    authors: true,
+    credits: creditsPicture(),
     musicFrom: 150,
     ...victory(),
     onDone: (skipped) => (skipped || !restart ? onDone() : restart()),
@@ -264,7 +270,7 @@ export function showDemoEnd(restart: () => void): void {
     plates: [{ image: plate1, alt: t("story.demoEnd.alt"), text: t("story.demoEnd.text") }],
     finalLabel: t("story.finale.restart"),
     finalSkipLabel: t("story.finale.closeButton"),
-    authors: true,
+    credits: creditsPicture(),
     musicFrom: 150,
     onDone: (skipped) => {
       if (!skipped) restart();

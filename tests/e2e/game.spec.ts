@@ -575,11 +575,13 @@ test.describe("campagna", () => {
     await page.getByRole("button", { name: "Salta", exact: true }).click();
   };
 
-  /** L'ultima tavola della demo, che offre di ricominciare. */
+  /** L'ultima tavola della demo, poi la pagina dei crediti, che offre di ricominciare. */
   const expectDemoEnd = async (page: Page): Promise<void> => {
     await expect(page.locator("body")).toContainText(
       "La storia proseguirà alla prossima derivata.",
     );
+    await page.getByRole("button", { name: "Avanti" }).click();
+    await expect(page.locator(".book-colophon")).toContainText("Elisabetta Repossi");
     await expect(page.getByRole("button", { name: "Ricomincia dalla prima pagina" })).toBeVisible();
   };
 

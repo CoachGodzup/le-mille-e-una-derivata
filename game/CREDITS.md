@@ -5,8 +5,12 @@
 - **Elisabetta Repossi**: idea, storia, game design, aspetti didattici.
 - **Matteo Garza**: game design, direzione artistica, programmazione.
 
-Il gioco li mostra nell'ultima pagina del libro di Sherazade, quando il racconto
-finisce (finale e fine della demo).
+Realizzato con l'utilizzo di AI: Claude Code e OpenCode (DeepSeek v4 1015 Flash).
+
+Il gioco li mostra nella pagina dei crediti, l'ultima del libro di Sherazade (finale
+e fine della demo), con gli autori delle illustrazioni e della musica: se cambia un
+brano, va aggiornato anche `book.credits` nei cataloghi di lingua. L'immagine della
+pagina è `tavole/campane.webp`.
 
 Tutti i file in `game/assets/` sono elencati qui. Sono ammessi asset con
 licenza CC0, OFL, CC-BY, CC-BY-SA o GPL verificata (dal 7 dicembre 2026; a
