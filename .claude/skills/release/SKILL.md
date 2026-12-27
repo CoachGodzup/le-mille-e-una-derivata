@@ -32,6 +32,16 @@ The push restarts the pull request's CI.
 If there is no pull request (work already on `main`), bump on a short branch,
 open a PR, or bump on `main` only if the user asked to push `main` directly.
 
+### Several works at once: a pre-release branch
+
+When more than one branch goes into the same version, collect them in
+`release/vX.Y.Z`, cut from `main`. Nothing goes online until that branch is merged.
+
+- Every pull request has `release/vX.Y.Z` as its base, not `main`; CI runs on it all the same.
+- Bump once, on the release branch; the other branches do not touch the version.
+- One draft pull request, `release/vX.Y.Z` → `main`, runs CI on everything together.
+  When the user says to release, mark it ready and `publish` that one.
+
 ## 3. Publish
 
 Run it in the background: it waits for CI (~9 min) and for the Pages deploy.
