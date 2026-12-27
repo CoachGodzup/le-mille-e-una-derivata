@@ -166,6 +166,17 @@ turchese per il ladro, oro solo per i filetti.
   tastiera del telefono è aperta (`visualViewport`) la tavoletta scende al
   minimo. I pulsanti dell'esito si impilano, il principale sopra.
 
+## Answer feedback (27 December 2026)
+
+Chosen by the user from interactive mocks. Right and wrong answers share one
+grammar: the tablet frame flashes and a halo expands from its centre, green and
+gold with ✓ or red with ✗. A wrong answer also shakes the tablet, and the
+correct derivative stays in the badge as before. «Passa» and syntax errors get
+no effect: they are not wrong answers. With `prefers-reduced-motion` there is no
+shake and the halo only fades. The effect is triggered in `Board.judge`
+(`game/duel/board.ts`). Known limit: the answer that ends the duel switches to
+the result at once, so its effect is not visible.
+
 ## Esercizi: temi visti ∩ temi del docente
 
 Ogni esercizio di `content/fighter.json` ha un `theme`, calcolato da
