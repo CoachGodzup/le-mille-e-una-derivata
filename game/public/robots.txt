@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coachgodzup.github.io/palazzo_derivate/sitemap.xml
