@@ -270,6 +270,26 @@
   text-wrap: pretty;
 }
 
+.book-colophon dd + dd {
+  margin-top: 0.15rem;
+}
+
+.book-colophon a {
+  color: inherit;
+  text-decoration-color: var(--book-gold);
+  text-underline-offset: 0.18em;
+}
+
+.book-colophon a:hover,
+.book-colophon a:focus-visible {
+  color: var(--book-gold);
+}
+
+.book-colophon a:focus-visible {
+  outline: 2px solid var(--book-gold);
+  outline-offset: 2px;
+}
+
 /* The authors: the name first, large. In the document the role comes first. */
 .book-colophon .is-author {
   display: flex;
@@ -467,25 +487,37 @@
   }
 }
 
-/* The smallest phones: the credits and the last button still fit whole. */
-@media (max-width: 340px) and (max-height: 600px) {
-  .book-colophon {
-    grid-template-rows: minmax(4.5rem, 1fr) minmax(0, auto);
-    gap: 0.3rem;
-  }
-
+/* Low screens, upright or lying down: the credits still fit whole. */
+@media (max-width: 620px) and (max-height: 700px), (max-height: 450px) {
   .book-colophon-text,
   .book-colophon dl {
     gap: 0.25rem;
   }
 
+  .book-colophon h2 {
+    font-size: 1.25rem;
+  }
+
   .book-colophon dt,
   .book-colophon dd {
     font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  .book-colophon dd + dd {
+    margin-top: 0;
   }
 
   .book-colophon .is-author dd {
     font-size: 1rem;
+  }
+}
+
+/* The smallest phones: the picture gives way a little, and the last button fits. */
+@media (max-width: 340px) {
+  .book-colophon {
+    grid-template-rows: minmax(4.5rem, 1fr) minmax(0, auto);
+    gap: 0.3rem;
   }
 
   .book-next {

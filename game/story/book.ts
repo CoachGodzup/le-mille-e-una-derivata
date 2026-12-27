@@ -170,7 +170,15 @@ interface Author {
 
 interface Credit {
   label: string;
-  text: string;
+  /** One line each; `{link}` in the text is where the link to the source goes. */
+  items: { text: string; link?: { text: string; url: string } }[];
+}
+
+function creditLine({ text, link }: Credit["items"][number]): string {
+  const source = link
+    ? `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener">${escapeHtml(link.text)}</a>`
+    : "";
+  return `<dd>${escapeHtml(text).replace("{link}", () => source)}</dd>`;
 }
 
 /**
@@ -183,7 +191,8 @@ function creditsPage(alt: string): string {
       `<div class="is-author"><dt>${escapeHtml(role)}</dt><dd>${escapeHtml(name)}</dd></div>`,
   );
   const credits = catalogValue<Credit[]>("book.credits").map(
-    ({ label, text }) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(text)}</dd></div>`,
+    ({ label, items }) =>
+      `<div><dt>${escapeHtml(label)}</dt>${items.map(creditLine).join("")}</div>`,
   );
   return `
       <section class="book-colophon" aria-live="polite" hidden>
@@ -249,6 +258,7 @@ export function showTale(options: TaleOptions): void {
   const skip = q<HTMLButtonElement>(".book-skip");
   const colophon = dialog.querySelector<HTMLElement>(".book-colophon");
   const colophonPicture = colophon?.querySelector("img");
+  const credit = q<HTMLElement>(".book-credit");
   const dots = [...dialog.querySelectorAll<HTMLLIElement>(".book-dots li")];
   if (cover) q<HTMLElement>(".book-cover").style.setProperty("--cover", `url("${cover.image}")`);
   /** One plate ahead of the reader: all together they weigh 1.2 MB. */
@@ -321,6 +331,8 @@ export function showTale(options: TaleOptions): void {
     // Past the last plate there is only the page of the credits.
     figure.hidden = !plate;
     if (colophon) colophon.hidden = !!plate;
+    // That page already says it all, in full.
+    credit.hidden = !plate;
     if (colophonPicture && options.credits && i >= plates.length - 1) {
       colophonPicture.src = options.credits.image;
     }

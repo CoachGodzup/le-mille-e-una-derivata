@@ -81,11 +81,19 @@ async function expectCredits(page: Page): Promise<void> {
   await expect(plate).toBeHidden();
   const lines = [
     ...it.book.authors.flatMap(({ role, name }) => [role, name]),
-    ...it.book.credits.flatMap(({ label, text }) => [label, text]),
+    ...it.book.credits.flatMap(({ label, items }) => [
+      label,
+      ...items.map((item) => item.text.replace("{link}", "link" in item ? item.link.text : "")),
+    ]),
   ];
   for (const line of lines) {
     await expect(credits.getByText(line, { exact: true })).toBeInViewport({ ratio: 1 });
   }
+  await expect(credits.getByRole("link", { name: "gritz16" })).toHaveAttribute(
+    "href",
+    /^https:\/\/pixabay\.com\//,
+  );
+  await expect(credits.getByRole("link", { name: "Wikimedia Commons" })).toHaveCount(2);
   // The text never covers the picture.
   const picture = (await credits.locator("img").boundingBox())!;
   const words = (await credits.locator(".book-colophon-text").boundingBox())!;
