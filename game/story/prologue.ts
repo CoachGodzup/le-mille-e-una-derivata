@@ -245,6 +245,7 @@ function finaleStory(onDone: () => void, treasure = false, restart?: () => void)
     // libro» lascia il giocatore nella Camera.
     finalLabel: t(restart ? "story.finale.restart" : "story.finale.closeButton"),
     finalSkipLabel: restart ? t("story.finale.closeButton") : undefined,
+    authors: true,
     musicFrom: 150,
     ...victory(),
     onDone: (skipped) => (skipped || !restart ? onDone() : restart()),
@@ -263,6 +264,7 @@ export function showDemoEnd(restart: () => void): void {
     plates: [{ image: plate1, alt: t("story.demoEnd.alt"), text: t("story.demoEnd.text") }],
     finalLabel: t("story.finale.restart"),
     finalSkipLabel: t("story.finale.closeButton"),
+    authors: true,
     musicFrom: 150,
     onDone: (skipped) => {
       if (!skipped) restart();

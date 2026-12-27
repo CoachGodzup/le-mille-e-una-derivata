@@ -1,5 +1,13 @@
 # Il gioco — Crediti e licenze degli asset
 
+## Autori
+
+- **Elisabetta Repossi**: idea, storia, game design.
+- **Matteo Garza**: game design, direzione artistica, programmazione.
+
+Il gioco li mostra nell'ultima pagina del libro di Sherazade, quando il racconto
+finisce (finale e fine della demo).
+
 Tutti i file in `game/assets/` sono elencati qui. Sono ammessi asset con
 licenza CC0, OFL, CC-BY, CC-BY-SA o GPL verificata (dal 7 dicembre 2026; a
 qualità pari si preferisce CC0), più i brani musicali pubblicati dal progetto stesso su Pixabay e il brano del duello, **CC BY 3.0** (sezione Musica), le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo), e l'arancio dello stemma di Vespolate (sezione Illustrazione della corte), **CC BY 4.0**, usato su indicazione dell'autore.

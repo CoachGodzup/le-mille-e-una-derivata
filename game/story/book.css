@@ -291,6 +291,28 @@
   opacity: 0.7;
 }
 
+/* The authors, on the last plate of the tale: small, under the text. */
+.book-authors {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.book-authors[hidden] {
+  display: none;
+}
+
+.book-authors dt {
+  opacity: 0.75;
+}
+
+.book-authors dd {
+  margin: 0;
+  font-weight: 700;
+}
+
 .book-credit {
   margin: 0;
   color: rgb(243 230 200 / 55%);

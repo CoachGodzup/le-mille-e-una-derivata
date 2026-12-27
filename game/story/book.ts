@@ -13,7 +13,7 @@
  * `keepMusic` il brano accompagna anche la scena che segue (il prologo, l'arrivo).
  */
 import { query } from "../../shared/dom";
-import { t } from "../../shared/i18n";
+import { catalogValue, t } from "../../shared/i18n";
 import themeUrl from "../assets/audio/music/prologo.mp3";
 import { gameAudio } from "../audio/engine";
 import { backButton, turnWithKeys } from "./turning";
@@ -52,6 +52,8 @@ export interface TaleOptions {
   music?: { url: string; title: string };
   /** Crediti delle immagini, se non sono solo di Dulac. */
   credit?: string;
+  /** If true, the last plate also names the authors of the game (the end of the tale). */
+  authors?: boolean;
   /** Variante di stile (`is-passage`, `is-finale`). */
   variant?: string;
   /**
@@ -161,6 +163,22 @@ export function loadPicture(url: string, priority: "high" | "auto" = "auto"): Pr
   });
 }
 
+interface Author {
+  role: string;
+  name: string;
+}
+
+/** Who made the game, from the catalog: shown on the last plate of the tale. */
+const authorsList = (): string => `
+          <dl class="book-authors" aria-label="${escapeHtml(t("book.authorsLabel"))}" hidden>
+            ${catalogValue<Author[]>("book.authors")
+              .map(
+                ({ role, name }) =>
+                  `<div><dt>${escapeHtml(role)}</dt><dd>${escapeHtml(name)}</dd></div>`,
+              )
+              .join("")}
+          </dl>`;
+
 /** Apre il libro e chiama `onDone` quando il giocatore lo finisce o lo salta. */
 export function showTale(options: TaleOptions): void {
   const { plates, cover } = options;
@@ -174,6 +192,7 @@ export function showTale(options: TaleOptions): void {
         <figcaption class="book-caption">
           <blockquote class="book-voice" hidden></blockquote>
           <p class="book-text"></p>
+          ${options.authors ? authorsList() : ""}
         </figcaption>
       </figure>
       ${
@@ -211,6 +230,7 @@ export function showTale(options: TaleOptions): void {
   // Una tavola sola non ha niente da sfogliare.
   const back = dialog.querySelector<HTMLButtonElement>(".book-back");
   const skip = q<HTMLButtonElement>(".book-skip");
+  const authors = dialog.querySelector<HTMLElement>(".book-authors");
   const dots = [...dialog.querySelectorAll<HTMLLIElement>(".book-dots li")];
   if (cover) q<HTMLElement>(".book-cover").style.setProperty("--cover", `url("${cover.image}")`);
   /** One plate ahead of the reader: all together they weigh 1.2 MB. */
@@ -286,6 +306,7 @@ export function showTale(options: TaleOptions): void {
     if (options.finalSkipLabel) {
       skip.textContent = last ? options.finalSkipLabel : t("dialogue.skip");
     }
+    if (authors) authors.hidden = !last;
     back?.classList.toggle("is-first", i === 0);
     next.focus();
   };
