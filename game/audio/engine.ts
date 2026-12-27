@@ -57,6 +57,8 @@ function writeFlag(key: string, on: boolean): void {
 
 class GameAudio {
   private context?: AudioContext;
+  /** Created in advance, suspended, so that the first touch does not wait for it. */
+  private spare?: AudioContext;
   private musicGain?: GainNode;
   private sfxGain?: GainNode;
   private music?: HTMLAudioElement;
@@ -173,26 +175,53 @@ class GameAudio {
    * audio e avvia la musica, se attiva.
    */
   async unlock(): Promise<void> {
-    if (!this.context) {
-      try {
-        this.context = new AudioContext();
-      } catch {
-        return;
-      }
-      this.musicGain = this.context.createGain();
-      this.musicGain.gain.value = 0;
-      this.musicGain.connect(this.context.destination);
-      this.sfxGain = this.context.createGain();
-      this.sfxGain.gain.value = SFX_VOLUME;
-      this.sfxGain.connect(this.context.destination);
-      this.ambientGain = this.context.createGain();
-      this.ambientGain.gain.value = AMBIENT_VOLUME;
-      this.ambientGain.connect(this.context.destination);
-    }
+    this.createContext();
+    if (!this.context) return;
     if (this.context.state === "suspended" && document.visibilityState === "visible") {
       await this.context.resume().catch(() => undefined);
     }
     this.apply();
+  }
+
+  /**
+   * Creating the audio context takes about 150 ms on a slow phone: done inside
+   * the first touch it delayed the answer to it (INP). So it is created when the
+   * page is idle and kept aside, suspended; the first touch takes it and only
+   * resumes it (`docs/design/audio.md`).
+   */
+  createWhenIdle(): void {
+    const create = (): void => {
+      try {
+        this.spare ??= new AudioContext();
+      } catch {
+        // Without Web Audio the first touch tries again, and the game stays silent.
+      }
+    };
+    // After the load, so as not to delay the first picture; Safari has no `requestIdleCallback`.
+    const whenIdle = (): void => {
+      if ("requestIdleCallback" in window) window.requestIdleCallback(create);
+      else setTimeout(create, 200);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+  }
+
+  private createContext(): void {
+    if (this.context) return;
+    try {
+      this.context = this.spare ?? new AudioContext();
+    } catch {
+      return;
+    }
+    this.musicGain = this.context.createGain();
+    this.musicGain.gain.value = 0;
+    this.musicGain.connect(this.context.destination);
+    this.sfxGain = this.context.createGain();
+    this.sfxGain.gain.value = SFX_VOLUME;
+    this.sfxGain.connect(this.context.destination);
+    this.ambientGain = this.context.createGain();
+    this.ambientGain.gain.value = AMBIENT_VOLUME;
+    this.ambientGain.connect(this.context.destination);
   }
 
   /** Con la scheda in secondo piano la musica si ferma e riprende al ritorno. */
