@@ -2,7 +2,7 @@
 
 ## Autori
 
-- **Elisabetta Repossi**: idea, storia, game design.
+- **Elisabetta Repossi**: idea, storia, game design, aspetti didattici.
 - **Matteo Garza**: game design, direzione artistica, programmazione.
 
 Il gioco li mostra nell'ultima pagina del libro di Sherazade, quando il racconto

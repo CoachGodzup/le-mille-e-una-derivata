@@ -100,7 +100,7 @@ make stop   # spegne tutto
 
 ## Autori
 
-- **Elisabetta Repossi**: idea, storia, game design.
+- **Elisabetta Repossi**: idea, storia, game design, aspetti didattici.
 - **Matteo Garza**: game design, direzione artistica, programmazione.
 
 Gli autori degli asset esterni (tavole, musica, grafica) sono in `game/CREDITS.md`.

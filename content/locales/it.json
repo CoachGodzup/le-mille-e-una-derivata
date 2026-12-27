@@ -202,7 +202,7 @@
   "book": {
     "credit": "Tavole di Edmund Dulac (1907)",
     "authors": [
-      { "role": "Idea, storia, game design", "name": "Elisabetta Repossi" },
+      { "role": "Idea, storia, game design, aspetti didattici", "name": "Elisabetta Repossi" },
       { "role": "Game design, direzione artistica, programmazione", "name": "Matteo Garza" }
     ],
     "authorsLabel": "Autori",

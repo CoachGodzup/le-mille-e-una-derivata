@@ -202,7 +202,7 @@
   "book": {
     "credit": "Plates by Edmund Dulac (1907)",
     "authors": [
-      { "role": "Idea, story, game design", "name": "Elisabetta Repossi" },
+      { "role": "Idea, story, game design, educational design", "name": "Elisabetta Repossi" },
       { "role": "Game design, art direction, programming", "name": "Matteo Garza" }
     ],
     "authorsLabel": "Authors",
