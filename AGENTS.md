@@ -52,7 +52,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne; `make help` elenca gli altri (setup, test, lint, build, anteprima, deploy).
 - `eslint.config.js` e `.githooks/pre-commit`: regole di lint e controllo dei file prima di ogni commit (attivato da `npm install`); scelte in `docs/design/testing.md`, sezione «Qualità del codice».
 - `scripts/release.sh`: rilascio di una versione in due passi, `bump` (versione nei quattro file, commit `chore(release)`) sul ramo `pre-release` e `publish` (attesa della CI, merge in `main`, deploy di Pages, verifica delle pagine, tag annotato e GitHub Release, con le note prese da `CHANGELOG.md`). In Claude Code lo usa la skill `.claude/skills/release/`. Regole sui rami nella sezione «Branches and releases».
-- `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/` e di un vecchio indirizzo).
+- `scripts/deploy-online.sh`: ripubblica su GitHub Pages il `main` già online (test, build, avvio e attesa del workflow, verifica di `/` e di un vecchio indirizzo). Non può più inviare commit: `main` è protetto.
 - `.opencode/skills/`: workflow specialistici OpenCode (`palazzo-demo` per gameplay e verifica, `deploy-online` per pubblicare su GitHub Pages).
 - `.opencode/agent/`: subagenti specialistici:
   - `code-review.md`: code review (sola lettura, esegue lint e test);
@@ -92,7 +92,7 @@ PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npx playwright install chromium
 npm run test:local      # API + unit + E2E smoke desktop
 npm run test:e2e        # suite E2E completa, desktop + portrait
 npm run test:loading    # prestazioni di caricamento sulla build (Core Web Vitals e pesi)
-scripts/deploy-online.sh -m "feat: descrizione"  # pubblica su GitHub Pages
+scripts/deploy-online.sh  # ripubblica main su GitHub Pages, senza nuovi commit
 ```
 
 In locale si usa `npm run test:local` (API e unit completi, E2E smoke desktop); la suite E2E completa gira in CI su ogni push e pull request. Dettagli in `docs/design/testing.md`.
@@ -122,7 +122,7 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 
 ## Branches and releases
 
-From 28 December 2026 nobody commits or merges straight into `main`: every push to `main` publishes the site.
+From 28 December 2026 nobody commits or merges straight into `main`: every push to `main` publishes the site. GitHub enforces it: `main` changes only through a pull request, for the owner too, and cannot be force-pushed or deleted.
 
 - All work goes through a branch and a pull request whose base is **`pre-release`**, not `main`. Cut the branch from `origin/pre-release`.
 - `pre-release` is permanent and always holds the next version: the version is bumped there once, and each pull request adds its line to the upcoming section of `CHANGELOG.md`.
