@@ -46,6 +46,8 @@ ruotandolo) e ricolorato in oro `#b8862e`.
 Ritocco: ritagliato al quadrato e ridotto a 192 px (WebP con trasparenza); la
 stella d'oro a otto punte sopra è disegnata in codice.
 
+`loading-book.svg` (the book that covers a wait): drawn for this project.
+
 ## Font — `assets/fonts/`
 
 **Atkinson Hyperlegible Next** (interfaccia), © The Atkinson Hyperlegible Next

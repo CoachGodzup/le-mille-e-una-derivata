@@ -37,13 +37,25 @@ test("the book turns its pages until the room is ready", async ({ page }) => {
   const release = await hold(page, GAME);
   await page.goto("/?stanza=cucina", { waitUntil: "commit" });
   const loader = page.locator("#loader");
-  await expect(loader.locator("svg")).toHaveCSS("opacity", "1");
+  await expect(loader.locator(".loader-book")).toHaveCSS("opacity", "1");
   await expect(loader.getByRole("button")).not.toBeVisible();
 
   release();
   await expect(page.locator("#welcome-dialog")).toBeVisible();
   await expect(loader).not.toBeVisible();
   await expect(page.locator("#room-title")).not.toHaveText("La Corte delle Meridiane");
+});
+
+test("the page of the book turns even before any code arrives", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await prepareGame(page);
+  const release = await hold(page, GAME);
+  await page.goto("/?stanza=cucina", { waitUntil: "commit" });
+  const book = page.locator(".loader-book");
+  await expect(book).toHaveCSS("opacity", "1");
+  const first = await book.screenshot();
+  await expect.poll(async () => first.equals(await book.screenshot())).toBe(false);
+  release();
 });
 
 test("the prologue downloads the music and the plates only when they are needed", async ({
@@ -114,7 +126,7 @@ test("the book also waits for the code of the room, and after a while it says so
   await page.goto("/?stanza=cucina", { waitUntil: "commit" });
   const loader = page.locator("#loader");
   const reload = loader.getByRole("button");
-  await expect(loader.locator("svg")).toHaveCSS("opacity", "1");
+  await expect(loader.locator(".loader-book")).toHaveCSS("opacity", "1");
   await expect(reload).not.toBeVisible();
   await skipLongWait(page);
   await expect(reload).toBeVisible();

@@ -223,17 +223,7 @@
         animation: loader-in 0.3s 0.3s forwards;
       }
       .loader-book {
-        width: min(240px, 60vw);
-        overflow: visible;
-        stroke: #3a2418;
-        stroke-width: 4;
-        stroke-linejoin: round;
-      }
-      .loader-binding {
-        fill: #b5554a;
-      }
-      .loader-page {
-        fill: #fff3d6;
+        width: min(244px, 61vw);
       }
       .loader-label {
         margin: 0;
@@ -307,9 +297,6 @@
         .loader .loader-late {
           animation-delay: 12s !important;
         }
-        .loader-page:has(animate) {
-          display: none;
-        }
         .loader.is-done:not(.is-waiting) {
           transition: none;
         }
@@ -344,23 +331,7 @@
     <!-- The book that turns its pages while the game loads (`ui/loader.ts`). The texts are in
          two languages until the game arrives and picks its own. -->
     <div id="loader" class="loader">
-      <svg class="loader-book" viewBox="0 0 240 150" aria-hidden="true">
-        <path
-          class="loader-binding"
-          d="M20 44Q20 38 26 38H214Q220 38 220 44V128Q220 134 214 134H132Q120 142 108 134H26Q20 134 20 128Z"
-        />
-        <path class="loader-page" d="M120 122C89 108 58 106 32 118V36C58 24 89 26 120 40Z" />
-        <path class="loader-page" d="M120 122C151 108 182 106 208 118V36C182 24 151 26 120 40Z" />
-        <path class="loader-page" d="M120 122C151 108 182 106 208 118V36C182 24 151 26 120 40Z">
-          <animate
-            attributeName="d"
-            dur="1.7s"
-            repeatCount="indefinite"
-            keyTimes="0;0.2;0.36;0.47;0.58;0.74;0.9;1"
-            values="M120 122C151 108 182 106 208 118V36C182 24 151 26 120 40Z;M120 122C156 103 183 96 200 101V19C183 14 156 21 120 40Z;M120 122C153 103 165 90 164 85V3C165 8 153 21 120 40Z;M120 122C140 108 136 94 120 82V0C136 12 140 26 120 40Z;M120 122C122 103 103 90 76 85V3C103 8 122 21 120 40Z;M120 122C101 103 71 96 40 101V19C71 14 101 21 120 40Z;M120 122C89 108 58 106 32 118V36C58 24 89 26 120 40Z;M120 122C89 108 58 106 32 118V36C58 24 89 26 120 40Z"
-          />
-        </path>
-      </svg>
+      <img class="loader-book" src="./assets/ui/loading-book.svg?inline" alt="" />
       <p class="loader-label" role="status" data-i18n="loader.loading">Caricamento · Loading</p>
       <div class="loader-late">
         <p data-i18n="loader.late">

@@ -1,15 +1,12 @@
 /**
  * The book that turns its pages while something loads. Markup and style are in
- * `index.html`, because it has to be on screen before this code arrives
- * (`docs/design/loading.md`).
+ * `index.html`, because it has to be on screen before this code arrives; the
+ * drawing is `assets/ui/loading-book.svg` (`docs/design/loading.md`).
  */
 import { byId, query } from "../../shared/dom";
 
-const pages = (): SVGSVGElement => query<SVGSVGElement>(byId("loader"), "svg");
-
 export function hideLoader(): void {
   byId("loader").classList.add("is-done");
-  pages().pauseAnimations();
 }
 
 interface LoaderOptions {
@@ -23,7 +20,6 @@ function showLoader({ hidePage = false }: LoaderOptions): void {
   if (!classList.contains("is-done")) return;
   classList.toggle("is-waiting", !hidePage);
   classList.remove("is-done");
-  pages().unpauseAnimations();
 }
 
 /**
@@ -43,7 +39,8 @@ export async function withLoader<T>(
   } catch (error) {
     console.error(error);
     byId("loader").classList.add("is-failed");
-    pages().pauseAnimations();
+    // Nothing is coming: the page stops turning.
+    query<HTMLImageElement>(byId("loader"), ".loader-book").src += "#still";
     return undefined;
   }
 }

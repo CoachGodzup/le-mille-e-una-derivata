@@ -8,6 +8,7 @@ or teach with it. Earlier versions are in the
 
 - Water and steam move again in the lit Court, Kitchen, Bazaar and Hammam, where they froze right after the lights came on.
 - The water of the Fountains flows more smoothly; iPhone and iPad keep the lighter pace, to stay cool.
+- In the book that covers a wait, the turning page now shows both its sides instead of vanishing halfway, and it also turns during the very first wait.
 
 ## v0.15.0
 
