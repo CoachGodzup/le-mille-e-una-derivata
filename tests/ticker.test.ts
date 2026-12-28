@@ -47,6 +47,7 @@ beforeEach(() => {
     querySelector: () => cover,
     addEventListener: () => undefined,
   });
+  vi.stubGlobal("navigator", { userAgent: "", maxTouchPoints: 0 });
   vi.stubGlobal("Element", FakeElement);
   vi.stubGlobal(
     "MutationObserver",
@@ -83,19 +84,29 @@ describe("ticker", () => {
     expect(frames).toHaveLength(0);
   });
 
-  it("steps at most `rate()` times a second while a subscriber is busy", async () => {
-    const { subscribe, rate } = await load();
+  it("steps at every refresh while a subscriber is busy", async () => {
+    const { subscribe } = await load();
     const busy = vi.fn(() => true);
     subscribe(busy);
     runFrame(0);
-    expect(frames).toHaveLength(0);
-    // The next frame is asked for just before the step is due, never earlier.
-    vi.advanceTimersByTime(1000 / rate() / 2);
-    expect(frames).toHaveLength(0);
-    vi.advanceTimersByTime(1000 / rate() / 2);
     expect(frames).toHaveLength(1);
-    runFrame(1000 / rate());
-    expect(busy).toHaveBeenLastCalledWith({ now: 1000 / rate(), dt: 1 / rate() });
+    runFrame(16);
+    expect(busy).toHaveBeenLastCalledWith({ now: 16, dt: 0.016 });
+    expect(frames).toHaveLength(1);
+  });
+
+  it("on an iPhone waits between two steps, without asking for frames", async () => {
+    vi.stubGlobal("navigator", {
+      userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)",
+      maxTouchPoints: 5,
+    });
+    const { subscribe } = await load();
+    subscribe(() => true);
+    runFrame(0);
+    vi.advanceTimersByTime(1000 / 60);
+    expect(frames).toHaveLength(0);
+    vi.advanceTimersByTime(1000 / 60);
+    expect(frames).toHaveLength(1);
   });
 
   it("starts again from dt 0 when woken after a sleep", async () => {

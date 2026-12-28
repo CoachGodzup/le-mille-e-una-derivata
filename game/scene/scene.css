@@ -63,6 +63,9 @@
    the other windows darken it. Animations resume where they were. The ticker
    (`ticker.ts`) decides the pause for both the CSS animations and the shaders,
    and marks it with this class. */
+.scene-paused #room-stage,
+.scene-paused #room-stage::before,
+.scene-paused #room-stage::after,
 .scene-paused #room-stage *,
 .scene-paused #room-stage *::before,
 .scene-paused #room-stage *::after {
@@ -97,10 +100,10 @@
 
 /*
  * The thin water threads (`waterThread` in `water.ts`): the stripes move down one
- * step (26 units) and start again, in jumps of 15 a second.
+ * step (26 units) and start again.
  */
 .water-thread {
-  animation: water-thread 0.6s steps(9) infinite;
+  animation: water-thread 0.6s linear infinite;
 }
 
 @keyframes water-thread {

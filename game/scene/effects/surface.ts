@@ -12,7 +12,8 @@
  *   part of those half in view (`Part`): on a phone held upright the scene is
  *   wider than the screen;
  * - frames equal to the one already on the canvas (`key`): when nothing changes
- *   the effect tells the ticker, which sleeps until the room changes again;
+ *   and nothing is moving (`moving`) the effect tells the ticker, which sleeps
+ *   until the room changes again;
  * - twin surfaces (same size and same `data-*`): the first is computed and
  *   copied onto the others;
  * - periodic effects (`loop`) after the first round: the shader computes it once,
@@ -21,13 +22,16 @@
  *   the ticker is paused.
  */
 
-import { rate, subscribe, wake, type Frame } from "../ticker";
+import { subscribe, wake, type Frame } from "../ticker";
 
 /**
  * Below about 128 × 129 pixels Chrome keeps a 2D canvas in CPU memory: copying
  * the WebGL drawing onto it may force a read back from the GPU. Better stay above.
  */
 const MIN_PIXELS = 17000;
+
+/** Frames per second of a recorded round (`loop`): more would only cost memory. */
+const FILM_FPS = 60;
 
 const VERT = `attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 
@@ -49,6 +53,12 @@ export interface SurfaceEffect {
   step?: (dt: number, reduced: boolean) => void;
   /** Identifica il fotogramma: se è quello già sul canvas, non si ridisegna. */
   key: (surface: HTMLCanvasElement, time: number, still: boolean) => string;
+  /**
+   * Whether the drawing follows `time`. The effect then stays awake between two
+   * frames with the same `key`: steam changes 15 times a second, the ticker steps
+   * more often. Without it, an unchanged `key` means the surface is at rest.
+   */
+  moving?: (surface: HTMLCanvasElement) => boolean;
   /**
    * Durata in secondi di un effetto periodico, se lo è: il primo giro si registra
    * e lo shader non serve più. A `time` + durata il disegno dev'essere identico.
@@ -322,12 +332,16 @@ export function startSurfaces(effect: SurfaceEffect): void {
     };
     const films = new Map<string, Film>();
     const start = performance.now();
-    // The current step: films move on one frame at a time, without jumps.
-    let step = 0;
     /** A recorded round (`loop`): records the frame the first time, then copies it. */
-    const playFilm = (surface: HTMLCanvasElement, sign: string, loopTime: number): void => {
-      const frames = Math.round(loopTime * rate());
-      const frame = step % frames;
+    const playFilm = (
+      surface: HTMLCanvasElement,
+      sign: string,
+      loopTime: number,
+      time: number,
+    ): void => {
+      const frames = Math.round(loopTime * FILM_FPS);
+      const frame = Math.floor(time * FILM_FPS) % frames;
+      if (drawn.get(surface) === `film ${frame}`) return;
       let film = films.get(sign);
       if (!film) films.set(sign, (film = createFilm(surface, frames)));
       if (film.recorded.has(frame)) passFrame(film, surface, frame, false);
@@ -337,10 +351,9 @@ export function startSurfaces(effect: SurfaceEffect): void {
       }
       drawn.set(surface, `film ${frame}`);
     };
-    /** One step of the effect: `true` while some surface changed. */
+    /** One step of the effect: `true` while some surface changed or is moving. */
     const tick = ({ now, dt }: Frame): boolean => {
       effect.step?.(dt, reduced);
-      step += 1;
       const time = (now - start) / 1000;
       const complete =
         document.getElementById("room-stage")?.classList.contains("is-complete") ?? false;
@@ -353,10 +366,11 @@ export function startSurfaces(effect: SurfaceEffect): void {
         const still = reduced || (!complete && surface.closest(".layer-background") !== null);
         const loopTime = still ? undefined : effect.loop?.(surface);
         if (loopTime !== undefined) {
-          playFilm(surface, sign, loopTime);
+          playFilm(surface, sign, loopTime, time);
           busy = true;
           continue;
         }
+        if (!still && effect.moving?.(surface)) busy = true;
         // Still frames are drawn whole: they are not drawn again.
         const part = still ? undefined : parts.get(surface);
         const key = `${effect.key(surface, time, still)}|${part ? `${part.x},${part.y},${part.w},${part.h}` : "whole"}`;

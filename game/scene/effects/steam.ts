@@ -133,6 +133,7 @@ const startSteam = (): void =>
     // Lo shader campiona il tempo a `fps`: fra un passo e l'altro il disegno è identico.
     key: ({ dataset }, time, still) =>
       still || dataset.frozen ? "still" : String(Math.floor(time * Number(dataset.fps))),
+    moving: ({ dataset }) => !dataset.frozen,
     uniforms: ({ dataset: d }, time, still) => ({
       uTime: still || d.frozen ? STILL_TIME : time,
       uSeed: Number(d.seed),
