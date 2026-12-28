@@ -9,5 +9,5 @@ or teach with it. Earlier versions are in the
 - The duel answers now show a flash and a halo, green with ✓ or red with ✗; a wrong answer also shakes the tablet.
 - A credits page closes the tale.
 - The book plates load faster (WebP).
-- The prologue opens sooner, while the game is still loading.
+- The prologue opens sooner, while the game is still loading, and a page-turning book covers the wait before the arrival at the palace.
 - Better page titles, social cards and share pages for search engines and links.

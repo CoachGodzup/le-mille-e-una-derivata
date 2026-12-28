@@ -40,7 +40,7 @@ import torre from "../assets/tavole/torre.webp";
 import visir from "../assets/tavole/visir.webp";
 import { gameAudio } from "../audio/engine";
 import { musicFile } from "../audio/tracks";
-import { showArrival } from "./arrival";
+import { loadArrivalFigures, showArrival } from "./arrival";
 import { loadPicture, showTale, type TalePlate } from "./book";
 import { showDialogue, type DialogueLine } from "./dialogue";
 
@@ -164,10 +164,11 @@ export function showPrologue(onDone: () => void, onPicturesReady?: () => void): 
     // La musica del prologo continua nell'arrivo e sfuma quando si entra.
     keepMusic: true,
     ...(onPicturesReady ? { onPicturesReady } : {}),
+    onLastPlate: () => void loadArrivalFigures(),
     onDone: (skipped, release) =>
       skipped
         ? done()
-        : showArrival(() => {
+        : void showArrival(() => {
             release();
             done();
           }),
