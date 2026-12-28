@@ -4,6 +4,8 @@ What changed in each published version of the game, written for people who play
 or teach with it. Earlier versions are in the
 [GitHub Releases](https://github.com/CoachGodzup/palazzo_derivate/releases).
 
+## v0.16.0
+
 ## v0.15.0
 
 - The first tap in the prologue answers sooner on slow phones.
