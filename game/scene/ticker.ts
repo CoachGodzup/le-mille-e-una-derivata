@@ -11,10 +11,11 @@
  * - pauses while a window covers the room (puzzle, map, book, duel) or the tab
  *   is hidden. The same pause stops the CSS animations of the room, through the
  *   `PAUSED_CLASS` on the root element (`scene.css`);
- * - steps at most `rate()` times a second, and between two steps asks for no
- *   frame: each one makes the browser redo style, paint and layers for every
- *   CSS animation of the room, which otherwise run alone on the compositor.
+ * - steps once per screen refresh; on iPhone and iPad at most `APPLE_TOUCH_FPS`
+ *   times a second, and between two steps it asks for no frame there.
  */
+
+import { isAppleTouch } from "./device";
 
 /** Windows above the room: the book and the duel hide it, the others darken it. */
 const COVERS = ".book[open]:not(.is-leaving), .duel[open], .modal[open]";
@@ -25,9 +26,12 @@ const WINDOWS = ".book, .duel, .modal";
 /** Class on the root element while the room is paused. */
 export const PAUSED_CLASS = "scene-paused";
 
+/** Steps per second at most on iPhone and iPad, to keep them cool. */
+const APPLE_TOUCH_FPS = 30;
+
 /**
- * Lead on the wait between two steps, in ms: the frame asked for lands on the
- * next refresh, and without a margin the loop would sometimes skip one at 60 Hz.
+ * Lead on the wait between two capped steps, in ms: the frame asked for lands on
+ * the next refresh, and without a margin the loop would sometimes skip one.
  */
 const SLACK = 4;
 
@@ -43,22 +47,19 @@ export interface Frame {
 
 /**
  * One step of work. Returns `true` while there is more to do (something moved or
- * is still moving), `false` when the result would not change: once every
- * subscriber says so, the ticker sleeps until `wake()`.
+ * is still moving), `false` when no later step would change the result either:
+ * once every subscriber says so, the ticker sleeps until `wake()`. A step with
+ * nothing new in the middle of a movement must still return `true`.
  */
 export type Subscriber = (frame: Frame) => boolean;
 
 const subscribers = new Set<Subscriber>();
-const fps = 30;
 let paused = false;
 /** A step is scheduled (timer or frame). */
 let scheduled = false;
 /** Time of the last step; unset after a pause or a sleep (the next `dt` is 0). */
 let last: number | undefined;
 let started = false;
-
-/** Steps per second at most: 30 on every screen, phones included (decided 26 December 2026). */
-export const rate = (): number => fps;
 
 export const isPaused = (): boolean => paused;
 
@@ -78,8 +79,12 @@ function step(now: number): void {
     last = undefined;
     return;
   }
-  const wait = 1000 / fps - SLACK - (performance.now() - now);
   scheduled = true;
+  if (!isAppleTouch()) {
+    window.requestAnimationFrame(step);
+    return;
+  }
+  const wait = 1000 / APPLE_TOUCH_FPS - SLACK - (performance.now() - now);
   window.setTimeout(() => window.requestAnimationFrame(step), Math.max(0, wait));
 }
 

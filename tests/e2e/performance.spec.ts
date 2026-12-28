@@ -81,11 +81,13 @@ async function waitForFrames(page: Page, frames: number): Promise<void> {
 }
 
 /** L'anteprima accende tutta la sala senza risolverne gli enigmi. */
-async function lightFountains(page: Page): Promise<void> {
-  await page.goto("/?stanza=fontane&anteprima");
+async function lightRoom(page: Page, slug: string): Promise<void> {
+  await page.goto(`/?stanza=${slug}&anteprima`);
   await page.getByRole("button", { name: /Accendi o spegni/ }).click();
   await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
 }
+
+const lightFountains = (page: Page): Promise<void> => lightRoom(page, "fontane");
 
 test.beforeEach(async ({ page }) => {
   await prepareGame(page);
@@ -185,6 +187,49 @@ test.describe("fontane con le animazioni accese", () => {
     });
     expect(delays[Math.floor(delays.length / 2)]).toBeLessThan(KEY_BUDGET_MS);
   });
+});
+
+test.describe("sale accese con l'acqua o il vapore", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  // Steam repeats a frame between two of its own steps: the ticker once took that
+  // for a room at rest and stopped it for good, a few frames after the lights.
+  for (const slug of ["corte", "cucina", "bazar", "hammam"]) {
+    test(`${slug}: the shaders keep moving`, async ({ page }) => {
+      await lightRoom(page, slug);
+      await waitForFrames(page, 20);
+    });
+
+    test(`${slug}: an open window stops the whole room, then it starts again`, async ({ page }) => {
+      // A finished game: the preview would switch the lights off again.
+      await saveSolved(page, slug, () => true);
+      await page.goto(`/?stanza=${slug}`);
+      await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
+      await expect(page.locator("#welcome-dialog")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.locator("#welcome-dialog")).toBeHidden();
+      await waitForFrames(page, 5);
+      await page.getByRole("button", { name: "Mappa del palazzo" }).click();
+      const map = page.locator("#map-dialog");
+      await expect(map).toBeVisible();
+      await page.waitForTimeout(300);
+      expect((await workDuring(page, 1000)).copies).toBe(0);
+      const running = await page.evaluate(() =>
+        document
+          .getAnimations()
+          .filter(({ playState, effect }) => {
+            const target = effect instanceof KeyframeEffect ? effect.target : null;
+            return playState === "running" && target?.closest("#room-stage");
+          })
+          .map((animation) => (animation instanceof CSSAnimation ? animation.animationName : "?")),
+      );
+      expect(running).toEqual([]);
+
+      await page.keyboard.press("Escape");
+      await expect(map).toBeHidden();
+      await waitForFrames(page, 5);
+    });
+  }
 });
 
 test("con le animazioni ridotte le fontane disegnano una volta sola", async ({ page }) => {
