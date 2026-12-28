@@ -4,7 +4,7 @@ Reusable interface components live in `design-system/`, with Storybook as their 
 
 ## Decisions
 
-- **It is a future separate project, under the MIT licence** (28 December 2026). It may leave this repository, so it already behaves as a guest: its own `package.json` (npm workspace), licence, credits and README, no imports from `game/`, `fighter/` or `shared/` (ESLint enforces it), no names from the Palace. MIT instead of CC0, considered first, so that copies keep the name of the author.
+- **It is a future separate project, under the MIT licence** (28 December 2026). It may leave this repository, so it already behaves as a guest: its own `package.json` (npm workspace), licence, credits and README, no imports from `game/`, `fighter/` or `shared/` (ESLint enforces it), no names from the Palace. The game has no licence for now (28 December 2026): it is not officially released yet, and MIT may come back later. Versions up to v0.14.0 stay MIT. The design system is MIT instead of CC0, considered first, so that copies keep the name of the author.
 - **Only CC0 assets, and CC0 or MIT code, enter it.** The game also accepts OFL, CC-BY, CC-BY-SA and GPL assets; those stay in `game/assets/`. Fonts too: the theme only names them.
 - **No framework**, as in the game. Any page can use a component, including the teacher panel.
 - **One source for the values.** The game's `--theme-*` variables point to `--ds-*` where a token exists. The others move when a component needs them.
