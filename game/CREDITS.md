@@ -27,6 +27,7 @@ licenza in `assets/ui/LICENSE-Kenney.txt`.
 | ------------------------------ | ------------------------- | ----------------------------- |
 | `panel_brown.png`              | stesso nome               | nessuno                       |
 | `button_brown.png`             | stesso nome               | nessuno                       |
+| `button_green.png`             | `button_brown.png`        | ricolorato in verde           |
 | `round_brown.png`              | stesso nome               | nessuno                       |
 | `minimap_icon_star_yellow.png` | stesso nome               | nessuno                       |
 | `minimap_icon_star_white.png`  | stesso nome               | nessuno                       |
