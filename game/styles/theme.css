@@ -142,7 +142,7 @@
 :root[data-theme="notte"] {
   color-scheme: light;
 
-  /* Colori del tema; quelli `--ds-*` arrivano da design-system/themes/kenney/. */
+  /* Colori del tema; quelli `--ds-*` arrivano da maiolica-ui/themes/kenney/. */
   --theme-sky: #47c4e0;
   --theme-ink: var(--ds-ink);
   --theme-ink-soft: #6b4a33;
@@ -162,7 +162,7 @@
   --theme-story-font: "IM Fell DW Pica", "Iowan Old Style", Palatino, Georgia, serif;
   --theme-math-font: Formula, "Latin Modern Math", "Cambria Math", serif;
 
-  /* Cornici (Kenney, UI Pack Adventure); quelle dei pulsanti sono in design-system/. */
+  /* Cornici (Kenney, UI Pack Adventure); quelle dei pulsanti sono in maiolica-ui/. */
   --theme-panel: url("../assets/ui/panel_brown.png");
   --theme-button-round: url("../assets/ui/round_brown.png");
   --theme-ribbon: url("../assets/ui/banner_hanging_dark.png");

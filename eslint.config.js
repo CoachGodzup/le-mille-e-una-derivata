@@ -11,9 +11,9 @@ import tseslint from "typescript-eslint";
  */
 const LAYERS = [
   {
-    target: "./design-system",
+    target: "./maiolica-ui",
     from: ["./game", "./fighter", "./shared"],
-    message: "design-system/ must work in other projects: it imports nothing from this one.",
+    message: "maiolica-ui/ must work in other projects: it imports nothing from this one.",
   },
   {
     target: "./shared",
@@ -41,7 +41,7 @@ export default tseslint.config(
       "**/node_modules/",
       "dist/",
       "dist-fighter/",
-      "design-system/dist/",
+      "maiolica-ui/dist/",
       ".claude/",
       "coverage/",
       "playwright-report/",
@@ -127,7 +127,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["**/*.config.ts", "**/*.stories.ts", "design-system/.storybook/*.ts"],
+    files: ["**/*.config.ts", "**/*.stories.ts", "maiolica-ui/.storybook/*.ts"],
     rules: { "import-x/no-default-export": "off" },
   },
   {

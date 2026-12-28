@@ -39,7 +39,7 @@ jobs:
       - run: npm run coverage:unit
 
   # Storybook needs Node 22; the game still supports Node 20.
-  design-system:
+  maiolica-ui:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

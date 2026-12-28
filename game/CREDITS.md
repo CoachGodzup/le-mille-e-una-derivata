@@ -32,7 +32,7 @@ licenza in `assets/ui/LICENSE-Kenney.txt`.
 | `banner_hanging_dark.png`      | `banner_hanging.png`      | scurito (×0,80) per contrasto |
 
 Le cornici dei pulsanti (Kenney, **CC0 1.0**) stanno in
-`design-system/`, con i loro crediti in `design-system/CREDITS.md`.
+`maiolica-ui/`, con i loro crediti in `maiolica-ui/CREDITS.md`.
 
 `corner_girih.svg` (gli angoli della tavoletta del duello): **«Islamic
 corners»** di ornamentsart, Openclipart 205664

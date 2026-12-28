@@ -2,7 +2,7 @@
 import {
   createStateButton,
   type StateButtonOptions,
-} from "../../design-system/components/state-button/state-button";
+} from "../../maiolica-ui/components/state-button/state-button";
 import { byId, query } from "../../shared/dom";
 import { numberWord, t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";

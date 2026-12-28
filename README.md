@@ -43,7 +43,7 @@ flowchart TB
     gioco["game/<br>interfaccia, sale, progressi"] --> motore["fighter/<br>motore del duello"]
     gioco --> comune["shared/<br>lingue, tastiera, verifica di prova"]
     motore --> comune
-    gioco --> ds["design-system/<br>componenti riusabili"]
+    gioco --> ds["maiolica-ui/<br>design system"]
   end
   subgraph api["Backend FastAPI"]
     server["server/<br>parser con whitelist e SymPy"]
@@ -53,15 +53,15 @@ flowchart TB
   gioco -- "POST /api/puzzles/{id}/verify" --> server
 ```
 
-| Cartella         | Che cosa contiene                                                                      |
-| ---------------- | -------------------------------------------------------------------------------------- |
-| `game/`          | il gioco in TypeScript, senza framework; `main.ts` monta i pezzi, poi ognuno sta da sé |
-| `fighter/`       | il motore del duello, usato anche da Derivator, una demo a parte                       |
-| `shared/`        | ciò che serve a entrambi                                                               |
-| `design-system/` | componenti e temi riusabili, con il catalogo Storybook (`npm run storybook`)           |
-| `server/`        | l'API REST che verifica le derivate                                                    |
-| `content/`       | testi ed enigmi, sorgente unica per gioco e backend                                    |
-| `tests/`         | test unitari ed end-to-end; quelli dell'API sono in `server/tests/`                    |
+| Cartella       | Che cosa contiene                                                                      |
+| -------------- | -------------------------------------------------------------------------------------- |
+| `game/`        | il gioco in TypeScript, senza framework; `main.ts` monta i pezzi, poi ognuno sta da sé |
+| `fighter/`     | il motore del duello, usato anche da Derivator, una demo a parte                       |
+| `shared/`      | ciò che serve a entrambi                                                               |
+| `maiolica-ui/` | componenti e temi riusabili, con il catalogo Storybook (`npm run storybook`)           |
+| `server/`      | l'API REST che verifica le derivate                                                    |
+| `content/`     | testi ed enigmi, sorgente unica per gioco e backend                                    |
+| `tests/`       | test unitari ed end-to-end; quelli dell'API sono in `server/tests/`                    |
 
 Dentro `game/`, le regole (`campaign/`, `progress/`, `verification/`, `network/`) non conoscono la pagina; `ui/` disegna, `flow/` decide che cosa succede dopo. Per leggere il codice conviene partire da `game/main.ts`, poi `game/flow/room.ts`.
 
@@ -114,4 +114,4 @@ Gli autori degli asset esterni (tavole, musica, grafica) sono in `game/CREDITS.m
 - Leggi `AGENTS.md` e `docs/GIOCO.md`; le decisioni di design sono in `docs/design/` e nel game design document `docs/GDD.md`.
 - Prima di proporre una modifica esegui `make lint` e `make test-veloce`; la suite completa è `make test`. Un hook di git, attivato da `npm install`, controlla con Prettier ed ESLint i file di ogni commit.
 - Lavora su un ramo e apri una pull request verso `pre-release`, il ramo che raccoglie la prossima versione. Niente commit diretti su `main`: ogni push lì pubblica il gioco.
-- Il gioco non ha ancora una licenza: il codice si può leggere, ma per riusarlo serve il permesso degli autori. Fa eccezione `design-system/`, con licenza MIT (`design-system/LICENSE`). Le versioni fino alla v0.14.0 restano MIT. Gli asset esterni hanno le licenze elencate in `game/CREDITS.md`.
+- Il gioco non ha ancora una licenza: il codice si può leggere, ma per riusarlo serve il permesso degli autori. Fa eccezione `maiolica-ui/`, con licenza MIT (`maiolica-ui/LICENSE`). Le versioni fino alla v0.14.0 restano MIT. Gli asset esterni hanno le licenze elencate in `game/CREDITS.md`.

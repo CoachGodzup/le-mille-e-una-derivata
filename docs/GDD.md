@@ -597,7 +597,7 @@ Account e classi oltre al pannello docente, ampliamento del perimetro senza rich
 
 ## 13. Crediti, fonti e licenze
 
-- Codice del progetto: nessuna licenza per ora, tutti i diritti riservati (dal 28 dicembre 2026; le versioni fino alla v0.14.0 restano MIT). Fa eccezione `design-system/`, con licenza MIT.
+- Codice del progetto: nessuna licenza per ora, tutti i diritti riservati (dal 28 dicembre 2026; le versioni fino alla v0.14.0 restano MIT). Fa eccezione `maiolica-ui/`, con licenza MIT.
 - Asset di gioco: `game/CREDITS.md` (Kenney CC0, Openclipart CC0, CC BY-SA di Bluce e Cronholm144, pubblico dominio per Dulac e al-Jazari, CC BY 4.0 per l'arancio di Vespolate, OFL per i font, musica del progetto su Pixabay e brano del duello CC BY 3.0).
 - Asset di Derivator: `fighter/CREDITS.md`.
 - Fonti narrative e di progetto: `docs/design/fonti/` (canovaccio del 2 dicembre 2026, progetto del ladro del 7 dicembre 2026, letture, osservatorio, specifica di Derivator).

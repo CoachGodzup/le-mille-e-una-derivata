@@ -1,4 +1,6 @@
-# Design system
+# Maiolica UI
+
+_Maiolica_ is Italian painted and glazed pottery, often tiles: small pieces that make up a wall.
 
 Interface components and themes for small games and the tools around them. No framework: a component is a function that returns a DOM element, plus a sheet.
 

@@ -129,7 +129,7 @@ I pulsanti hanno un target minimo di 44×44 px. La scena è decorativa (`aria-hi
 | Reawakened      | `--ds-frame-done` (green)  | round ✓ on the corner + «fatto · {score} punti», no arrow |
 | Locked (`exit`) | `--ds-frame-locked` (grey) | `disabled`, «bloccato · …», no arrow                      |
 
-The button is the **State button** of the design system ([`design-system.md`](design-system.md)). Each state has its own frame colour, sign and words. Open and solved buttons used to share the wood frame, and with the «spento» wording gone players could not tell what was still to do.
+The button is the **State button** of the design system ([`maiolica-ui.md`](maiolica-ui.md)). Each state has its own frame colour, sign and words. Open and solved buttons used to share the wood frame, and with the «spento» wording gone players could not tell what was still to do.
 
 Grey and the word «bloccato» («locked») are reserved for the locked exit, so open mechanisms no longer look disabled on a phone. Their status shows the rule alone, with no «spento» or «Tocca» (nor the English counterparts).
 

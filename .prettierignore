@@ -1,7 +1,7 @@
 node_modules/
 dist/
 dist-fighter/
-design-system/dist/
+maiolica-ui/dist/
 .claude/
 coverage/
 playwright-report/

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "design-system"
+    "maiolica-ui"
   ],
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
@@ -15,8 +15,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "fighter": "vite --config vite.fighter.config.ts",
     "build:fighter": "tsc --noEmit && vite build --config vite.fighter.config.ts",
-    "storybook": "npm run storybook --workspace design-system",
-    "build:storybook": "npm run build --workspace design-system",
+    "storybook": "npm run storybook --workspace maiolica-ui",
+    "build:storybook": "npm run build --workspace maiolica-ui",
     "test": "npm run test:api && npm run test:unit && npm run test:e2e && npm run test:loading",
     "test:local": "npm run test:api && npm run test:unit && npm run test:e2e:smoke",
     "test:api": "UV_PROJECT_ENVIRONMENT=.venv uv run --project server pytest server/tests",
