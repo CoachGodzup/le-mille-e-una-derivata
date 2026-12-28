@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-fighter/
+design-system/dist/
+design-system/.storybook/storybook.lock
 .venv/
 __pycache__/
 .pytest_cache/

@@ -142,32 +142,30 @@
 :root[data-theme="notte"] {
   color-scheme: light;
 
-  /* Colori del tema */
+  /* Colori del tema; quelli `--ds-*` arrivano da design-system/themes/kenney/. */
   --theme-sky: #47c4e0;
-  --theme-ink: #3a2418;
+  --theme-ink: var(--ds-ink);
   --theme-ink-soft: #6b4a33;
-  --theme-paper: #fff1d2;
+  --theme-paper: var(--ds-surface);
   --theme-paper-light: #fffdf6;
   --theme-sand: #efc27f;
   --theme-cream: #fff8e8;
-  --theme-accent: #9c3a28;
+  --theme-accent: var(--ds-accent);
   --theme-accent-deep: #7c2a1c;
-  --theme-success: #1d6436;
+  --theme-success: var(--ds-success);
   --theme-success-bg: #e2f3d6;
   --theme-danger: #9c2a12;
   --theme-danger-bg: #ffe0d4;
   --theme-selection: #9adbe6;
-  --theme-font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --theme-font: var(--ds-font);
   --theme-title-font: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;
   --theme-story-font: "IM Fell DW Pica", "Iowan Old Style", Palatino, Georgia, serif;
   --theme-math-font: Formula, "Latin Modern Math", "Cambria Math", serif;
 
   /* Cornici e pulsanti (Kenney, UI Pack Adventure) */
   --theme-panel: url("../assets/ui/panel_brown.png");
-  --theme-button: url("../assets/ui/button_brown.png");
+  --theme-button: var(--ds-frame-open);
   --theme-button-primary: url("../assets/ui/button_brass.png");
-  --theme-button-done: url("../assets/ui/button_green.png");
-  --theme-button-off: url("../assets/ui/button_grey_light.png");
   --theme-button-round: url("../assets/ui/round_brown.png");
   --theme-ribbon: url("../assets/ui/banner_hanging_dark.png");
   --theme-star: url("../assets/ui/minimap_icon_star_yellow.png");

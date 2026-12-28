@@ -1,0 +1,17 @@
+/*
+ * The plain theme, for tools rather than games (admin pages, dashboards).
+ * Same tokens as `kenney`, no bitmap: the frames are three small SVG files.
+ */
+[data-ds-theme="plain"] {
+  --ds-font: system-ui, sans-serif;
+  --ds-ink: #1f2937;
+  --ds-surface: #f6f7f9;
+  --ds-accent: #1d4ed8;
+  --ds-success: #1d6436;
+  --ds-on-success: #ffffff;
+
+  --ds-frame-slice: 16 18 22 18;
+  --ds-frame-open: url("./frame-open.svg");
+  --ds-frame-done: url("./frame-done.svg");
+  --ds-frame-locked: url("./frame-locked.svg");
+}
