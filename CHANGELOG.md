@@ -10,4 +10,4 @@ or teach with it. Earlier versions are in the
 - A credits page closes the tale, with the authors, the sources and the AI tools used.
 - The book plates load faster (WebP).
 - The prologue opens sooner, while the game is still loading.
-- Better page titles, social cards and share pages for search engines and links.
+- Shared links show a title, a description and a card for each chapter.
