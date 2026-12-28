@@ -56,10 +56,15 @@ what it needs, and a book covers the wait.
 
 ## The book
 
-An SVG whose page turns, drawn in the palette of the game. Markup and style are
-inside `game/index.html` because they come before any other code; showing and
-hiding it is in `game/ui/loader.ts`.
+An SVG whose page turns, drawn in the palette of the game
+(`game/assets/ui/loading-book.svg`). Markup and style are inside
+`game/index.html` because they come before any other code; showing and hiding it
+is in `game/ui/loader.ts`.
 
+- The drawing is an `<img>`, and `?inline` makes the build write it into the page,
+  with no request of its own. As an `<svg>` in the page it stayed still during the
+  first wait: the browser starts the animations of a page only when its modules
+  have run, while an image has a clock of its own (28 December 2026).
 - It appears after 0.3 s: on a fast connection it is never seen.
 - After 12 seconds, or at once if a part fails, it offers to reload the page. A
   part can also be missing because a new release has replaced the files.
@@ -67,6 +72,9 @@ hiding it is in `game/ui/loader.ts`.
 - With reduced motion the book stays still. `document.css` removes every
   animation delay, so the loader restores its own: they are waits, not movements.
 - One page moves at a time: with two, one passed behind the book.
+- The turning page is two shapes, split where the sheet folds: the side that
+  lifts and, in front of it, its back, darker until it lands. As a single outline
+  it crossed itself halfway and part of the page vanished (28 December 2026).
 
 ## What stays together
 

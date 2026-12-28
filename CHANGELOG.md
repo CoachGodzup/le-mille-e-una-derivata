@@ -6,6 +6,8 @@ or teach with it. Earlier versions are in the
 
 ## v0.16.0
 
+- In the book that covers a wait, the turning page now shows both its sides instead of vanishing halfway, and it also turns during the very first wait.
+
 ## v0.15.0
 
 - The first tap in the prologue answers sooner on slow phones.
