@@ -25,6 +25,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 
 ## Struttura
 
+- `design-system/`: reusable interface components, for this game, other games and tools such as the teacher panel. It may become a separate MIT project, so it is an npm workspace with its own licence, credits and README: only CC0 assets and CC0 or MIT code enter it, it imports nothing from the rest of the repository (ESLint enforces it) and its names and examples do not mention the Palace. `components/<name>/` (code, sheet, stories), `themes/` (`kenney`, `plain`), `.storybook/` (`npm run storybook`). How to add a component: `design-system/README.md`; decisions and use in the game: `docs/design/design-system.md`.
 - `shared/`: ciò che usano sia il gioco sia Derivator: `i18n.ts` (lingue italiano e inglese, `?lang=`), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `dom.ts` (accesso al DOM che fallisce subito se manca un elemento), `storage.ts` (`localStorage` che non fallisce mai), `lazy.ts` (parti caricate quando servono).
 - `game/`: il gioco. Le dipendenze vanno in una sola direzione, `game` → `fighter` → `shared`.
   - `main.ts`: the entry, only the prologue (book, dialogues, music); `start.ts`: the rest of the game, a separate part that mounts the modules in the right order (`docs/design/loading.md`). The first `<script>` of `index.html` decides whether the prologue opens and asks for the cover or for `start.ts` at once; `vite.config.ts` fills in the addresses. `game.ts`: la partita aperta nella pagina (campagna, sala, progressi, scena), passata a tutti gli altri.
@@ -46,13 +47,13 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `server/app/`: API FastAPI (`/api/health`, `POST /api/puzzles/{id}/verify`), caricamento e controllo della campagna (`content.py`), motore simbolico (`symbolic.py`).
 - `server/tests/`: test API e matematici.
 - `tests/`: test unitari (contenuti, percorso, progressi, client API, verifica di prova, tastiera) ed end-to-end Playwright (`tests/e2e/`: `game.spec.ts` per la partita, `keyboard.spec.ts` per la risposta, `story.spec.ts` per il racconto, `music.spec.ts` per i brani, `performance.spec.ts` per il lavoro chiesto dalle Fontane, `loading.spec.ts` per i caricamenti lenti) e prestazioni di caricamento sulla build (`tests/loading/`, `playwright.loading.config.ts`).
-- `docs/`: `GIOCO.md`, `GDD.md` (game design document) e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (canovaccio narrativo, scelte tecnologiche, requisiti del docente), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `loading.md` per il caricamento a parti e il libro che si sfoglia, `seo.md` per metadati, JSON-LD e GEO, `testing.md` per la strategia locale/CI, `refactoring.md` per il refactoring della v0.13.0 e le scelte tecniche, `teacher-sessions.md` per accesso docente e sessioni di gioco, `deriv-fighter.md` per la demo del picchiaduro, `duello-del-bazar.md` per il bonus stage col motore del Fighter dopo il Bazar, `rendering.md` per il ciclo di disegno della sala).
+- `docs/`: `GIOCO.md`, `GDD.md` (game design document) e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (canovaccio narrativo, scelte tecnologiche, requisiti del docente), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `loading.md` per il caricamento a parti e il libro che si sfoglia, `seo.md` per metadati, JSON-LD e GEO, `testing.md` per la strategia locale/CI, `refactoring.md` per il refactoring della v0.13.0 e le scelte tecniche, `teacher-sessions.md` per accesso docente e sessioni di gioco, `deriv-fighter.md` per la demo del picchiaduro, `duello-del-bazar.md` per il bonus stage col motore del Fighter dopo il Bazar, `rendering.md` per il ciclo di disegno della sala, `design-system.md` per componenti riusabili, temi e Storybook).
 - `fighter/`: **Derivator**, demo separata di un picchiaduro delle derivate (non pubblicata con il gioco, `make fighter`, build in `dist-fighter/`). Riusa `shared/verify.ts` e `shared/keyboard.ts`; i suoi esercizi stanno in `content/fighter.json`, generato con SymPy da `scripts/fighter_content.py`. Decisioni in `docs/design/deriv-fighter.md`.
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait, prestazioni di caricamento) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
 - `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne; `make help` elenca gli altri (setup, test, lint, build, anteprima, deploy).
 - `eslint.config.js` e `.githooks/pre-commit`: regole di lint e controllo dei file prima di ogni commit (attivato da `npm install`); scelte in `docs/design/testing.md`, sezione «Qualità del codice».
-- `scripts/release.sh`: rilascio di una versione in due passi, `bump` (versione nei quattro file, commit `chore(release)`) sul ramo della pull request e `publish` (attesa della CI, merge in `main`, deploy di Pages, verifica delle pagine, tag annotato e GitHub Release, con le note prese da `CHANGELOG.md`). In Claude Code lo usa la skill `.claude/skills/release/`. Se più lavori vanno nella stessa versione, si raccolgono in un ramo `release/vX.Y.Z`: le pull request puntano lì, non a `main`, e la versione si cambia una volta sola su quel ramo.
-- `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/` e di un vecchio indirizzo).
+- `scripts/release.sh`: rilascio di una versione in due passi, `bump` (versione nei quattro file, commit `chore(release)`) sul ramo `pre-release` e `publish` (attesa della CI, merge in `main`, deploy di Pages, verifica delle pagine, tag annotato e GitHub Release, con le note prese da `CHANGELOG.md`). In Claude Code lo usa la skill `.claude/skills/release/`. Regole sui rami nella sezione «Branches and releases».
+- `scripts/deploy-online.sh`: ripubblica su GitHub Pages il `main` già online (test, build, avvio e attesa del workflow, verifica di `/` e di un vecchio indirizzo). Non può più inviare commit: `main` è protetto.
 - `.opencode/skills/`: workflow specialistici OpenCode (`palazzo-demo` per gameplay e verifica, `deploy-online` per pubblicare su GitHub Pages).
 - `.opencode/agent/`: subagenti specialistici:
   - `code-review.md`: code review (sola lettura, esegue lint e test);
@@ -83,6 +84,8 @@ Aprire `http://localhost:5173` (oppure `make`); API su `http://localhost:8000`, 
 
 ```bash
 npm run build
+npm run storybook        # catalog of the design system (needs Node 22.12+), http://localhost:6006
+npm run build:storybook  # static catalog in design-system/dist/
 npm run lint
 npm run format:check
 npm run test:api
@@ -92,7 +95,7 @@ PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npx playwright install chromium
 npm run test:local      # API + unit + E2E smoke desktop
 npm run test:e2e        # suite E2E completa, desktop + portrait
 npm run test:loading    # prestazioni di caricamento sulla build (Core Web Vitals e pesi)
-scripts/deploy-online.sh -m "feat: descrizione"  # pubblica su GitHub Pages
+scripts/deploy-online.sh  # ripubblica main su GitHub Pages, senza nuovi commit
 ```
 
 In locale si usa `npm run test:local` (API e unit completi, E2E smoke desktop); la suite E2E completa gira in CI su ogni push e pull request. Dettagli in `docs/design/testing.md`.
@@ -119,6 +122,17 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 - Target touch di almeno 44 px, focus visibile, messaggi testuali oltre al colore, dialoghi con focus nativo e supporto `prefers-reduced-motion`.
 - Layout desktop e smartphone verticale sono entrambi criteri di accettazione.
 - La corte è disegnata in codice; dalla torre in poi le stanze usano asset pronti e disegnano solo se indispensabile (`docs/design/style.md`, sezione 7). I capitoli non ancora illustrati usano la schermata semplice. Sono ammessi asset esterni con licenza CC0, OFL, CC-BY, CC-BY-SA o GPL (dal 7 dicembre 2026; a qualità pari CC0) verificata e registrata in `game/CREDITS.md` con autore e attribuzione, controllandone la resa responsive.
+
+## Branches and releases
+
+From 28 December 2026 nobody commits or merges straight into `main`: every push to `main` publishes the site. GitHub enforces it: `main` changes only through a pull request, for the owner too, and cannot be force-pushed or deleted.
+
+- All work goes through a branch and a pull request whose base is **`pre-release`**, not `main`. Cut the branch from `origin/pre-release`.
+- `pre-release` is permanent and always holds the next version: the version is bumped there once, and each pull request adds its line to the upcoming section of `CHANGELOG.md`.
+- One draft pull request, `pre-release` → `main`, runs CI on everything together. It is merged only when the user asks to release, with `scripts/release.sh publish`.
+- A pull request goes straight to `main` only when the user explicitly asks for an urgent fix; afterwards `main` is merged back into `pre-release`.
+
+The steps are in `.claude/skills/release/SKILL.md`.
 
 ## Documentazione del design
 

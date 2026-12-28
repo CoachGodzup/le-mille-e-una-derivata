@@ -47,7 +47,7 @@ One `script[type="application/ld+json"]` in `game/index.html` holds a `@graph` w
 
 - `WebSite`: name, alternate name, URL, description, languages and publisher;
 - `Person`: author Matteo Garza (CoachGodzup) with GitHub profile;
-- `VideoGame` + `LearningResource`: the game itself, with description, image, languages, free `Offer`, `teaches` (the five derivative rules), `about`, `learningResourceType`, `educationalAlignment`, school audience, age range, MIT license and repository link;
+- `VideoGame` + `LearningResource`: the game itself, with description, image, languages, free `Offer`, `teaches` (the five derivative rules), `about`, `learningResourceType`, `educationalAlignment`, school audience, age range, no `license` for now (the game has none yet) and repository link;
 - `WebPage`: the entry page, linked to the website and the game, with `primaryImageOfPage`.
 
 The JSON-LD is static: it describes both languages through `inLanguage` and keeps the Italian name and description as primary. It contains only facts visible in the prologue, README or game itself; there is no `FAQPage` because there is no visible FAQ.

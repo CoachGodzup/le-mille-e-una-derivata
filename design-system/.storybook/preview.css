@@ -1,0 +1,7 @@
+/* The page around the stories. Real pages choose their own background and fonts. */
+body {
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-family: var(--ds-font);
+  font-weight: 500;
+}

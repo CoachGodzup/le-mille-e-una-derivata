@@ -1,0 +1,26 @@
+/*
+ * The storybook theme: parchment colours and Kenney's wooden frames.
+ * It is the default (`:root`), so a page that loads this sheet needs nothing else.
+ */
+:root,
+[data-ds-theme="kenney"] {
+  --ds-font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --ds-ink: #3a2418;
+  --ds-surface: #fff1d2;
+  --ds-accent: #9c3a28;
+  --ds-primary: #9c3a28;
+  --ds-on-primary: #fff8e8;
+  --ds-primary-text-shadow: 0 2px 0 rgba(58, 36, 24, 0.6);
+  --ds-success: #1d6436;
+  --ds-on-success: #fffdf6;
+
+  /* Button frames, 9-slice (UI Pack Adventure). */
+  --ds-frame-slice: 16 18 22 18;
+  --ds-frame-open: url("./button_brown.png");
+  --ds-frame-done: url("./button_green.png");
+  --ds-frame-locked: url("./button_grey_light.png");
+
+  /* The primary button: steps with a brass line (Fantasy UI Borders). */
+  --ds-frame-primary-slice: 30;
+  --ds-frame-primary: url("./button_brass.png");
+}

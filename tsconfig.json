@@ -21,6 +21,8 @@
     "game",
     "fighter",
     "shared",
+    "design-system",
+    "design-system/.storybook/*.ts",
     "tests",
     "vite.config.ts",
     "vite.fighter.config.ts",

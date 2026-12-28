@@ -74,10 +74,8 @@
     "restart": "Start over from the beginning"
   },
   "device": {
-    "solvedLabel": "Reawakened with {score} points",
-    "lockedLabel": "Locked: opens after the other {count} mechanisms",
     "todoLabel": "Still to reawaken",
-    "solved": "★ on · {score} points",
+    "solved": "done · {score} points",
     "locked": "locked · the other {count} first",
     "off": "{rule}"
   },

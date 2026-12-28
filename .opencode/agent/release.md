@@ -34,9 +34,10 @@ verificata, ti fermi e lo segnali.
    git describe --tags --abbrev=0
    ```
    Se non esistono tag, parti da `v0.1.0`.
-3. Controlla `git status`: il rilascio parte solo da `main` e da un albero che
-   contiene esclusivamente ciò che va pubblicato. Se ci sono modifiche di altri
-   agenti o file non pertinenti, chiedi prima di includerli.
+3. Controlla `git status`: il rilascio parte dal ramo `pre-release` (mai commit
+   diretti su `main`) e da un albero che contiene esclusivamente ciò che va
+   pubblicato. Se ci sono modifiche di altri agenti o file non pertinenti, chiedi
+   prima di includerli.
 
 ## Regole di rilascio
 
@@ -59,40 +60,30 @@ section at the top of `CHANGELOG.md`: in English, a short line per change that a
 player or teacher would notice. Commit it with the release, and use the same text
 as the GitHub Release notes. Never release without it.
 
-When several pull requests are pending, collect them in `release/vX.Y.Z` and
+When several pull requests are pending, collect them in `pre-release` and
 release once, after all of them are in, as a **MINOR**. Each pull request adds
 its line to the upcoming section; before publishing, check that none is missing.
 
 ## Procedura
 
-1. **Stato**: `git fetch origin`, verifica `main` allineato o in anticipo, elenca
-   i commit dal tag precedente.
-2. **Verifiche complete**:
+1. **Stato**: `git fetch origin`, elenca i commit di `origin/pre-release` dal tag
+   precedente e la pull request in bozza `pre-release` → `main`. Verifica che
+   nessun altro stia già pubblicando.
+2. **Versione e changelog**: su `pre-release`, se mancano,
+   `scripts/release.sh bump X.Y.Z` e la sezione di `CHANGELOG.md`; poi `git push`.
+3. **Verifiche**: le fa la CI della pull request (lint, build, API, unit, E2E).
+4. **Pubblicazione**, solo se l'utente ha chiesto di rilasciare: lo script attende
+   la CI, unisce in `main`, attende il deploy, verifica le pagine, crea il tag
+   annotato e la GitHub Release con le note del changelog:
    ```bash
-   npm run lint
-   npm run test:api
-   npm run test:unit
+   gh pr ready <PR>
+   scripts/release.sh publish <PR>
    ```
-3. **Deploy online**: usa lo script, che si occupa di commit, push, attesa del
-   workflow Pages e verifica delle URL:
-   ```bash
-   scripts/deploy-online.sh -m "chore(release): vX.Y.Z"
-   ```
-4. **Tag annotato** sul commit pubblicato:
-   ```bash
-   git tag -a vX.Y.Z -m "Le Mille e Una Derivata vX.Y.Z"
-   git push origin vX.Y.Z
-   ```
-5. **GitHub Release** con la sezione della versione di `CHANGELOG.md` come note
-   (salvala in un file temporaneo):
-   ```bash
-   gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <file>
-   ```
-   In alternativa usa il server MCP `release`, ma non creare due release per lo
-   stesso tag.
-6. **Verifica finale**: apri o interroga con `curl` la home (il gioco) e la
+5. **Verifica finale**: apri o interroga con `curl` la home (il gioco) e la
    pagina della release. Controlla che il tag punti al commit
    giusto (`git rev-parse vX.Y.Z^{commit}`).
+6. **Versione successiva**: riallinea `pre-release` a `main` e apri la nuova bozza,
+   come descritto in `.claude/skills/release/SKILL.md`.
 
 ## Cosa riportare
 

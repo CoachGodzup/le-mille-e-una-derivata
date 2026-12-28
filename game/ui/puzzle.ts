@@ -183,7 +183,7 @@ export function mountPuzzle(
   function mountSkipButton(): void {
     const skip = document.createElement("button");
     skip.type = "button";
-    skip.className = "text-button preview-skip";
+    skip.className = "ds-button-text preview-skip";
     skip.textContent = t("puzzle.skip");
     skip.addEventListener("click", () => {
       if (!active || progress.of(active).solved) return;

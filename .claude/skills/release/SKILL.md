@@ -17,11 +17,26 @@ the user asked for a release or a merge in this conversation.
 - If the user named no version and the choice is not obvious, propose one and
   ask. A plain performance or fix branch is a patch: go ahead and say so.
 
-## 2. Bump on the pull request's branch
+## 2. The `pre-release` branch
+
+Nobody commits or merges straight into `main`. The next version is collected in
+`pre-release`, a permanent branch; nothing goes online until it is merged.
+
+- Every pull request has `pre-release` as its base, not `main`; CI runs on it all the same.
+- Bump once, on `pre-release`; the other branches do not touch the version.
+- One draft pull request, `pre-release` → `main`, runs CI on everything together.
+  When the user says to release, mark it ready (`gh pr ready <PR>`) and `publish` that one.
+- A release that collects several pull requests is a **MINOR**, whatever they
+  contain. Release once, after all of them are in: never one release per branch.
+- Each pull request adds its own line to the upcoming `## vX.Y.Z` section of
+  `CHANGELOG.md`. Before publishing, compare the section with the merged pull
+  requests and add what is missing.
+- Before publishing, check that no other session is already doing it.
+- Never delete `pre-release`, and never force-push it.
 
 ```bash
-scripts/release.sh bump            # next patch of the last tag
-scripts/release.sh bump 0.14.0     # or an explicit version
+scripts/release.sh bump 0.15.0     # an explicit version
+scripts/release.sh bump            # or the next patch of the last tag
 git push
 ```
 
@@ -29,28 +44,28 @@ It writes the version in `package.json`, `package-lock.json`,
 `server/pyproject.toml` and `server/uv.lock` and commits `chore(release): vX.Y.Z`.
 The push restarts the pull request's CI.
 
-If there is no pull request (work already on `main`), bump on a short branch,
-open a PR, or bump on `main` only if the user asked to push `main` directly.
+### Open the next version (right after a release)
 
-### Several works at once: a pre-release branch
+```bash
+git fetch origin && git switch pre-release
+git merge --ff-only origin/main    # plain `git merge` if new work is already in
+scripts/release.sh bump X.Y.Z      # usually the next minor
+```
 
-When more than one branch goes into the same version, collect them in
-`release/vX.Y.Z`, cut from `main`. Nothing goes online until that branch is merged.
+Add an empty `## vX.Y.Z` section at the top of `CHANGELOG.md`, commit, push, and
+open the draft pull request `pre-release` → `main`. The empty section is wanted:
+`publish` stops until it has content.
 
-- Every pull request has `release/vX.Y.Z` as its base, not `main`; CI runs on it all the same.
-- Bump once, on the release branch; the other branches do not touch the version.
-- One draft pull request, `release/vX.Y.Z` → `main`, runs CI on everything together.
-  When the user says to release, mark it ready and `publish` that one.
-- A release that collects several pull requests is a **MINOR**, whatever they
-  contain. Release once, after all of them are in: never one release per branch.
-- Each pull request adds its own line to the upcoming `## vX.Y.Z` section of
-  `CHANGELOG.md`. Before publishing, compare the section with the merged pull
-  requests and add what is missing.
+### Urgent fix
+
+Only when the user explicitly asks to skip `pre-release`: a pull request to `main`
+with its own patch bump and changelog section. Then merge `main` back into
+`pre-release` and keep the higher version there.
 
 ## Changelog (every release)
 
-Before publishing, add a `## vX.Y.Z` section at the top of `CHANGELOG.md`, commit
-it on the same branch as the bump and push. Write it in English, a short line per
+Before publishing, make sure `CHANGELOG.md` has a `## vX.Y.Z` section at the top,
+committed on the same branch as the bump and pushed. Write it in English, a short line per
 change that a player or teacher would notice, from the commits since the last
 tag. The script uses it as the GitHub Release notes and stops if it is missing.
 

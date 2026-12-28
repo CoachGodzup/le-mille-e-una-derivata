@@ -11,6 +11,11 @@ import tseslint from "typescript-eslint";
  */
 const LAYERS = [
   {
+    target: "./design-system",
+    from: ["./game", "./fighter", "./shared"],
+    message: "design-system/ must work in other projects: it imports nothing from this one.",
+  },
+  {
     target: "./shared",
     from: ["./game", "./fighter"],
     message: "shared/ è la base comune: non dipende da game/ né da fighter/.",
@@ -36,6 +41,7 @@ export default tseslint.config(
       "**/node_modules/",
       "dist/",
       "dist-fighter/",
+      "design-system/dist/",
       ".claude/",
       "coverage/",
       "playwright-report/",
@@ -121,7 +127,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["**/*.config.ts"],
+    files: ["**/*.config.ts", "**/*.stories.ts", "design-system/.storybook/*.ts"],
     rules: { "import-x/no-default-export": "off" },
   },
   {

@@ -4,6 +4,12 @@ What changed in each published version of the game, written for people who play
 or teach with it. Earlier versions are in the
 [GitHub Releases](https://github.com/CoachGodzup/palazzo_derivate/releases).
 
+## v0.15.0
+
+- The first tap in the prologue answers sooner on slow phones.
+- Screen readers now say which rule each mechanism asks for.
+- Solved mechanisms are easier to tell apart: their button turns green, with a tick and the word «done».
+
 ## v0.14.0
 
 - The duel answers now show a flash and a halo, green with ✓ or red with ✗; a wrong answer also shakes the tablet.

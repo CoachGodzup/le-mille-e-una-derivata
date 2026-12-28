@@ -26,20 +26,13 @@ licenza in `assets/ui/LICENSE-Kenney.txt`.
 | File                           | Originale (`PNG/Double/`) | Ritocco                       |
 | ------------------------------ | ------------------------- | ----------------------------- |
 | `panel_brown.png`              | stesso nome               | nessuno                       |
-| `button_brown.png`             | stesso nome               | nessuno                       |
 | `round_brown.png`              | stesso nome               | nessuno                       |
 | `minimap_icon_star_yellow.png` | stesso nome               | nessuno                       |
 | `minimap_icon_star_white.png`  | stesso nome               | nessuno                       |
 | `banner_hanging_dark.png`      | `banner_hanging.png`      | scurito (×0,80) per contrasto |
-| `button_grey_light.png`        | `button_grey.png`         | schiarito (30 % verso bianco) |
 
-`button_brass.png` (il pulsante principale): **Fantasy UI Borders (1.0)** di
-Kenney, licenza **CC0 1.0**. Pagina:
-https://opengameart.org/content/fantasy-ui-borders. Originale
-`PNG/Double/Panel/panel-022.png` più `PNG/Double/Border/panel-border-022.png`.
-Ritocco: fusi in una forma rossa `#9c3a28` con filo d'ottone `#e2b04e`, luce in
-alto, ombra in basso e contorno `#3a2418`. Licenza in
-`assets/ui/LICENSE-Kenney-fantasy-ui-borders.txt`.
+Le cornici dei pulsanti (Kenney, **CC0 1.0**) stanno in
+`design-system/`, con i loro crediti in `design-system/CREDITS.md`.
 
 `corner_girih.svg` (gli angoli della tavoletta del duello): **«Islamic
 corners»** di ornamentsart, Openclipart 205664
