@@ -111,5 +111,5 @@ Gli autori degli asset esterni (tavole, musica, grafica) sono in `game/CREDITS.m
 
 - Leggi `AGENTS.md` e `docs/GIOCO.md`; le decisioni di design sono in `docs/design/` e nel game design document `docs/GDD.md`.
 - Prima di proporre una modifica esegui `make lint` e `make test-veloce`; la suite completa è `make test`. Un hook di git, attivato da `npm install`, controlla con Prettier ed ESLint i file di ogni commit.
-- Lavora su un ramo e apri una pull request; i push su `main` pubblicano il gioco. Per pubblicare da `main` c'è `make deploy`.
+- Lavora su un ramo e apri una pull request verso `pre-release`, il ramo che raccoglie la prossima versione. Niente commit diretti su `main`: ogni push lì pubblica il gioco.
 - Il codice è sotto licenza MIT (`LICENSE`); gli asset esterni hanno le licenze elencate in `game/CREDITS.md`.

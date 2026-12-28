@@ -14,6 +14,12 @@ attesa del workflow e verifica delle URL.
 Solo quando l'utente chiede esplicitamente di pubblicare, aggiornare online o
 pushare su GitHub Pages. Non usarla per semplici salvataggi locali.
 
+Dal 28 dicembre 2026 il lavoro non va direttamente su `main`: si raccoglie in
+`pre-release` con le pull request e si pubblica con `scripts/release.sh publish`
+(vedi `AGENTS.md`, «Branches and releases»). Questo script serve solo a
+ripubblicare `main` com'è, o se l'utente chiede esplicitamente di saltare
+`pre-release`.
+
 ## Prerequisiti
 
 - Essere sul branch `main` (il workflow parte solo da `main`).

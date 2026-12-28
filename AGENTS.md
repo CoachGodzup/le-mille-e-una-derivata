@@ -51,7 +51,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait, prestazioni di caricamento) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
 - `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne; `make help` elenca gli altri (setup, test, lint, build, anteprima, deploy).
 - `eslint.config.js` e `.githooks/pre-commit`: regole di lint e controllo dei file prima di ogni commit (attivato da `npm install`); scelte in `docs/design/testing.md`, sezione «Qualità del codice».
-- `scripts/release.sh`: rilascio di una versione in due passi, `bump` (versione nei quattro file, commit `chore(release)`) sul ramo della pull request e `publish` (attesa della CI, merge in `main`, deploy di Pages, verifica delle pagine, tag annotato e GitHub Release, con le note prese da `CHANGELOG.md`). In Claude Code lo usa la skill `.claude/skills/release/`. Se più lavori vanno nella stessa versione, si raccolgono in un ramo `release/vX.Y.Z`: le pull request puntano lì, non a `main`, e la versione si cambia una volta sola su quel ramo.
+- `scripts/release.sh`: rilascio di una versione in due passi, `bump` (versione nei quattro file, commit `chore(release)`) sul ramo `pre-release` e `publish` (attesa della CI, merge in `main`, deploy di Pages, verifica delle pagine, tag annotato e GitHub Release, con le note prese da `CHANGELOG.md`). In Claude Code lo usa la skill `.claude/skills/release/`. Regole sui rami nella sezione «Branches and releases».
 - `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/` e di un vecchio indirizzo).
 - `.opencode/skills/`: workflow specialistici OpenCode (`palazzo-demo` per gameplay e verifica, `deploy-online` per pubblicare su GitHub Pages).
 - `.opencode/agent/`: subagenti specialistici:
@@ -119,6 +119,17 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 - Target touch di almeno 44 px, focus visibile, messaggi testuali oltre al colore, dialoghi con focus nativo e supporto `prefers-reduced-motion`.
 - Layout desktop e smartphone verticale sono entrambi criteri di accettazione.
 - La corte è disegnata in codice; dalla torre in poi le stanze usano asset pronti e disegnano solo se indispensabile (`docs/design/style.md`, sezione 7). I capitoli non ancora illustrati usano la schermata semplice. Sono ammessi asset esterni con licenza CC0, OFL, CC-BY, CC-BY-SA o GPL (dal 7 dicembre 2026; a qualità pari CC0) verificata e registrata in `game/CREDITS.md` con autore e attribuzione, controllandone la resa responsive.
+
+## Branches and releases
+
+From 28 December 2026 nobody commits or merges straight into `main`: every push to `main` publishes the site.
+
+- All work goes through a branch and a pull request whose base is **`pre-release`**, not `main`. Cut the branch from `origin/pre-release`.
+- `pre-release` is permanent and always holds the next version: the version is bumped there once, and each pull request adds its line to the upcoming section of `CHANGELOG.md`.
+- One draft pull request, `pre-release` → `main`, runs CI on everything together. It is merged only when the user asks to release, with `scripts/release.sh publish`.
+- A pull request goes straight to `main` only when the user explicitly asks for an urgent fix; afterwards `main` is merged back into `pre-release`.
+
+The steps are in `.claude/skills/release/SKILL.md`.
 
 ## Documentazione del design
 
