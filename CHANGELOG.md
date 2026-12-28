@@ -4,6 +4,8 @@ What changed in each published version of the game, written for people who play
 or teach with it. Earlier versions are in the
 [GitHub Releases](https://github.com/CoachGodzup/palazzo_derivate/releases).
 
+## v0.15.0
+
 ## v0.14.0
 
 - The duel answers now show a flash and a halo, green with ✓ or red with ✗; a wrong answer also shakes the tablet.
