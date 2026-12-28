@@ -35,7 +35,7 @@ const head = (seconds: number): string => `
   <header class="duel-head">
     <h2 class="duel-title">${t("duel.title")}</h2>
     <p class="duel-timer" aria-live="off"><span class="duel-sr">${t("duel.time")}</span><b>${seconds}</b></p>
-    <button class="text-button duel-skip" type="button">${t("duel.skip")}</button>
+    <button class="ds-button-text duel-skip" type="button">${t("duel.skip")}</button>
   </header>`;
 
 /** La fune con la borsa contesa, fra i ritratti del Visir e del ladro. */
@@ -70,7 +70,7 @@ const answerForm = (): string => `
   <form class="duel-form">
     <div class="duel-answer-row">
       <label class="duel-answer"><span class="duel-answer-pre">f′(x) =</span></label>
-      <button class="primary-button duel-check" type="submit">${t("duel.check")}</button>
+      <button class="ds-button-primary duel-check" type="submit">${t("duel.check")}</button>
     </div>
     <div class="duel-controls">
       <div class="accelerators duel-accelerators" role="group" aria-label="${t("puzzle.shortcuts")}" hidden>
@@ -78,7 +78,7 @@ const answerForm = (): string => `
       <div class="keyboard-switch duel-switch" role="group" aria-label="${t("puzzle.keyboard")}">
         ${keyboardButton("matematica")}${keyboardButton("dispositivo")}
       </div>
-      <button class="text-button duel-pass" type="button">${t("duel.pass")}</button>
+      <button class="ds-button-text duel-pass" type="button">${t("duel.pass")}</button>
     </div>
     <div class="math-pad duel-pad" role="group" aria-label="${t("puzzle.keyboard")}"></div>
   </form>`;
@@ -110,8 +110,8 @@ const verdict = (): string => `
     </div>
     <p class="duel-record"></p>
     <div class="duel-buttons duel-result-buttons">
-      <button class="text-button duel-secondary" type="button"></button>
-      <button class="primary-button duel-primary" type="button"></button>
+      <button class="ds-button-text duel-secondary" type="button"></button>
+      <button class="ds-button-primary duel-primary" type="button"></button>
     </div>
   </section>`;
 
@@ -119,7 +119,7 @@ const skipConfirm = (): string => `
   <section class="duel-confirm" hidden>
     <p>${t("duel.skipConfirm")}</p>
     <div class="duel-buttons">
-      <button class="text-button duel-confirm-no" type="button">${t("duel.skipNo")}</button>
-      <button class="primary-button duel-confirm-yes" type="button">${t("duel.skipYes")}</button>
+      <button class="ds-button-text duel-confirm-no" type="button">${t("duel.skipNo")}</button>
+      <button class="ds-button-primary duel-confirm-yes" type="button">${t("duel.skipYes")}</button>
     </div>
   </section>`;

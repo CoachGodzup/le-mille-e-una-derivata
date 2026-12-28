@@ -245,12 +245,12 @@
     gap: 6px;
   }
 
-  .duel-result-buttons .primary-button {
+  .duel-result-buttons .ds-button-primary {
     width: 100%;
     min-height: 48px;
   }
 
-  .duel-result-buttons .text-button {
+  .duel-result-buttons .ds-button-text {
     min-height: 44px;
   }
 }

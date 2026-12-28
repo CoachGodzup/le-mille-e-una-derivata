@@ -1,0 +1,21 @@
+{
+  "name": "design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interface components and themes for small games and the tools around them.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "storybook": "storybook dev --port 6006",
+    "build": "storybook build --output-dir dist"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/html-vite": "^11.1.0",
+    "storybook": "^11.1.0",
+    "vite": "^8.3.8"
+  }
+}

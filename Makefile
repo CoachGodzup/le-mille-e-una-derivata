@@ -6,7 +6,7 @@
 # Ogni comando ha un commento `##` sulla stessa riga: `make help` li legge da lì.
 
 .DEFAULT_GOAL := gioco
-.PHONY: help setup gioco statico fighter stop test test-veloce copertura lint format build anteprima deploy online
+.PHONY: help setup gioco statico fighter storybook stop test test-veloce copertura lint format build anteprima deploy online
 
 URL_LOCALE := http://localhost:5173/
 URL_ONLINE := https://coachgodzup.github.io/palazzo_derivate/
@@ -39,6 +39,9 @@ statico: node_modules ## Avvia solo il gioco, senza backend, come online
 
 fighter: node_modules ## Avvia la demo di Derivator (picchiaduro delle derivate)
 	npm run fighter -- --open
+
+storybook: node_modules ## Apre il catalogo del design system (http://localhost:6006)
+	npm run storybook
 
 # Le parentesi quadre evitano che pkill trovi la shell che lo sta eseguendo.
 stop: ## Spegne gioco e backend

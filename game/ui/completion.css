@@ -24,7 +24,7 @@
   margin-top: 2px;
 }
 
-.completion-actions .primary-button {
+.completion-actions .ds-button-primary {
   width: min(100%, 280px);
 }
 

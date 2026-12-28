@@ -1,4 +1,8 @@
 /** I pulsanti dei meccanismi sotto la scena; se sono molti, su mobile, un carosello. */
+import {
+  createStateButton,
+  type StateButtonOptions,
+} from "../../design-system/components/state-button/state-button";
 import { byId, query } from "../../shared/dom";
 import { numberWord, t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
@@ -57,45 +61,34 @@ function updateArrows(): void {
   next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
 }
 
-/** Stato di un meccanismo in parole: per esteso (etichetta) e in breve (sul pulsante). */
-function deviceText({ progress }: Game, mechanism: Mechanism): { label: string; status: string } {
+/** Lo stato di un meccanismo, anche in parole. */
+function deviceState(
+  { progress }: Game,
+  mechanism: Mechanism,
+): Pick<StateButtonOptions, "state" | "status" | "hiddenText"> {
   const { solved, score } = progress.of(mechanism);
-  if (solved) {
-    return { label: t("device.solvedLabel", { score }), status: t("device.solved", { score }) };
-  }
+  if (solved) return { state: "done", status: t("device.solved", { score }) };
   if (progress.isLocked(mechanism)) {
     const count = numberWord(progress.mechanisms.length - 1);
-    return { label: t("device.lockedLabel", { count }), status: t("device.locked", { count }) };
+    return { state: "locked", status: t("device.locked", { count }) };
   }
-  return { label: t("device.todoLabel"), status: t("device.off", { rule: mechanism.rule }) };
+  // Sul pulsante c'è solo la regola: che sia da riattivare lo dice la freccia.
+  return {
+    state: "open",
+    status: t("device.off", { rule: mechanism.rule }),
+    hiddenText: t("device.todoLabel"),
+  };
 }
 
 function deviceButton(game: Game, mechanism: Mechanism, open: OpenPuzzle): HTMLButtonElement {
-  const { solved } = game.progress.of(mechanism);
-  const locked = game.progress.isLocked(mechanism);
-  const text = deviceText(game, mechanism);
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = `device${solved ? " is-solved" : ""}${locked ? " is-locked" : ""}`;
-  button.disabled = locked;
+  const button = createStateButton({
+    ...deviceState(game, mechanism),
+    title: mechanism.name,
+    icon: game.scene.icons[mechanism.kind],
+    onPress: () => open(mechanism),
+  });
+  button.classList.add("device");
   button.dataset.kind = mechanism.kind;
   button.dataset.mechanismId = mechanism.id;
-  button.setAttribute("aria-label", `${mechanism.name}. ${text.label}.`);
-  button.addEventListener("click", () => open(mechanism));
-
-  const icon = document.createElement("span");
-  icon.className = "device-icon";
-  icon.setAttribute("aria-hidden", "true");
-  icon.innerHTML = game.scene.icons[mechanism.kind] ?? "";
-
-  const name = document.createElement("span");
-  name.className = "device-name";
-  name.textContent = mechanism.name;
-
-  const status = document.createElement("span");
-  status.className = "device-status";
-  status.textContent = text.status;
-
-  button.append(icon, name, status);
   return button;
 }

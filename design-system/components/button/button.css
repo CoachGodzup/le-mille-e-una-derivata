@@ -1,0 +1,69 @@
+/*
+ * The buttons of dialogs and pages. Three separate classes, one for each weight:
+ * `primary` for the main action, `secondary` for the others, `text` for the
+ * least important ones.
+ */
+.ds-button-primary,
+.ds-button-secondary {
+  box-sizing: border-box;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 12px 4px;
+  border: 10px solid transparent;
+  border-width: 10px 14px 14px;
+  border-image: var(--ds-frame-open) var(--ds-frame-slice) fill stretch;
+  background: none;
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ds-button-primary {
+  padding: 0 6px;
+  border-width: 15px;
+  border-image: var(--ds-frame-primary) var(--ds-frame-primary-slice) fill stretch;
+  /* Under the frame: the text stays readable if the image does not load. */
+  background: var(--ds-primary) padding-box;
+  color: var(--ds-on-primary);
+  text-shadow: var(--ds-primary-text-shadow);
+}
+
+.ds-button-primary:hover:not(:disabled),
+.ds-button-secondary:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+:is(.ds-button-primary, .ds-button-secondary, .ds-button-text):disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.ds-button-text {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ds-accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:is(.ds-button-primary, .ds-button-secondary, .ds-button-text):focus-visible {
+  outline: none;
+  opacity: 0.82;
+}

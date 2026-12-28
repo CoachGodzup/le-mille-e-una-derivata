@@ -117,17 +117,19 @@ Stato: **implementato in demo-3**. La demo-2 continua a usare le card delle stan
 Ogni stanza ha **quattro meccanismi**, ciascuno composto da:
 
 1. **Meccanismo nella scena** — un disegno con due aspetti, spento e acceso, in un livello SVG proprio (`.layer[data-kind]`).
-2. **Pulsante** — apre l'esercizio; nella demo-3 i quattro pulsanti sono in basso (2×2 sotto gli 820 px di larghezza), con icona, nome e stato scritto («spento» / «★ acceso»).
+2. **Pulsante** — apre l'esercizio; nella demo-3 i quattro pulsanti sono in basso (2×2 sotto gli 820 px di larghezza), con icona, nome e stato scritto (la regola da usare / «fatto · N punti»).
 
 I pulsanti hanno un target minimo di 44×44 px. La scena è decorativa (`aria-hidden`): ogni azione passa dai pulsanti.
 
-**Button states (since 26 December 2026).** Touch screens have no `:hover`, so the appearance must tell at once whether a button can be tapped:
+**Button states (since 26 December 2026, solved state revised on 28 December).** Touch screens have no `:hover`, so the appearance must tell at once whether a button can be tapped:
 
-| State           | Frame                       | Cue                                  |
-| --------------- | --------------------------- | ------------------------------------ |
-| To reawaken     | `--theme-button` (wood)     | accent `›`, status shows `{rule}`    |
-| Reawakened      | `--theme-button` (wood)     | inner `--theme-accent` line + «★ on» |
-| Locked (`exit`) | `--theme-button-off` (grey) | `disabled`, «bloccato · …», no arrow |
+| State           | Frame                      | Cue                                                       |
+| --------------- | -------------------------- | --------------------------------------------------------- |
+| To reawaken     | `--ds-frame-open` (wood)   | accent `›`, status shows `{rule}`                         |
+| Reawakened      | `--ds-frame-done` (green)  | round ✓ on the corner + «fatto · {score} punti», no arrow |
+| Locked (`exit`) | `--ds-frame-locked` (grey) | `disabled`, «bloccato · …», no arrow                      |
+
+The button is the **State button** of the design system ([`design-system.md`](design-system.md)). Each state has its own frame colour, sign and words. Open and solved buttons used to share the wood frame, and with the «spento» wording gone players could not tell what was still to do.
 
 Grey and the word «bloccato» («locked») are reserved for the locked exit, so open mechanisms no longer look disabled on a phone. Their status shows the rule alone, with no «spento» or «Tocca» (nor the English counterparts).
 

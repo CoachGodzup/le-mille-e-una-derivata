@@ -6,7 +6,7 @@ import { ambientTracks, musicFile, musicFor } from "./tracks";
 
 /** I pulsanti grandi (entra, verifica, prosegui, conferme) e la scelta della tastiera. */
 const CLICKING_BUTTONS =
-  ".primary-button, .secondary-button, .danger-button, .keyboard-switch button";
+  ".ds-button-primary, .ds-button-secondary:not(.hint-button), .keyboard-switch button";
 
 /**
  * L'ambiente segue la stanza: un fondo (più l'eventuale strato tematico) finché

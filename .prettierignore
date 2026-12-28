@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-fighter/
+design-system/dist/
 .claude/
 coverage/
 playwright-report/

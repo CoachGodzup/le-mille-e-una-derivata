@@ -63,7 +63,7 @@ export function showCompletion(game: Game, showStory?: () => void): void {
   const close = byId<HTMLButtonElement>("close-completion");
   next.hidden = !label;
   byId("next-room-label").textContent = label ?? "";
-  close.className = label ? "text-button" : "primary-button";
+  close.className = label ? "ds-button-text" : "ds-button-primary";
 
   const dialog = byId<HTMLDialogElement>("completion-dialog");
   if (!dialog.open) {

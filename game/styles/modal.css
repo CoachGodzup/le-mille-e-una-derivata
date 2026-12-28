@@ -83,7 +83,7 @@
   font-size: 13px;
 }
 
-.modal > .primary-button {
+.modal > .ds-button-primary {
   min-width: 240px;
   margin: 0 auto 10px;
 }
