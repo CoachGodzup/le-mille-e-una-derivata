@@ -18,6 +18,7 @@
  * Senza WebGL resta il colore piatto di sotto.
  */
 
+import { isAppleTouch } from "../device";
 import { canvasSize, startSurfaces, type Uniforms } from "./surface";
 
 /** Pixel del canvas per unità di scena. */
@@ -26,8 +27,8 @@ const RES = 1.5;
 const SQUASH = 0.36;
 /** Istante del fotogramma fermo, in secondi. */
 const STILL_TIME = 4;
-/** Disegni al secondo del Voronoi, che scorre piano. */
-const SLOW_FPS = 15;
+/** Voronoi drawings per second on iPhone and iPad: pools flow slowly. */
+const APPLE_TOUCH_POOL_FPS = 15;
 /** Durata del giro degli zampilli, in secondi interi: si registra e si ripassa. */
 const SPRAY_LOOP = 3;
 /** Classe dei canvas d'acqua. */
@@ -279,14 +280,16 @@ void main() {
 const list = (text?: string): number[] => (text ? text.split(",").map(Number) : []);
 
 /**
- * Vasche e suolo (Voronoi) scorrono piano: bastano `SLOW_FPS` disegni al secondo,
- * metà superfici a un passo e metà all'altro, secondo il seme. Le cascate no.
+ * Water flows without steps: every frame is a new one. On iPhone and iPad pools
+ * and ground (Voronoi) change less often, half of them at one step and half at
+ * the other, by seed; waterfalls do not.
  */
 function waterKey({ dataset: d }: HTMLCanvasElement, time: number, still: boolean): string {
   if (still) return "still";
-  if (d.mode !== "0" && d.mode !== "3") return String(time);
+  const pool = d.mode === "0" || d.mode === "3";
+  if (!pool || !isAppleTouch()) return String(time);
   const turn = Math.round(Number(d.seed) * 100) % 2 === 0 ? 0 : 0.5;
-  return String(Math.floor(time * SLOW_FPS + turn));
+  return String(Math.floor(time * APPLE_TOUCH_POOL_FPS + turn));
 }
 
 /** Le uniformi del suolo in prospettiva (modo 3), con canalette e canale di traverso. */
@@ -331,6 +334,7 @@ const startWater = (): void =>
     className: CLASS,
     fragment: FRAG,
     key: waterKey,
+    moving: () => true,
     loop: ({ dataset }) => (dataset.spray ? SPRAY_LOOP : undefined),
     uniforms: waterUniforms,
   });

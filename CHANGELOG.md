@@ -6,6 +6,9 @@ or teach with it. Earlier versions are in the
 
 ## v0.16.0
 
+- Water and steam move again in the lit Court, Kitchen, Bazaar and Hammam, where they froze right after the lights came on.
+- The water of the Fountains flows more smoothly; iPhone and iPad keep the lighter pace, to stay cool.
+
 ## v0.15.0
 
 - The first tap in the prologue answers sooner on slow phones.

@@ -26,20 +26,21 @@ The ticker:
 
 - **runs only while someone is subscribed**, and **sleeps** once every subscriber
   returns `false`. A still room asks the browser for no frames at all. `wake()`
-  starts it again;
+  starts it again. `false` means «at rest», not «nothing new in this step»: see
+  «At rest, or between two frames» below;
 - **pauses** while a window covers the room (puzzle, map, notebook, book, duel)
   or the tab is hidden. The same decision pauses the room's CSS animations: the
   ticker puts `scene-paused` on the root element and `scene.css` stops every
-  animation under `#room-stage`. The list of windows lives only in `ticker.ts`.
+  animation of `#room-stage`, its own `::before` and `::after` included (the
+  Hammam's veil escaped until 28 December 2026). The list of windows lives only in `ticker.ts`.
   The watch looks at the `open` attribute on the whole page, and at class
   changes only on each book (it leaves by `is-leaving`): class changes of
   toasts, feedback and the HUD never reach it;
-- **steps at most `rate()` times a second**: 30 on every screen. Until
-  26 December 2026 touch screens stepped at 15; 30 is the smoothness the game
-  wants on phones too, and the pause and the sleep keep the battery cost low.
-  Between two steps it waits on a timer and asks for no frame. Each frame the
-  page asks for makes the browser redo style, paint and layers for every CSS
-  animation of the room, which otherwise run alone on the compositor;
+- **steps once per screen refresh**, with no cap except on iPhone and iPad (see
+  below; decided 28 December 2026). It
+  used to step at most 30 times a second (15 on touch screens until
+  26 December), and the water looked held back. The price is more work while a
+  room moves (see «Measured»); the pause and the sleep still cost nothing;
 - passes `dt` in seconds, capped at 0.25 s, and 0 on the first step after a
   pause or a sleep: the world moves on, it does not jump.
 
@@ -50,7 +51,7 @@ rooms with no WebGL surface.
 
 | Subscriber          | Where                           | Busy while                                      |
 | ------------------- | ------------------------------- | ----------------------------------------------- |
-| Each WebGL effect   | `game/scene/effects/surface.ts` | a visible surface got a new frame               |
+| Each WebGL effect   | `game/scene/effects/surface.ts` | a visible surface got a new frame or is moving  |
 | Time Chamber defrag | `game/rooms/time.ts`            | the room is not complete (it sleeps once it is) |
 
 Not on the ticker, on purpose: short tweens that run inside a window above the
@@ -63,8 +64,20 @@ A WebGL effect watches its canvases with an `IntersectionObserver` and is
 subscribed only while at least one is on screen; it leaves the ticker when the
 last one goes off screen. A `MutationObserver` on the scene picks up canvases
 added later. Inside a step the effect still skips frames equal to the one on the
-canvas (`key`), copies twin surfaces and replays recorded loops: when nothing
-changed it returns `false`, and the ticker sleeps.
+canvas (`key`), copies twin surfaces and replays recorded loops (60 frames a
+second): when nothing changed and nothing is moving it returns `false`, and the
+ticker sleeps.
+
+### At rest, or between two frames
+
+Steam changes 15 times a second on purpose, to look drawn by hand, so most
+ticker steps find the same `key` as before. That is not a room at rest. An effect
+that follows the time says so with `moving`, and stays awake between two of its
+frames. Until 28 December 2026 it did not: in the rooms whose surfaces all
+changed 15 times a second (Court, Kitchen, Bazaar, Hammam) the ticker fell asleep
+a few frames after the lights and the shaders froze, on every screen. The
+Fountains escaped because their waterfalls changed at every step.
+`tests/e2e/performance.spec.ts` now checks that each of these rooms keeps moving.
 
 A still surface changes only when the room does: a mechanism lights up
 (`is-on` on a `.layer`), the room is complete, the Time Chamber moves to another
@@ -95,6 +108,30 @@ polygons) changed colour with a 0.25 s `fill` transition, and a colour cannot
 run on the compositor, so the whole background layer was repainted at every
 frame. Colours now snap, as in the real defrag: the empty room went from 553 to
 366 ms/s of CPU, and its main thread from 255 to 108 ms/s.
+
+### iPhone and iPad
+
+The reports of hot phones came from iPhones, and the heat cannot be measured
+without one. So there (`isAppleTouch` in `game/scene/device.ts`) the ticker still
+steps at most 30 times a second and pools change 15 times a second, as before
+28 December 2026. Android is not capped: the held-back Fountains were seen there,
+in Firefox. Remove the cap once a real iPhone has been measured without it.
+
+### Without the cap (28 December 2026)
+
+Same phone viewport and Mac GPU at 60 Hz, 2 seconds per case, room on. «Before»
+is the 30-step ticker with the bug above.
+
+| Room      | Frames drawn/s before → after | Main thread ms/s before → after |
+| --------- | ----------------------------: | ------------------------------: |
+| Fountains |                       30 → 61 |                        94 → 105 |
+| Court     |                        0 → 60 |                          6 → 76 |
+| Hammam    |                        0 → 60 |                         6 → 103 |
+| Kitchen   |           0 → 16 (steam only) |                        20 → 150 |
+| Bazaar    |           0 → 15 (steam only) |                         8 → 127 |
+
+GPU work grows with the frames: battery and heat on a real iPhone are still to be
+measured.
 
 ## Next steps
 
