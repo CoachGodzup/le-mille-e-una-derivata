@@ -21,7 +21,7 @@ export function updateSocialCard(room: Room): void {
   const imageAlt = t("meta.chapterImageAlt", { name: room.name });
 
   setMeta('meta[name="description"]', description);
-  setMeta('meta[property="og:url"]', `${SITE}?stanza=${encodeURIComponent(room.slug)}`);
+  setMeta('meta[property="og:url"]', `${SITE}stanza/${encodeURIComponent(room.slug)}/`);
   setMeta('meta[property="og:title"]', title);
   setMeta('meta[property="og:description"]', description);
   setMeta('meta[property="og:image"]', image);
