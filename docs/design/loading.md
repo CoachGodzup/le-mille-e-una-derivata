@@ -7,16 +7,17 @@ what it needs, and a book covers the wait.
 
 ## Order
 
-| When                       | What                                                 | Where                                 |
-| -------------------------- | ---------------------------------------------------- | ------------------------------------- |
-| before any code            | the cover of the prologue, or the game part          | first `<script>` of `game/index.html` |
-| at once                    | page, style, both languages, the prologue            | `game/main.ts`                        |
-| with a room, at once       | the rest of the game                                 | `game/start.ts`                       |
-| with the prologue          | the rest of the game, once its pictures have arrived | `behindPrologue` in `game/start.ts`   |
-| before the room appears    | the code of that room only                           | `loadScene` in `game/rooms/index.ts`  |
-| idle, once in the room     | MathLive, the duel (only in its room), the next room | `upcomingParts` in `game/start.ts`    |
-| when the reader gets close | the next plate of the book, one at a time            | `game/story/book.ts`                  |
-| when it plays              | the music of the tale (3 MB)                         | `storyMusic` in `game/story/book.ts`  |
+| When                         | What                                                 | Where                                           |
+| ---------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
+| before any code              | the cover of the prologue, or the game part          | first `<script>` of `game/index.html`           |
+| at once                      | page, style, both languages, the prologue            | `game/main.ts`                                  |
+| with a room, at once         | the rest of the game                                 | `game/start.ts`                                 |
+| with the prologue            | the rest of the game, once its pictures have arrived | `behindPrologue` in `game/start.ts`             |
+| before the room appears      | the code of that room only                           | `loadScene` in `game/rooms/index.ts`            |
+| idle, once in the room       | MathLive, the duel (only in its room), the next room | `upcomingParts` in `game/start.ts`              |
+| when the reader gets close   | the next plate of the book, one at a time            | `game/story/book.ts`                            |
+| on the prologue's last plate | the figures of the arrival (310 KB)                  | `loadArrivalFigures` in `game/story/arrival.ts` |
+| when it plays                | the music of the tale (3 MB)                         | `storyMusic` in `game/story/book.ts`            |
 
 - **The prologue** is the first thing a new player sees, so its pictures go
   first. Since 27 December 2026 the entry (`main.ts`, 37 KB compressed instead
@@ -44,6 +45,11 @@ what it needs, and a book covers the wait.
   1.6 s: the cover (112 KB) is requested before any code.
 - **A part needed before it arrives** (a mechanism opened at once, the duel) is
   requested immediately with `withLoader`, which opens the book over the room.
+- **The arrival**, the page between the prologue and the first room, shows the
+  full figures of Sherazade, the thief and the Keeper. They download while the
+  last plate is read; if they are not here when the book closes, the loader's
+  book covers the wait and hides the room at once (`hidePage`), so the words
+  never appear before their character (28 December 2026).
 - **Data saver**: if the browser asks to save data nothing is loaded in advance.
 - `lazy` in `shared/lazy.ts` remembers a success but not a failure, so an
   attempt made while offline does not block the next one.

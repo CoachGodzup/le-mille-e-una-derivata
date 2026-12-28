@@ -170,6 +170,29 @@ test("a slow plate never shows the previous picture under the new text", async (
   await expect(picture).toBeVisible();
 });
 
+test("the arrival after the prologue waits for its figures behind the book", async ({ page }) => {
+  await prepareGame(page, { prologue: true });
+  const release = await hold(page, /\/sherazade[^/]*\.webp$/);
+  await page.goto("/");
+  await page.locator(".book-start").click();
+  const next = page.locator("dialog.book:not(.arrival) .book-next");
+  const plates = await page.locator(".book-dots li").count();
+  for (let i = 0; i < plates; i++) await next.click();
+
+  const loader = page.locator("#loader");
+  const arrival = page.locator("dialog.arrival");
+  await expect(loader).toBeVisible();
+  // The page is hidden from the start: the room never shows between the two books.
+  await expect(loader).not.toHaveClass(/is-waiting/);
+  await expect(arrival).toHaveCount(0);
+
+  release();
+  await expect(arrival).toBeVisible();
+  await expect(loader).not.toBeVisible();
+  const figure = arrival.locator(".dialogue-figure");
+  expect(await figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
 test("with the data saver on nothing is downloaded in advance", async ({ page }) => {
   await prepareGame(page);
   await page.addInitScript(() => {

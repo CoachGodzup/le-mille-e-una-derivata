@@ -8,14 +8,30 @@
  * lingua (`content/locales/*.json`, `story.arrival`).
  */
 import { catalogValue, t } from "../../shared/i18n";
-import { showDialogue, type DialogueLine } from "./dialogue";
+import { lazy } from "../../shared/lazy";
+import { withLoader } from "../ui/loader";
+import { loadPicture } from "./book";
+import { figuresIn, showDialogue, type DialogueLine } from "./dialogue";
 
 /** Le battute dell'arrivo nella lingua del gioco (`story.arrival.lines`). */
 export const arrivalLines = (): DialogueLine[] =>
   catalogValue<DialogueLine[]>("story.arrival.lines");
 
-/** Mostra l'arrivo e chiama `onDone` quando il giocatore lo finisce o lo salta. */
-export function showArrival(onDone: () => void): void {
+let figuresReady = false;
+
+/** The figures of the arrival (310 KB), asked for while the last plate of the prologue is read. */
+export const loadArrivalFigures = lazy(async (): Promise<void> => {
+  await Promise.all(figuresIn(arrivalLines()).map((url) => loadPicture(url)));
+  figuresReady = true;
+});
+
+/**
+ * Mostra l'arrivo e chiama `onDone` quando il giocatore lo finisce o lo salta.
+ * If the figures are not here yet the loader's book covers the wait, so the
+ * words never come before the character who says them.
+ */
+export async function showArrival(onDone: () => void): Promise<void> {
+  if (!figuresReady) await withLoader(loadArrivalFigures, { hidePage: true });
   showDialogue({
     lines: arrivalLines(),
     label: t("story.arrival.label"),

@@ -66,6 +66,8 @@ export interface TaleOptions {
    * (or the book closes before). What is behind the book can download from here on.
    */
   onPicturesReady?: () => void;
+  /** Called when the last plate opens: what follows the book can download while it is read. */
+  onLastPlate?: () => void;
   /**
    * `skipped` è vero se il giocatore ha chiuso con «Salta» o Esc; `release`
    * sfuma la musica rimasta accesa con `keepMusic` e restituisce la stanza.
@@ -337,6 +339,7 @@ export function showTale(options: TaleOptions): void {
       colophonPicture.src = options.credits.image;
     }
     if (plate) showPlate(plate, i);
+    if (i === plates.length - 1) options.onLastPlate?.();
     dots.forEach((dot, n) => dot.classList.toggle("is-current", n === i));
     const last = i === pageCount - 1;
     next.innerHTML = last
