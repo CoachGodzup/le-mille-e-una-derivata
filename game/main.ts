@@ -4,6 +4,7 @@
 import "./styles/index.css";
 import { applyStaticTranslations } from "../shared/i18n";
 import { lazy } from "../shared/lazy";
+import { gameAudio } from "./audio/engine";
 import { prologueOpensFirst } from "./story/opening";
 import { preloadCover, showPrologue } from "./story/prologue";
 import { hideLoader, withLoader } from "./ui/loader";
@@ -16,6 +17,7 @@ import { hideLoader, withLoader } from "./ui/loader";
 const loadGame = lazy(() => import("./start"));
 
 applyStaticTranslations();
+gameAudio.createWhenIdle();
 if (prologueOpensFirst()) {
   preloadCover();
   hideLoader();
