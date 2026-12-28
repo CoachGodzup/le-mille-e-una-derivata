@@ -6,6 +6,8 @@ or teach with it. Earlier versions are in the
 
 ## v0.15.0
 
+- The first tap in the prologue answers sooner on slow phones.
+
 ## v0.14.0
 
 - The duel answers now show a flash and a halo, green with ✓ or red with ✗; a wrong answer also shakes the tablet.
