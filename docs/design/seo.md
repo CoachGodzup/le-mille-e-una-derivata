@@ -18,12 +18,28 @@ The head also declares:
 
 - `link[rel=canonical]` to the main site root;
 - `link[rel=alternate]` with `hreflang` for `it` (root), `en` (`?lang=en`) and `x-default` (root);
-- `meta[name=robots]` with `index, follow, max-image-preview:large, max-snippet:-1`;
+- `meta[name=robots]` with `noindex, follow`: see below;
 - Open Graph (`og:type`, `og:site_name`, `og:url`, `og:title`, `og:description`, `og:locale=it_IT`, `og:locale:alternate=en_GB`, `og:image` with type, size and alt);
 - Twitter card (`summary_large_image`, title, description, image, image alt);
 - the SVG favicon at `./favicon.svg`.
 
 The canonical and Open Graph URLs always point to the main site, also when a branch preview is served under `/anteprima/` by the Pages workflow. The static Italian title is `Le mille e una derivata — escape room sulle derivate`; once the game starts, `game/start.ts` replaces it with the current chapter title.
+
+## Not indexed for now
+
+Decision of 28 December 2026: the game stays out of search results for now, and
+will be indexed later. The rest of the metadata stays in place, ready; links
+shared on social networks keep their cards, which do not depend on indexing.
+
+To turn it on:
+
+1. in `game/index.html` set `meta[name=robots]` to
+   `index, follow, max-image-preview:large, max-snippet:-1`, and update its test
+   in `tests/seo.test.ts`;
+2. update the dates in `sitemap.xml` and submit it in Google Search Console.
+
+`robots.txt` must keep allowing everything: a crawler that cannot read the page
+does not see `noindex` either.
 
 ## Structured data (JSON-LD)
 
@@ -40,7 +56,7 @@ The JSON-LD is static: it describes both languages through `inLanguage` and keep
 
 Vite copies them to the root of `dist/`:
 
-- `robots.txt`: allows everything and points to the sitemap. Crawlers read it only at the root of a host, so under `/palazzo_derivate/` it has no effect: submit the sitemap by hand in Google Search Console;
+- `robots.txt`: allows everything and points to the sitemap. Crawlers read it only at the root of a host, so under `/palazzo_derivate/` it has no effect: the sitemap has to be submitted by hand, once indexing is on;
 - `sitemap.xml`: the Italian root and `?lang=en`, with `xhtml:link` alternates and last-modified date (update it when publishing content);
 - `favicon.svg`: the code-drawn open book on the night purple of the loader;
 - `og-cover.jpg`: 1200×630 social card, Dulac's palace cover (`game/assets/prologue/copertina.webp`) with the title in IM Fell English and the game's fonts.

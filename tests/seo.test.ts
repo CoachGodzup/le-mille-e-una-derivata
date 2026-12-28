@@ -119,6 +119,10 @@ describe("HTML head", () => {
     expect(exists("game/public/favicon.svg")).toBe(true);
   });
 
+  it("stays out of search results until indexing is turned on (docs/design/seo.md)", () => {
+    expect(metaTag("name", "robots")).toBe("noindex, follow");
+  });
+
   it("has Open Graph and Twitter tags with the social cover", () => {
     expect(metaTag("property", "og:type")).toBe("website");
     expect(metaTag("property", "og:site_name")).toBe("Le mille e una derivata");
