@@ -73,7 +73,7 @@ body:has(dialog[open]) .room-stage.is-complete.is-admiring .room-next {
   pointer-events: none;
 }
 
-.room-next .primary-button {
+.room-next .ds-button-primary {
   min-width: min(100%, 340px);
 }
 
@@ -111,8 +111,6 @@ body:has(dialog[open]) .room-stage.is-complete.is-admiring .room-next {
 
   .device-row.is-carousel .ds-state-button-title {
     font-size: 15px;
-    overflow-wrap: anywhere;
-    hyphens: auto;
   }
 
   .device-row.is-carousel .carousel-arrow:not([hidden]) {

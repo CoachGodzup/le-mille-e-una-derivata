@@ -229,7 +229,7 @@ export function showTale(options: TaleOptions): void {
         <p class="book-eyebrow">${escapeHtml(cover.eyebrow)}</p>
         <h2>${escapeHtml(cover.title)}</h2>
         <p class="book-subtitle">${escapeHtml(cover.subtitle)}</p>
-        <button class="primary-button book-start" type="button">${escapeHtml(cover.start)} <span aria-hidden="true">▶</span></button>
+        <button class="ds-button-primary book-start" type="button">${escapeHtml(cover.start)} <span aria-hidden="true">▶</span></button>
       </div>`
           : ""
       }

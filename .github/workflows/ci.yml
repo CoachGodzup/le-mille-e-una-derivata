@@ -35,9 +35,22 @@ jobs:
 
       - run: npm run lint
       - run: npm run build
-      - run: npm run build:storybook
       - run: npm run coverage:api
       - run: npm run coverage:unit
+
+  # Storybook needs Node 22; the game still supports Node 20.
+  design-system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build:storybook
 
   # On its own machine: other tests running alongside would distort the times.
   loading:

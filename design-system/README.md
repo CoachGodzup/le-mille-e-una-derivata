@@ -7,6 +7,8 @@ npm install
 npm run storybook   # the catalog, http://localhost:6006
 ```
 
+Storybook needs Node 22.12 or later; the components run in any recent browser.
+
 ## Use
 
 ```ts
@@ -16,7 +18,7 @@ const button = createStateButton({
   state: "open",
   title: "Lighthouse",
   status: "Light the lamp",
-  label: "Lighthouse. Light the lamp. Open.",
+  hiddenText: "Open",
   onPress: () => openPuzzle(),
 });
 ```
@@ -36,6 +38,16 @@ Load one theme (`themes/<name>/theme.css`) and the sheet of each component. `ken
 2. Add a missing token to **every** theme.
 3. Write a story for each state and one for long text. Check all themes and the Accessibility panel.
 
+## Button
+
+Only a sheet, for buttons written in HTML or in code: `<button class="ds-button-primary" type="button">`.
+
+| Class                 | For                                     |
+| --------------------- | --------------------------------------- |
+| `ds-button-primary`   | the main action, one for each page part |
+| `ds-button-secondary` | the other actions                       |
+| `ds-button-text`      | the least important ones, such as Skip  |
+
 ## State button
 
 Opens an activity and shows its state. Each state differs in frame, sign and words, because touch screens have no `:hover` and colour alone is not enough.
@@ -47,9 +59,9 @@ Opens an activity and shows its state. Each state differs in frame, sign and wor
 | `locked` | `--ds-frame-locked` | faded icon            | `disabled` |
 
 - `icon` is inserted as markup: never pass text written by a user.
-- `label` replaces the visible text for screen readers, so it must contain it: title, status, then the state.
+- The accessible name is the visible text. `hiddenText` adds words for screen readers only, for example when the status does not say that the button is open.
 - Sizes change with the width of the window, at 1100 and 820 px.
-- Known defect: in a narrow column a very long word runs under the arrow.
+- Very long words break instead of running under the arrow.
 
 ## Licence
 

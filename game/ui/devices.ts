@@ -61,41 +61,29 @@ function updateArrows(): void {
   next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
 }
 
-/** Lo stato di un meccanismo, anche in parole: per esteso (etichetta) e in breve (sul pulsante). */
+/** Lo stato di un meccanismo, anche in parole. */
 function deviceState(
   { progress }: Game,
   mechanism: Mechanism,
-): Pick<StateButtonOptions, "state" | "label" | "status"> {
+): Pick<StateButtonOptions, "state" | "status" | "hiddenText"> {
   const { solved, score } = progress.of(mechanism);
-  if (solved) {
-    return {
-      state: "done",
-      label: t("device.solvedLabel", { score }),
-      status: t("device.solved", { score }),
-    };
-  }
+  if (solved) return { state: "done", status: t("device.solved", { score }) };
   if (progress.isLocked(mechanism)) {
     const count = numberWord(progress.mechanisms.length - 1);
-    return {
-      state: "locked",
-      label: t("device.lockedLabel", { count }),
-      status: t("device.locked", { count }),
-    };
+    return { state: "locked", status: t("device.locked", { count }) };
   }
+  // Sul pulsante c'è solo la regola: che sia da riattivare lo dice la freccia.
   return {
     state: "open",
-    label: t("device.todoLabel"),
     status: t("device.off", { rule: mechanism.rule }),
+    hiddenText: t("device.todoLabel"),
   };
 }
 
 function deviceButton(game: Game, mechanism: Mechanism, open: OpenPuzzle): HTMLButtonElement {
-  const { state, label, status } = deviceState(game, mechanism);
   const button = createStateButton({
-    state,
-    status,
+    ...deviceState(game, mechanism),
     title: mechanism.name,
-    label: `${mechanism.name}. ${label}.`,
     icon: game.scene.icons[mechanism.kind],
     onPress: () => open(mechanism),
   });

@@ -8,6 +8,9 @@
   --ds-ink: #3a2418;
   --ds-surface: #fff1d2;
   --ds-accent: #9c3a28;
+  --ds-primary: #9c3a28;
+  --ds-on-primary: #fff8e8;
+  --ds-primary-text-shadow: 0 2px 0 rgba(58, 36, 24, 0.6);
   --ds-success: #1d6436;
   --ds-on-success: #fffdf6;
 
@@ -16,4 +19,8 @@
   --ds-frame-open: url("./button_brown.png");
   --ds-frame-done: url("./button_green.png");
   --ds-frame-locked: url("./button_grey_light.png");
+
+  /* The primary button: steps with a brass line (Fantasy UI Borders). */
+  --ds-frame-primary-slice: 30;
+  --ds-frame-primary: url("./button_brass.png");
 }

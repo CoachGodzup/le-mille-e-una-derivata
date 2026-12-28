@@ -149,7 +149,7 @@
   --theme-paper: var(--ds-surface);
   --theme-paper-light: #fffdf6;
   --theme-sand: #efc27f;
-  --theme-cream: #fff8e8;
+  --theme-cream: var(--ds-on-primary);
   --theme-accent: var(--ds-accent);
   --theme-accent-deep: #7c2a1c;
   --theme-success: var(--ds-success);
@@ -162,10 +162,8 @@
   --theme-story-font: "IM Fell DW Pica", "Iowan Old Style", Palatino, Georgia, serif;
   --theme-math-font: Formula, "Latin Modern Math", "Cambria Math", serif;
 
-  /* Cornici e pulsanti (Kenney, UI Pack Adventure) */
+  /* Cornici (Kenney, UI Pack Adventure); quelle dei pulsanti sono in design-system/. */
   --theme-panel: url("../assets/ui/panel_brown.png");
-  --theme-button: var(--ds-frame-open);
-  --theme-button-primary: url("../assets/ui/button_brass.png");
   --theme-button-round: url("../assets/ui/round_brown.png");
   --theme-ribbon: url("../assets/ui/banner_hanging_dark.png");
   --theme-star: url("../assets/ui/minimap_icon_star_yellow.png");

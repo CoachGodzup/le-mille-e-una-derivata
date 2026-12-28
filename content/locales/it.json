@@ -74,8 +74,6 @@
     "restart": "Ricomincia dall'inizio"
   },
   "device": {
-    "solvedLabel": "Riattivato con {score} punti",
-    "lockedLabel": "Bloccato: si sblocca dopo gli altri {count} meccanismi",
     "todoLabel": "Da riattivare",
     "solved": "fatto · {score} punti",
     "locked": "bloccato · prima gli altri {count}",

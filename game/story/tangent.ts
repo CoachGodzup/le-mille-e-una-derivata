@@ -110,7 +110,7 @@ export function showTangentLesson(onDone: () => void): void {
       <tr><th scope="row">${t("tangent.pAt")}</th>${POINTS.map((x) => `<td>${x}</td>`).join("")}</tr>
       <tr><th scope="row">${t("tangent.slope")}</th>${POINTS.map((x) => `<td data-x="${x}">?</td>`).join("")}</tr>
     </table>
-    <button class="primary-button tangent-done" type="button">${t("tangent.done")} <span aria-hidden="true">→</span></button>`;
+    <button class="ds-button-primary tangent-done" type="button">${t("tangent.done")} <span aria-hidden="true">→</span></button>`;
   document.body.append(dialog);
 
   const q = <T extends Element>(selector: string): T => query<T>(dialog, selector);

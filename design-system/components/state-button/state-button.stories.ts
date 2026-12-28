@@ -21,7 +21,7 @@ export const Open: Story = {
     state: "open",
     title: "Lighthouse",
     status: "Light the lamp",
-    label: "Lighthouse. Light the lamp. Open.",
+    hiddenText: "Open",
   },
 };
 
@@ -30,7 +30,6 @@ export const Done: Story = {
     state: "done",
     title: "Lighthouse",
     status: "done · 100 points",
-    label: "Lighthouse. done · 100 points.",
   },
 };
 
@@ -39,7 +38,6 @@ export const Locked: Story = {
     state: "locked",
     title: "Harbour gate",
     status: "locked · the other three first",
-    label: "Harbour gate. Locked · the other three first.",
   },
 };
 
@@ -49,7 +47,7 @@ export const LongText: Story = {
     state: "open",
     title: "Observatory of the constellations",
     status: "Point the telescope north",
-    label: "Observatory of the constellations. Point the telescope north. Open.",
+    hiddenText: "Open",
   },
   render: (options) => {
     const column = document.createElement("div");

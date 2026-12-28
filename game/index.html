@@ -517,7 +517,7 @@
 
       <!-- Compare a stanza completata, quando i pulsanti dei meccanismi sono scesi. -->
       <div class="room-next">
-        <button id="room-next-button" class="primary-button" type="button">
+        <button id="room-next-button" class="ds-button-primary" type="button">
           <span id="room-next-label"></span><span aria-hidden="true">→</span>
         </button>
       </div>
@@ -547,7 +547,7 @@
         <li><span>02</span> <span data-i18n="welcome.stepDerive">Deriva</span></li>
         <li><span>03</span> <span data-i18n="welcome.stepAwaken">Risveglia</span></li>
       </ol>
-      <button id="enter-button" class="primary-button" type="button">
+      <button id="enter-button" class="ds-button-primary" type="button">
         <span id="enter-label"></span><span aria-hidden="true">→</span>
       </button>
       <p id="welcome-footnote" class="modal-footnote" data-i18n="welcome.footnote">
@@ -649,7 +649,7 @@
           aria-live="polite"
           hidden
         ></div>
-        <button id="submit-answer" class="primary-button" type="submit">
+        <button id="submit-answer" class="ds-button-primary" type="submit">
           <span data-i18n="puzzle.submit">Verifica e attiva</span><span aria-hidden="true">✦</span>
         </button>
       </form>
@@ -658,7 +658,7 @@
           <h3 id="hints-title" data-i18n="puzzle.hintsTitle">Hai bisogno di un aiuto?</h3>
           <span id="hint-count">0 / 3</span>
         </div>
-        <button id="hint-button" class="hint-button" type="button">
+        <button id="hint-button" class="ds-button-secondary hint-button" type="button">
           <span aria-hidden="true">✧</span>
           <span id="hint-button-label" data-i18n="puzzle.hintFirst">Rivela il primo indizio</span>
           <span aria-hidden="true">+</span>
@@ -723,11 +723,11 @@
         <p id="collection-count" class="journal-note"></p>
         <ol id="collection-list" class="collection-list"></ol>
       </section>
-      <button id="replay-tangent" class="text-button" type="button">
+      <button id="replay-tangent" class="ds-button-text" type="button">
         <span aria-hidden="true">📐</span>
         <span data-i18n="rules.replayTangent">Rivedi la lezione della tangente</span>
       </button>
-      <button id="replay-prologue" class="text-button" type="button">
+      <button id="replay-prologue" class="ds-button-text" type="button">
         <span aria-hidden="true">📖</span>
         <span data-i18n="rules.replayPrologue">Rivedi il racconto di Sherazade</span>
       </button>
@@ -830,16 +830,16 @@
         Il punteggio racconta questa partita, non il tuo apprendimento.
       </p>
       <div class="completion-actions">
-        <button id="next-room" class="primary-button" type="button" hidden>
+        <button id="next-room" class="ds-button-primary" type="button" hidden>
           <span id="next-room-label"></span><span aria-hidden="true">→</span>
         </button>
         <div class="completion-secondary">
-          <button id="close-completion" class="primary-button" type="button">
+          <button id="close-completion" class="ds-button-primary" type="button">
             <span id="admire-label"></span><span aria-hidden="true">→</span>
           </button>
           <button
             id="replay-button"
-            class="text-button"
+            class="ds-button-text"
             type="button"
             data-i18n="completion.replay"
           >
@@ -856,10 +856,15 @@
         Meccanismi, punteggio e indizi torneranno allo stato iniziale.
       </p>
       <div class="confirm-actions">
-        <button id="cancel-reset" class="secondary-button" type="button" data-i18n="confirm.cancel">
+        <button
+          id="cancel-reset"
+          class="ds-button-secondary"
+          type="button"
+          data-i18n="confirm.cancel"
+        >
           Continua a giocare
         </button>
-        <button id="confirm-reset" class="danger-button" type="button" data-i18n="confirm.ok">
+        <button id="confirm-reset" class="ds-button-primary" type="button" data-i18n="confirm.ok">
           Sì, ricomincia
         </button>
       </div>

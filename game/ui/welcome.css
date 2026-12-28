@@ -55,7 +55,7 @@
 }
 
 /* Nelle sale dopo la prima la nota sotto il pulsante sparisce: serve più aria. */
-.welcome-modal > .primary-button {
+.welcome-modal > .ds-button-primary {
   margin-bottom: 22px;
 }
 

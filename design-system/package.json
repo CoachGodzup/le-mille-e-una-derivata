@@ -5,6 +5,9 @@
   "description": "Interface components and themes for small games and the tools around them.",
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "storybook": "storybook dev --port 6006",
     "build": "storybook build --output-dir dist"

@@ -84,7 +84,7 @@ Aprire `http://localhost:5173` (oppure `make`); API su `http://localhost:8000`, 
 
 ```bash
 npm run build
-npm run storybook        # catalog of the design system, http://localhost:6006
+npm run storybook        # catalog of the design system (needs Node 22.12+), http://localhost:6006
 npm run build:storybook  # static catalog in design-system/dist/
 npm run lint
 npm run format:check

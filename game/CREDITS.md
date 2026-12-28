@@ -31,16 +31,8 @@ licenza in `assets/ui/LICENSE-Kenney.txt`.
 | `minimap_icon_star_white.png`  | stesso nome               | nessuno                       |
 | `banner_hanging_dark.png`      | `banner_hanging.png`      | scurito (×0,80) per contrasto |
 
-Le cornici del pulsante a stati vengono dallo stesso pacchetto e stanno in
+Le cornici dei pulsanti (Kenney, **CC0 1.0**) stanno in
 `design-system/`, con i loro crediti in `design-system/CREDITS.md`.
-
-`button_brass.png` (il pulsante principale): **Fantasy UI Borders (1.0)** di
-Kenney, licenza **CC0 1.0**. Pagina:
-https://opengameart.org/content/fantasy-ui-borders. Originale
-`PNG/Double/Panel/panel-022.png` più `PNG/Double/Border/panel-border-022.png`.
-Ritocco: fusi in una forma rossa `#9c3a28` con filo d'ottone `#e2b04e`, luce in
-alto, ombra in basso e contorno `#3a2418`. Licenza in
-`assets/ui/LICENSE-Kenney-fantasy-ui-borders.txt`.
 
 `corner_girih.svg` (gli angoli della tavoletta del duello): **«Islamic
 corners»** di ornamentsart, Openclipart 205664

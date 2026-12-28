@@ -12,7 +12,7 @@
 @import "../scene/scene.css";
 @import "./document.css";
 @import "../scene/stage.css";
-@import "./buttons.css";
+@import "../../design-system/components/button/button.css";
 @import "../ui/hud.css";
 @import "../../design-system/components/state-button/state-button.css";
 @import "../ui/devices.css";
