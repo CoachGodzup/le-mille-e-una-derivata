@@ -16,31 +16,31 @@
  *   ladro all'alba e la chiusa di Sherazade). Suona il brano della vittoria.
  */
 import { catalogValue, t } from "../../shared/i18n";
-import cover from "../assets/prologue/copertina.jpg";
-import mechanism from "../assets/prologue/meccanismo.jpg";
-import plate1 from "../assets/prologue/tavola-1.jpg";
-import plate2 from "../assets/prologue/tavola-2.jpg";
-import plate3 from "../assets/prologue/tavola-3.jpg";
-import bazar from "../assets/tavole/bazar.jpg";
-import campane from "../assets/tavole/campane.jpg";
-import corte from "../assets/tavole/corte.jpg";
-import cucina from "../assets/tavole/cucina.jpg";
-import finaleAcqua from "../assets/tavole/finale-acqua.jpg";
-import finaleAlba from "../assets/tavole/finale-alba.jpg";
-import finaleDestino from "../assets/tavole/finale-destino.jpg";
-import finaleIngranaggi from "../assets/tavole/finale-ingranaggi.jpg";
-import finaleOmbre from "../assets/tavole/finale-ombre.jpg";
-import finaleStelle from "../assets/tavole/finale-stelle.jpg";
-import fontane from "../assets/tavole/fontane.jpg";
-import madrasa from "../assets/tavole/madrasa.jpg";
-import osservatorio from "../assets/tavole/osservatorio.jpg";
-import specchi from "../assets/tavole/specchi.jpg";
-import tesoro from "../assets/tavole/tesoro.jpg";
-import torre from "../assets/tavole/torre.jpg";
-import visir from "../assets/tavole/visir.jpg";
+import cover from "../assets/prologue/copertina.webp";
+import mechanism from "../assets/prologue/meccanismo.webp";
+import plate1 from "../assets/prologue/tavola-1.webp";
+import plate2 from "../assets/prologue/tavola-2.webp";
+import plate3 from "../assets/prologue/tavola-3.webp";
+import bazar from "../assets/tavole/bazar.webp";
+import campane from "../assets/tavole/campane.webp";
+import corte from "../assets/tavole/corte.webp";
+import cucina from "../assets/tavole/cucina.webp";
+import finaleAcqua from "../assets/tavole/finale-acqua.webp";
+import finaleAlba from "../assets/tavole/finale-alba.webp";
+import finaleDestino from "../assets/tavole/finale-destino.webp";
+import finaleIngranaggi from "../assets/tavole/finale-ingranaggi.webp";
+import finaleOmbre from "../assets/tavole/finale-ombre.webp";
+import finaleStelle from "../assets/tavole/finale-stelle.webp";
+import fontane from "../assets/tavole/fontane.webp";
+import madrasa from "../assets/tavole/madrasa.webp";
+import osservatorio from "../assets/tavole/osservatorio.webp";
+import specchi from "../assets/tavole/specchi.webp";
+import tesoro from "../assets/tavole/tesoro.webp";
+import torre from "../assets/tavole/torre.webp";
+import visir from "../assets/tavole/visir.webp";
 import { gameAudio } from "../audio/engine";
 import { musicFile } from "../audio/tracks";
-import { showArrival } from "./arrival";
+import { loadArrivalFigures, showArrival } from "./arrival";
 import { loadPicture, showTale, type TalePlate } from "./book";
 import { showDialogue, type DialogueLine } from "./dialogue";
 
@@ -76,6 +76,12 @@ interface CatalogPlate {
 /** Le tavole di una chiave del catalogo (testi) con le loro immagini, nell'ordine. */
 const withImages = (key: string, images: string[]): TalePlate[] =>
   catalogValue<CatalogPlate[]>(key).map((plate, i) => ({ image: images[i] ?? cover, ...plate }));
+
+/** The flying horse, for the page of the credits: neither closing plate uses it. */
+const creditsPicture = (): { image: string; alt: string } => ({
+  image: campane,
+  alt: t("story.passage.plates.hammam"),
+});
 
 /** Il prologo nella lingua del gioco: immagini qui, testi nel catalogo. */
 const prologuePlates = (): TalePlate[] => withImages("story.prologue.plates", PROLOGUE_IMAGES);
@@ -158,10 +164,11 @@ export function showPrologue(onDone: () => void, onPicturesReady?: () => void): 
     // La musica del prologo continua nell'arrivo e sfuma quando si entra.
     keepMusic: true,
     ...(onPicturesReady ? { onPicturesReady } : {}),
+    onLastPlate: () => void loadArrivalFigures(),
     onDone: (skipped, release) =>
       skipped
         ? done()
-        : showArrival(() => {
+        : void showArrival(() => {
             release();
             done();
           }),
@@ -245,6 +252,7 @@ function finaleStory(onDone: () => void, treasure = false, restart?: () => void)
     // libro» lascia il giocatore nella Camera.
     finalLabel: t(restart ? "story.finale.restart" : "story.finale.closeButton"),
     finalSkipLabel: restart ? t("story.finale.closeButton") : undefined,
+    credits: creditsPicture(),
     musicFrom: 150,
     ...victory(),
     onDone: (skipped) => (skipped || !restart ? onDone() : restart()),
@@ -263,6 +271,7 @@ export function showDemoEnd(restart: () => void): void {
     plates: [{ image: plate1, alt: t("story.demoEnd.alt"), text: t("story.demoEnd.text") }],
     finalLabel: t("story.finale.restart"),
     finalSkipLabel: t("story.finale.closeButton"),
+    credits: creditsPicture(),
     musicFrom: 150,
     onDone: (skipped) => {
       if (!skipped) restart();

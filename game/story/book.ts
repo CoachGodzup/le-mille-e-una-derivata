@@ -13,7 +13,7 @@
  * `keepMusic` il brano accompagna anche la scena che segue (il prologo, l'arrivo).
  */
 import { query } from "../../shared/dom";
-import { t } from "../../shared/i18n";
+import { catalogValue, t } from "../../shared/i18n";
 import themeUrl from "../assets/audio/music/prologo.mp3";
 import { gameAudio } from "../audio/engine";
 import { backButton, turnWithKeys } from "./turning";
@@ -52,6 +52,8 @@ export interface TaleOptions {
   music?: { url: string; title: string };
   /** Crediti delle immagini, se non sono solo di Dulac. */
   credit?: string;
+  /** After the last plate comes the page of the credits, with this picture (the end of the tale). */
+  credits?: Pick<TalePlate, "image" | "alt">;
   /** Variante di stile (`is-passage`, `is-finale`). */
   variant?: string;
   /**
@@ -64,6 +66,8 @@ export interface TaleOptions {
    * (or the book closes before). What is behind the book can download from here on.
    */
   onPicturesReady?: () => void;
+  /** Called when the last plate opens: what follows the book can download while it is read. */
+  onLastPlate?: () => void;
   /**
    * `skipped` è vero se il giocatore ha chiuso con «Salta» o Esc; `release`
    * sfuma la musica rimasta accesa con `keepMusic` e restituisce la stanza.
@@ -161,9 +165,51 @@ export function loadPicture(url: string, priority: "high" | "auto" = "auto"): Pr
   });
 }
 
+interface Author {
+  role: string;
+  name: string;
+}
+
+interface Credit {
+  label: string;
+  /** One line each; `{link}` in the text is where the link to the source goes. */
+  items: { text: string; link?: { text: string; url: string } }[];
+}
+
+function creditLine({ text, link }: Credit["items"][number]): string {
+  const source = link
+    ? `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener">${escapeHtml(link.text)}</a>`
+    : "";
+  return `<dd>${escapeHtml(text).replace("{link}", () => source)}</dd>`;
+}
+
+/**
+ * The last page of the tale: who made the game, pictures, music and tools, from the
+ * catalog. The picture has a place of its own: no text ever goes over it.
+ */
+function creditsPage(alt: string): string {
+  const authors = catalogValue<Author[]>("book.authors").map(
+    ({ role, name }) =>
+      `<div class="is-author"><dt>${escapeHtml(role)}</dt><dd>${escapeHtml(name)}</dd></div>`,
+  );
+  const credits = catalogValue<Credit[]>("book.credits").map(
+    ({ label, items }) =>
+      `<div><dt>${escapeHtml(label)}</dt>${items.map(creditLine).join("")}</div>`,
+  );
+  return `
+      <section class="book-colophon" aria-live="polite" hidden>
+        <div class="book-colophon-picture"><img alt="${escapeHtml(alt)}" /></div>
+        <div class="book-colophon-text">
+          <h2>${escapeHtml(t("book.creditsTitle"))}</h2>
+          <dl>${[...authors, ...credits].join("")}</dl>
+        </div>
+      </section>`;
+}
+
 /** Apre il libro e chiama `onDone` quando il giocatore lo finisce o lo salta. */
 export function showTale(options: TaleOptions): void {
   const { plates, cover } = options;
+  const pageCount = plates.length + (options.credits ? 1 : 0);
   const dialog = document.createElement("dialog");
   dialog.className = ["book", options.variant].filter(Boolean).join(" ");
   dialog.setAttribute("aria-label", options.label);
@@ -176,6 +222,7 @@ export function showTale(options: TaleOptions): void {
           <p class="book-text"></p>
         </figcaption>
       </figure>
+      ${options.credits ? creditsPage(options.credits.alt) : ""}
       ${
         cover
           ? `<div class="book-cover">
@@ -188,9 +235,9 @@ export function showTale(options: TaleOptions): void {
       }
     </div>
     <nav class="book-controls">
-      <ol class="book-dots" aria-hidden="true">${plates.map(() => "<li></li>").join("")}</ol>
+      <ol class="book-dots" aria-hidden="true">${"<li></li>".repeat(pageCount)}</ol>
       <div class="book-turn">
-        ${plates.length > 1 ? backButton() : ""}
+        ${pageCount > 1 ? backButton() : ""}
         <button class="book-next" type="button"></button>
       </div>
       <div class="book-side">
@@ -211,6 +258,9 @@ export function showTale(options: TaleOptions): void {
   // Una tavola sola non ha niente da sfogliare.
   const back = dialog.querySelector<HTMLButtonElement>(".book-back");
   const skip = q<HTMLButtonElement>(".book-skip");
+  const colophon = dialog.querySelector<HTMLElement>(".book-colophon");
+  const colophonPicture = colophon?.querySelector("img");
+  const credit = q<HTMLElement>(".book-credit");
   const dots = [...dialog.querySelectorAll<HTMLLIElement>(".book-dots li")];
   if (cover) q<HTMLElement>(".book-cover").style.setProperty("--cover", `url("${cover.image}")`);
   /** One plate ahead of the reader: all together they weigh 1.2 MB. */
@@ -254,12 +304,7 @@ export function showTale(options: TaleOptions): void {
     else void music.stop(400);
   });
 
-  const show = (i: number): void => {
-    const plate = plates[i];
-    if (!plate) return;
-    index = i;
-    dialog.dataset.step = String(i);
-    dialog.classList.remove("is-cover");
+  const showPlate = (plate: TalePlate, i: number): void => {
     // Riavvia le animazioni della tavola: dissolvenza e lento avvicinamento.
     figure.classList.remove("is-shown");
     void figure.offsetWidth;
@@ -278,8 +323,25 @@ export function showTale(options: TaleOptions): void {
     voice.hidden = !plate.voice;
     voice.textContent = plate.voice ?? "";
     figure.classList.add("is-shown");
+  };
+
+  const show = (i: number): void => {
+    index = i;
+    dialog.dataset.step = String(i);
+    dialog.classList.remove("is-cover");
+    const plate = plates[i];
+    // Past the last plate there is only the page of the credits.
+    figure.hidden = !plate;
+    if (colophon) colophon.hidden = !!plate;
+    // That page already says it all, in full.
+    credit.hidden = !plate;
+    if (colophonPicture && options.credits && i >= plates.length - 1) {
+      colophonPicture.src = options.credits.image;
+    }
+    if (plate) showPlate(plate, i);
+    if (i === plates.length - 1) options.onLastPlate?.();
     dots.forEach((dot, n) => dot.classList.toggle("is-current", n === i));
-    const last = i === plates.length - 1;
+    const last = i === pageCount - 1;
     next.innerHTML = last
       ? `${escapeHtml(options.finalLabel)} <span aria-hidden="true">→</span>`
       : `${escapeHtml(t("dialogue.next"))} <span aria-hidden="true">›</span>`;
@@ -315,7 +377,7 @@ export function showTale(options: TaleOptions): void {
 
   next.addEventListener("click", () => {
     gameAudio.play("page");
-    if (index < plates.length - 1) show(index + 1);
+    if (index < pageCount - 1) show(index + 1);
     else void finish();
   });
   back?.addEventListener("click", () => {

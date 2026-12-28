@@ -7,16 +7,21 @@ import { byId, query } from "../../shared/dom";
 
 const pages = (): SVGSVGElement => query<SVGSVGElement>(byId("loader"), "svg");
 
-function hideLoader(): void {
+export function hideLoader(): void {
   byId("loader").classList.add("is-done");
   pages().pauseAnimations();
 }
 
+interface LoaderOptions {
+  /** Hides the page at once, instead of leaving it visible until the wait is noticeable. */
+  hidePage?: boolean;
+}
+
 /** On the first load the book is already open; later it opens over the room. */
-function showLoader(): void {
+function showLoader({ hidePage = false }: LoaderOptions): void {
   const { classList } = byId("loader");
   if (!classList.contains("is-done")) return;
-  classList.add("is-waiting");
+  classList.toggle("is-waiting", !hidePage);
   classList.remove("is-done");
   pages().unpauseAnimations();
 }
@@ -26,8 +31,11 @@ function showLoader(): void {
  * release has replaced the files) the book offers to reload the page, and the
  * result is `undefined`.
  */
-export async function withLoader<T>(load: () => Promise<T>): Promise<T | undefined> {
-  showLoader();
+export async function withLoader<T>(
+  load: () => Promise<T>,
+  options: LoaderOptions = {},
+): Promise<T | undefined> {
+  showLoader(options);
   try {
     const result = await load();
     hideLoader();

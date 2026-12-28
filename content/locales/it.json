@@ -46,7 +46,12 @@
   "numbers": ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto"],
   "quote": { "open": "«", "close": "»" },
   "meta": {
-    "description": "Le mille e una derivata: un giovane ladro resta intrappolato in un palazzo fermo nel tempo e ne esce calcolando derivate. Otto capitoli, meccanismi da risvegliare."
+    "title": "Le mille e una derivata — escape room sulle derivate",
+    "description": "Escape room didattica gratuita nel browser: risolvi enigmi di derivate in nove capitoli ispirati alle Mille e una notte. In italiano e inglese, senza game over.",
+    "imageAlt": "La copertina de Le mille e una derivata: un palazzo delle Mille e una notte illuminato d'oro",
+    "chapterTitle": "{name} · Le mille e una derivata",
+    "chapterDescription": "{name} ({hour}): risolvi enigmi di derivate in un palazzo fermo nel tempo. Escape room didattica gratuita, in italiano e inglese.",
+    "chapterImageAlt": "La sala «{name}» del gioco Le mille e una derivata"
   },
   "languageSwitch": {
     "legend": "Lingua · Language",
@@ -201,6 +206,65 @@
   },
   "book": {
     "credit": "Tavole di Edmund Dulac (1907)",
+    "authors": [
+      { "role": "Idea, storia, game design, aspetti didattici", "name": "Elisabetta Repossi" },
+      { "role": "Game design, direzione artistica, programmazione", "name": "Matteo Garza" }
+    ],
+    "creditsTitle": "Crediti",
+    "credits": [
+      {
+        "label": "Illustrazioni di",
+        "items": [
+          {
+            "text": "Edmund Dulac (1907), da {link}",
+            "link": {
+              "text": "Wikimedia\u00a0Commons",
+              "url": "https://commons.wikimedia.org/wiki/Category:Stories_from_The_Arabian_Nights_(Dulac,_1907)_(London)"
+            }
+          },
+          {
+            "text": "al-Jazari (1315), {link}",
+            "link": {
+              "text": "The\u00a0Met",
+              "url": "https://www.metmuseum.org/art/collection/search/451402"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Musica",
+        "items": [
+          {
+            "text": "Suspended time, The Shadow of the Caliph, The Triumph of Al-Zahra, di {link}",
+            "link": {
+              "text": "gritz16",
+              "url": "https://pixabay.com/users/gritz16-52233696/"
+            }
+          },
+          {
+            "text": "Arabian Epic music, di Copyright Free Music (CC\u00a0BY\u00a03.0), da {link}",
+            "link": {
+              "text": "Wikimedia\u00a0Commons",
+              "url": "https://commons.wikimedia.org/wiki/File:Arabian_Epic_music.opus"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Realizzato con l'utilizzo di AI",
+        "items": [
+          {
+            "text": "Sviluppo: Claude\u00a0Code, OpenCode (DeepSeek\u00a0v4\u00a01015\u00a0Flash)"
+          },
+          {
+            "text": "Musica di gritz16: Suno"
+          },
+          {
+            "text": "Rielaborazione di una foto nel prologo: ChatGPT"
+          }
+        ]
+      }
+    ],
     "music": "Musica",
     "musicOn": "Musica sì",
     "musicOff": "Musica no",

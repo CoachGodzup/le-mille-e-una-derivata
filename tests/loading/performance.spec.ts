@@ -41,7 +41,8 @@ const PAGES: MeasuredPage[] = [
     url: "/",
     prologue: true,
     play: readTale,
-    limits: { lcp: 5000, totalKB: 1450 },
+    // Only the prologue is in the entry: more code means the split has broken.
+    limits: { lcp: 5000, codeKB: 100, totalKB: 1100 },
   },
   { name: "kitchen", url: "/?stanza=cucina", play: tryMechanism, limits: { lcp: 3000 } },
   // The heaviest room to draw.
@@ -58,7 +59,7 @@ test.beforeEach(async ({ page }) => {
 for (const { name, url, prologue = false, play, limits } of PAGES) {
   test(`${name} stays within the limits`, async ({ page }) => {
     await prepareGame(page, { prologue });
-    const vitals = await measureVitals(page, url, play);
+    const vitals = await measureVitals(page, url, play, !prologue);
     const allowed: Vitals = { ...LIMITS, ...limits };
     for (const measure of ["lcp", "inp", "cls", "codeKB", "totalKB"] as const) {
       const value = Number(vitals[measure].toFixed(measure === "cls" ? 3 : 0));

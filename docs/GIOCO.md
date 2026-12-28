@@ -99,7 +99,7 @@ npm run build    # type-check e build statica in dist/
 make             # avvia gioco e backend e apre il browser; make help per gli altri comandi
 ```
 
-Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `main`; `make deploy` (da `main`, albero pulito) lancia `scripts/deploy-online.sh`: test, build, push, attesa del workflow e verifica delle pagine.
+Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `main`; `make deploy` (da `main`, albero pulito) lancia `scripts/deploy-online.sh`: test, build, push, attesa del workflow e verifica delle pagine. La pagina pubblica include metadati, JSON-LD, `robots.txt`, `sitemap.xml` e card social per capitolo (`docs/design/seo.md`).
 
 La build è divisa in parti caricate quando servono: `docs/design/loading.md`.
 

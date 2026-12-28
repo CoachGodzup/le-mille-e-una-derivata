@@ -48,6 +48,11 @@ const FIGURES: Partial<Record<Speaker, string>> = {
   visir: visirFigure,
 };
 
+/** The full figures a full-screen dialogue will show, each one once. */
+export const figuresIn = (lines: readonly DialogueLine[]): string[] => [
+  ...new Set(lines.flatMap(({ who }) => FIGURES[who] ?? [])),
+];
+
 export const PORTRAITS: Partial<Record<Speaker, string>> = {
   racconto: sherazadePortrait,
   ladro: ladroPortrait,

@@ -1,0 +1,13 @@
+# Changelog
+
+What changed in each published version of the game, written for people who play
+or teach with it. Earlier versions are in the
+[GitHub Releases](https://github.com/CoachGodzup/palazzo_derivate/releases).
+
+## v0.14.0
+
+- The duel answers now show a flash and a halo, green with ✓ or red with ✗; a wrong answer also shakes the tablet.
+- A credits page closes the tale, with the authors, the sources and the AI tools used.
+- The book plates load faster (WebP).
+- The prologue opens sooner, while the game is still loading, and a page-turning book covers the wait before the arrival at the palace.
+- Shared links show a title, a description and a card for each chapter.

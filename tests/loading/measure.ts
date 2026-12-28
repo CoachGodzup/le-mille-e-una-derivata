@@ -83,17 +83,19 @@ async function takeNotes(page: Page): Promise<void> {
 
 /**
  * Opens `url` for the first time on the slow phone, waits until it has finished
- * loading, then plays: without touches there is no INP.
+ * loading, then plays: without touches there is no INP. `mathLive` is false for
+ * the prologue, which does not download it.
  */
 export async function measureVitals(
   page: Page,
   url: string,
   play: (page: Page) => Promise<void>,
+  mathLive = true,
 ): Promise<Vitals> {
   await takeNotes(page);
   await slowDown(page);
   await page.goto(url);
-  await waitForRest(page);
+  await waitForRest(page, mathLive);
   const weight = await weigh(page);
   await play(page);
   // The browser reports an interaction a little after its frame.
@@ -104,15 +106,19 @@ export async function measureVitals(
   return { lcp, inp: Math.max(0, ...interactions), cls: worstShift(shifts), ...weight };
 }
 
-/** MathLive, the largest part of what loads in advance, has arrived and nothing follows. */
-async function waitForRest(page: Page): Promise<void> {
+/**
+ * Nothing has downloaded for a while and, in a room, MathLive (the largest part
+ * of what loads in advance) has arrived.
+ */
+async function waitForRest(page: Page, mathLive: boolean): Promise<void> {
   await page.waitForFunction(
-    (quiet) => {
+    ({ quiet, needsMathLive }) => {
       const files = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
       const last = Math.max(...files.map(({ responseEnd }) => responseEnd));
-      return customElements.get("math-field") && performance.now() - last >= quiet;
+      if (needsMathLive && !customElements.get("math-field")) return false;
+      return performance.now() - last >= quiet;
     },
-    QUIET_MS,
+    { quiet: QUIET_MS, needsMathLive: mathLive },
     { polling: 100 },
   );
 }

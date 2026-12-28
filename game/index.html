@@ -4,12 +4,201 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#47c4e0" />
+    <title data-i18n="meta.title">Le mille e una derivata — escape room sulle derivate</title>
     <meta
       name="description"
       data-i18n-content="meta.description"
-      content="Le mille e una derivata: un giovane ladro resta intrappolato in un palazzo fermo nel tempo e ne esce calcolando derivate. Otto capitoli, meccanismi da risvegliare."
+      content="Escape room didattica gratuita nel browser: risolvi enigmi di derivate in nove capitoli ispirati alle Mille e una notte. In italiano e inglese, senza game over."
     />
-    <title>Le mille e una derivata</title>
+    <!-- Not indexed for now: how to turn it on is in `docs/design/seo.md`. -->
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://coachgodzup.github.io/palazzo_derivate/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="alternate" hreflang="it" href="https://coachgodzup.github.io/palazzo_derivate/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://coachgodzup.github.io/palazzo_derivate/?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://coachgodzup.github.io/palazzo_derivate/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Le mille e una derivata" />
+    <meta property="og:url" content="https://coachgodzup.github.io/palazzo_derivate/" />
+    <meta
+      property="og:title"
+      data-i18n-content="meta.title"
+      content="Le mille e una derivata — escape room sulle derivate"
+    />
+    <meta
+      property="og:description"
+      data-i18n-content="meta.description"
+      content="Escape room didattica gratuita nel browser: risolvi enigmi di derivate in nove capitoli ispirati alle Mille e una notte. In italiano e inglese, senza game over."
+    />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta
+      property="og:image"
+      content="https://coachgodzup.github.io/palazzo_derivate/og-cover.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      data-i18n-content="meta.imageAlt"
+      content="La copertina de Le mille e una derivata: un palazzo delle Mille e una notte illuminato d'oro"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      data-i18n-content="meta.title"
+      content="Le mille e una derivata — escape room sulle derivate"
+    />
+    <meta
+      name="twitter:description"
+      data-i18n-content="meta.description"
+      content="Escape room didattica gratuita nel browser: risolvi enigmi di derivate in nove capitoli ispirati alle Mille e una notte. In italiano e inglese, senza game over."
+    />
+    <meta
+      name="twitter:image"
+      content="https://coachgodzup.github.io/palazzo_derivate/og-cover.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      data-i18n-content="meta.imageAlt"
+      content="La copertina de Le mille e una derivata: un palazzo delle Mille e una notte illuminato d'oro"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://coachgodzup.github.io/palazzo_derivate/#website",
+            "url": "https://coachgodzup.github.io/palazzo_derivate/",
+            "name": "Le mille e una derivata",
+            "alternateName": "The Thousand and One Derivatives",
+            "description": "Escape room didattica gratuita nel browser: risolvi enigmi di derivate in nove capitoli ispirati alle Mille e una notte. In italiano e inglese, senza game over.",
+            "inLanguage": ["it", "en"],
+            "publisher": { "@id": "https://coachgodzup.github.io/palazzo_derivate/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://coachgodzup.github.io/palazzo_derivate/#author",
+            "name": "Matteo Garza",
+            "alternateName": "CoachGodzup",
+            "url": "https://github.com/CoachGodzup"
+          },
+          {
+            "@type": ["VideoGame", "LearningResource"],
+            "@id": "https://coachgodzup.github.io/palazzo_derivate/#game",
+            "name": "Le mille e una derivata",
+            "alternateName": "The Thousand and One Derivatives",
+            "url": "https://coachgodzup.github.io/palazzo_derivate/",
+            "description": "Un giovane ladro resta intrappolato in un palazzo fermo nel tempo e ne esce calcolando derivate: nove capitoli, meccanismi da risvegliare e nessun game over.",
+            "inLanguage": ["it", "en"],
+            "isFamilyFriendly": true,
+            "isAccessibleForFree": true,
+            "applicationCategory": "EducationalApplication",
+            "applicationSubCategory": "Escape room didattica sulle derivate",
+            "genre": ["Escape room", "Gioco educativo", "Puzzle"],
+            "gamePlatform": "Web browser",
+            "operatingSystem": "Qualsiasi browser moderno",
+            "image": "https://coachgodzup.github.io/palazzo_derivate/og-cover.jpg",
+            "keywords": [
+              "derivate",
+              "calcolo differenziale",
+              "escape room didattica",
+              "matematica",
+              "scuola secondaria",
+              "gioco educativo"
+            ],
+            "teaches": [
+              "derivata di una potenza",
+              "derivata di una somma",
+              "regola del prodotto",
+              "regola del quoziente",
+              "regola della catena"
+            ],
+            "about": ["derivate", "calcolo differenziale", "matematica"],
+            "learningResourceType": "Gioco interattivo",
+            "educationalAlignment": {
+              "@type": "AlignmentObject",
+              "alignmentType": "educationalSubject",
+              "targetName": "Derivate e regole di derivazione"
+            },
+            "audience": {
+              "@type": "EducationalAudience",
+              "educationalRole": "student",
+              "audienceType": "Studenti della scuola secondaria di secondo grado"
+            },
+            "typicalAgeRange": "14-19",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "author": { "@id": "https://coachgodzup.github.io/palazzo_derivate/#author" },
+            "publisher": { "@id": "https://coachgodzup.github.io/palazzo_derivate/#author" },
+            "license": "https://opensource.org/licenses/MIT",
+            "sameAs": "https://github.com/CoachGodzup/palazzo_derivate",
+            "isPartOf": { "@id": "https://coachgodzup.github.io/palazzo_derivate/#website" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://coachgodzup.github.io/palazzo_derivate/#webpage",
+            "url": "https://coachgodzup.github.io/palazzo_derivate/",
+            "name": "Le mille e una derivata — escape room sulle derivate",
+            "description": "Escape room didattica gratuita nel browser: risolvi enigmi di derivate in nove capitoli ispirati alle Mille e una notte. In italiano e inglese, senza game over.",
+            "inLanguage": ["it", "en"],
+            "isPartOf": { "@id": "https://coachgodzup.github.io/palazzo_derivate/#website" },
+            "mainEntity": { "@id": "https://coachgodzup.github.io/palazzo_derivate/#game" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://coachgodzup.github.io/palazzo_derivate/og-cover.jpg",
+              "width": 1200,
+              "height": 630,
+              "caption": "La copertina de Le mille e una derivata: un palazzo delle Mille e una notte illuminato d'oro"
+            }
+          }
+        ]
+      }
+    </script>
+    <script>
+      // Before any other code: does the page certainly open with the prologue?
+      // Only on a first visit (no ?stanza=, prologue not seen, nothing saved). Then
+      // the cover is requested at once; otherwise the part with the game, together
+      // with the entry. `game/story/opening.ts` reads the answer; the addresses are
+      // filled in by `vite.config.ts` (`docs/design/loading.md`).
+      (() => {
+        let prologue = false;
+        try {
+          const query = new URLSearchParams(location.search);
+          prologue =
+            !query.has("stanza") &&
+            (query.has("prologo") ||
+              localStorage.getItem("palazzo-derivate:prologo-visto") !== "1") &&
+            !Object.keys(localStorage).some((key) => key.startsWith("palazzo-derivate:gioco"));
+        } catch {
+          // Without localStorage the game decides, as before.
+        }
+        const hint = (rel, href) => {
+          if (!href) return;
+          const link = document.createElement("link");
+          link.rel = rel;
+          link.href = href;
+          if (rel === "preload") {
+            link.as = "image";
+            link.fetchPriority = "high";
+          } else link.crossOrigin = "";
+          document.head.append(link);
+        };
+        if (prologue) {
+          document.documentElement.dataset.opening = "prologue";
+          hint("preload", "__COVER__");
+        } else for (const part of __GAME_PARTS__) hint("modulepreload", part);
+      })();
+    </script>
     <style>
       /* The loader is here, and not in a stylesheet, because it comes before everything else. */
       .loader {
@@ -127,8 +316,32 @@
         }
       }
     </style>
+    <noscript>
+      <style>
+        .loader {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
+    <!-- Summary for readers and crawlers that do not run JavaScript. -->
+    <noscript>
+      <h1>Le mille e una derivata</h1>
+      <p>
+        Escape room didattica gratuita nel browser: risolvi enigmi di derivate in nove capitoli
+        ispirati alle Mille e una notte. In italiano e inglese, senza game over.
+      </p>
+      <p>
+        Per giocare serve JavaScript. Il gioco riprende dal capitolo non ancora completato e salva i
+        progressi solo nel browser.
+      </p>
+      <p>
+        The Thousand and One Derivatives is a free browser escape room about derivatives, in Italian
+        and English. JavaScript is required to play.
+      </p>
+    </noscript>
+
     <!-- The book that turns its pages while the game loads (`ui/loader.ts`). The texts are in
          two languages until the game arrives and picks its own. -->
     <div id="loader" class="loader">

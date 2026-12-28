@@ -1,4 +1,35 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+
+/**
+ * Fills in the addresses that the first script of `index.html` asks for at once
+ * (`docs/design/loading.md`): the cover of the prologue, or the part with the
+ * game and the parts it imports. The development server has no bundle: there
+ * the script asks for nothing.
+ */
+function openingHints(): Plugin {
+  return {
+    name: "opening-hints",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, { bundle }) {
+        const files = Object.values(bundle ?? {});
+        const game = files.find(
+          (file) => file.type === "chunk" && file.facadeModuleId?.endsWith("/game/start.ts"),
+        );
+        const cover = files.find(
+          (file) =>
+            file.type === "asset" &&
+            file.originalFileNames.some((name) => name.endsWith("prologue/copertina.webp")),
+        );
+        const gameParts =
+          game?.type === "chunk" ? [game.fileName, ...game.imports].map((name) => `./${name}`) : [];
+        return html
+          .replace("__COVER__", cover ? `./${cover.fileName}` : "")
+          .replace("__GAME_PARTS__", JSON.stringify(gameParts));
+      },
+    },
+  };
+}
 
 /**
  * Il gioco vive in `game/` e legge i contenuti da `content/campaign.json`.
@@ -7,6 +38,7 @@ import { defineConfig } from "vite";
  */
 export default defineConfig({
   root: "game",
+  plugins: [openingHints()],
   base: "./",
   build: {
     outDir: "../dist",

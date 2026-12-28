@@ -2,7 +2,7 @@
 import { t } from "../../shared/i18n";
 import ladroFigure from "../assets/personaggi/ladro.webp";
 import visirFigure from "../assets/personaggi/visir.webp";
-import loggiaPlate from "../assets/tavole/torre.jpg";
+import loggiaPlate from "../assets/tavole/torre.webp";
 import { PORTRAITS, speakerName } from "../story/dialogue";
 import { BAG_SVG, CORNERS, THIEF_AVATAR, banner } from "./ornaments";
 
