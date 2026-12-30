@@ -1,6 +1,7 @@
 #!/bin/sh
 # Controlla con Prettier ed ESLint i file che stanno per entrare nel commit.
 # Non corregge niente: per farlo, `npm run format` e `npx eslint --fix <file>`.
+# In più della CI, ferma i cast senza prova (`as T`) che non sono fra quelli accettati.
 # Lo attiva `npm install` (script `prepare`); si salta con `git commit --no-verify`.
 
 staged() {
@@ -15,9 +16,12 @@ fi
 status=0
 staged | xargs -0 sh -c '[ $# -eq 0 ] || npx --no-install prettier --check --ignore-unknown "$@"' _ || status=1
 staged '*.ts' '*.js' '*.mjs' |
-  xargs -0 sh -c '[ $# -eq 0 ] || npx --no-install eslint --max-warnings 0 --no-warn-ignored "$@"' _ || status=1
+  xargs -0 sh -c '[ $# -eq 0 ] || npx --no-install eslint --config eslint.commit.config.js \
+    --suppressions-location .githooks/accepted-casts.json --max-warnings 0 --no-warn-ignored "$@"' _ || status=1
 
 if [ $status -ne 0 ]; then
   echo "pre-commit: commit fermato, correggi i file qui sopra." >&2
+  echo "Cast (no-unsafe-type-assertion): usa un tipo migliore; se è inevitabile, npm run lint:casts:accept." >&2
+  echo "Cast tolto (suppressions left): npm run lint:casts:prune." >&2
 fi
 exit $status

@@ -66,6 +66,8 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 
 Per Claude Code: `.claude/agents/asset-scout.md` (modello Opus) cerca e verifica gli asset CC0 di una sala e consegna un brief; `.claude/agents/room-builder.md` (modello Sonnet) costruisce la sala in `game/rooms/` da quel brief, con verifica visiva desktop e verticale.
 
+`.claude/agents/type-smith.md` (Opus) designs the TypeScript types: it replaces loose types and unproven casts and checks the result with the compiler. The pre-commit hook, not CI, also stops new unproven casts (`eslint.commit.config.js`, accepted ones in `.githooks/accepted-casts.json`). Decisions in `docs/design/testing.md`, section "Types".
+
 MCP in `opencode.json`: `playwright` e `chrome-devtools` per il browser, `context7` per le documentazioni, `github` per repository e avvisi di sicurezza, `release` per creare release GitHub (usa il token di `gh`). Il server `supabase` è predisposto in sola lettura ma disabilitato finché non esiste un progetto di test (`project_ref`).
 
 MathLive rimane un elemento HTML nel `dialog`. Ogni meccanismo della scena ha il suo pulsante HTML, così il gioco si usa anche da tastiera e touch.
@@ -88,6 +90,7 @@ npm run storybook        # catalog of the design system (needs Node 22.12+), htt
 npm run build:storybook  # static catalog in design-system/dist/
 npm run lint
 npm run format:check
+npm run lint:casts       # unproven casts, as the pre-commit hook checks them (not in CI)
 npm run test:api
 npm run test:unit
 npm run test:coverage   # copertura API + unit, report HTML in coverage/
