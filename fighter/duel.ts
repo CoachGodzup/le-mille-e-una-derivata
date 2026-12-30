@@ -13,7 +13,8 @@ import { MODE, comboMultiplier, type Theme } from "./config";
  */
 
 /** Il bonus della risposta giusta, scelto dal docente per sessione. */
-export type DuelLevel = "facile" | "normale" | "difficile";
+export const DUEL_LEVEL_NAMES = ["facile", "normale", "difficile"] as const;
+export type DuelLevel = (typeof DUEL_LEVEL_NAMES)[number];
 
 export interface DuelTuning {
   /**
@@ -56,7 +57,11 @@ export const DUEL = {
 } as const;
 
 /** Esito salvato: saltare vale come sconfitta, ma si distingue nei risultati. */
-export type DuelOutcome = "vinto" | "perso" | "saltato";
+const DUEL_OUTCOMES = ["vinto", "perso", "saltato"] as const;
+export type DuelOutcome = (typeof DUEL_OUTCOMES)[number];
+
+export const isDuelOutcome = (value: unknown): value is DuelOutcome =>
+  DUEL_OUTCOMES.some((outcome) => outcome === value);
 
 /** Dal peggiore al migliore: conta il risultato migliore fra i tentativi. */
 export const OUTCOME_RANK: Record<DuelOutcome, number> = { saltato: 0, perso: 1, vinto: 2 };

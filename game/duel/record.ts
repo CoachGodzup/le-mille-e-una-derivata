@@ -1,5 +1,5 @@
 /** L'esito del duello salvato nel browser: quello migliore decide il finale. */
-import { bestOutcome, type DuelOutcome } from "../../fighter/duel";
+import { bestOutcome, isDuelOutcome, type DuelOutcome } from "../../fighter/duel";
 import { DUEL_AFTER } from "../../fighter/themes";
 import { readJson, removeKey, writeJson } from "../../shared/storage";
 import { sessionSettings } from "../config/session";
@@ -22,7 +22,8 @@ export interface DuelRecord {
   /** Il risultato migliore fra i tentativi. */
   migliore: DuelOutcome;
   tentativi: number;
-  ultimo: string;
+  /** When the last attempt was saved (ISO date); `null` if the save lost it. */
+  ultimo: string | null;
   meglio?: DuelBest;
 }
 
@@ -42,10 +43,45 @@ export interface Improved {
 
 const NOTHING_IMPROVED: Improved = { correct: false, streak: false, time: false };
 
-export function duelRecord(): DuelRecord | null {
-  const saved = readJson(DUEL_KEY) as DuelRecord | null;
-  return typeof saved?.migliore === "string" ? saved : null;
+export const duelRecord = (): DuelRecord | null => parseDuelRecord(readJson(DUEL_KEY));
+
+/**
+ * Checks a save field by field. Without a known `migliore` there is no record;
+ * with one, the record stays whatever happened to the rest, because `migliore`
+ * decides the ending and whether the Vizier challenges the thief again.
+ */
+export function parseDuelRecord(raw: unknown): DuelRecord | null {
+  if (!isObject(raw) || !isDuelOutcome(raw.migliore)) return null;
+  const best = parseBest(raw.meglio);
+  return {
+    migliore: raw.migliore,
+    tentativi: counter(raw.tentativi),
+    ultimo: isDate(raw.ultimo) ? raw.ultimo : null,
+    ...(best ? { meglio: best } : {}),
+  };
 }
+
+function parseBest(raw: unknown): DuelBest | undefined {
+  if (!isObject(raw)) return undefined;
+  const { vintoInMs } = raw;
+  return {
+    giuste: counter(raw.giuste),
+    serie: counter(raw.serie),
+    // Zero or less would be a time that nobody can beat.
+    ...(isFiniteNumber(vintoInMs) && vintoInMs > 0 ? { vintoInMs } : {}),
+  };
+}
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const isFiniteNumber = (value: unknown): value is number => Number.isFinite(value);
+
+const isDate = (value: unknown): value is string =>
+  typeof value === "string" && !Number.isNaN(Date.parse(value));
+
+const counter = (value: unknown): number =>
+  isFiniteNumber(value) ? Math.max(0, Math.floor(value)) : 0;
 
 /** Azzera l'esito del duello: dopo la Galleria degli Specchi il Visir sfiderà di nuovo il ladro. */
 export function resetDuel(): void {

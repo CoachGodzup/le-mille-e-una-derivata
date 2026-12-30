@@ -19,26 +19,6 @@
       "count": 1
     }
   },
-  "game/duel/arena-debug.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 1
-    }
-  },
-  "game/duel/board.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 1
-    }
-  },
-  "game/duel/duel-debug.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 2
-    }
-  },
-  "game/duel/record.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 1
-    }
-  },
   "game/game.ts": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 1

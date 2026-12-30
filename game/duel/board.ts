@@ -1,5 +1,5 @@
 /** Il campo di gioco: borsa contesa, tempo, termine da derivare e risposta. */
-import { convertLatexToMarkup, type MathfieldElement } from "mathlive";
+import { convertLatexToMarkup, MathfieldElement } from "mathlive";
 import type { PlayerState } from "../../fighter/battle";
 import type { Duel } from "../../fighter/duel";
 import { query, restartAnimation } from "../../shared/dom";
@@ -151,7 +151,7 @@ export class Board {
   private mountAnswer(events: BoardEvents): MathfieldElement {
     const { dialog } = this;
     const form = query<HTMLFormElement>(dialog, ".duel-form");
-    const field = document.createElement("math-field") as MathfieldElement;
+    const field = new MathfieldElement();
     field.setAttribute("aria-label", t("duel.answer"));
     query(dialog, ".duel-answer").append(field);
     mountKeyboard({

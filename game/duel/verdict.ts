@@ -5,19 +5,30 @@ import { PORTRAITS } from "../story/dialogue";
 import { SEAL_EMPTY_HTML, SEAL_HTML, THIEF_AVATAR } from "./ornaments";
 import type { Improved } from "./record";
 
-export interface Verdict {
-  won: boolean;
-  /** Il ladro aveva già vinto il sigillo: una sconfitta non glielo toglie. */
-  sealKept: boolean;
+interface AttemptNumbers {
   correct: number;
   maxCombo: number;
-  /** I secondi impiegati per vincere, oppure la durata del duello. */
-  seconds: number;
-  /** Le risposte giuste che mancavano per portare la borsa oltre la metà. */
-  missing: number;
   attempts: number;
   improved: Improved;
 }
+
+interface WonVerdict extends AttemptNumbers {
+  won: true;
+  /** I secondi impiegati per vincere. */
+  seconds: number;
+}
+
+interface LostVerdict extends AttemptNumbers {
+  won: false;
+  /** La durata del duello. */
+  seconds: number;
+  /** Il ladro aveva già vinto il sigillo: una sconfitta non glielo toglie. */
+  sealKept: boolean;
+  /** Le risposte giuste che mancavano per portare la borsa oltre la metà. */
+  missing: number;
+}
+
+export type Verdict = WonVerdict | LostVerdict;
 
 export interface VerdictEvents {
   onLeave: () => void;
@@ -47,11 +58,10 @@ export function mountVerdict(dialog: HTMLDialogElement, events: VerdictEvents): 
 
   return {
     show(verdict) {
-      const { won, sealKept } = verdict;
       panel.hidden = false;
-      panel.dataset.outcome = won ? "vinto" : "perso";
+      panel.dataset.outcome = verdict.won ? "vinto" : "perso";
       describe(panel, verdict);
-      primaryLeaves = won || sealKept;
+      primaryLeaves = hasSeal(verdict);
       primary.textContent = t(primaryLeaves ? "duel.continue" : "duel.retry");
       secondary.textContent = replayOrLeaveLabel(verdict);
       primary.focus();
@@ -62,18 +72,21 @@ export function mountVerdict(dialog: HTMLDialogElement, events: VerdictEvents): 
   };
 }
 
-function replayOrLeaveLabel({ won, sealKept }: Verdict): string {
-  if (won) return t("duel.playAgain");
-  return t(sealKept ? "duel.retry" : "duel.leaveEmpty");
+/** Il sigillo è del ladro: vinto adesso, o in un tentativo di prima. */
+const hasSeal = (verdict: Verdict): boolean => verdict.won || verdict.sealKept;
+
+function replayOrLeaveLabel(verdict: Verdict): string {
+  if (verdict.won) return t("duel.playAgain");
+  return t(verdict.sealKept ? "duel.retry" : "duel.leaveEmpty");
 }
 
 function describe(panel: HTMLElement, verdict: Verdict): void {
-  const { won, sealKept, correct, maxCombo, seconds, improved } = verdict;
+  const { won, correct, maxCombo, seconds, improved } = verdict;
   query(panel, ".duel-result-banner span").textContent = t(
     won ? "duel.wonBanner" : "duel.lostBanner",
   );
   query<HTMLImageElement>(panel, ".duel-face").src = won ? THIEF_AVATAR : (PORTRAITS.visir ?? "");
-  query(panel, ".duel-seal").innerHTML = won || sealKept ? SEAL_HTML : SEAL_EMPTY_HTML;
+  query(panel, ".duel-seal").innerHTML = hasSeal(verdict) ? SEAL_HTML : SEAL_EMPTY_HTML;
   query(panel, ".duel-result-title").textContent = t(won ? "duel.won" : "duel.lost");
   query(panel, ".duel-result-line").textContent = summaryLine(verdict);
   setStat(panel, "correct", String(correct), t("duel.statCorrect"), improved.correct);
@@ -90,7 +103,7 @@ function describe(panel: HTMLElement, verdict: Verdict): void {
 
 function setStat(
   panel: HTMLElement,
-  name: string,
+  name: keyof Improved,
   value: string,
   label: string,
   isNew: boolean,
@@ -104,16 +117,19 @@ function setStat(
 }
 
 /** In quanto tempo si è vinto, o quanto mancava. */
-function summaryLine({ won, seconds, missing }: Verdict): string {
-  if (won) return t("duel.wonLine", { n: seconds });
+function summaryLine(verdict: Verdict): string {
+  if (verdict.won) return t("duel.wonLine", { n: verdict.seconds });
+  const { missing } = verdict;
   return missing === 1 ? t("duel.lostLineOne") : t("duel.lostLineMany", { n: missing });
 }
 
 /** La riga dei tentativi, con l'eventuale record o il sigillo già vinto. */
-function recordLine({ won, sealKept, attempts, improved }: Verdict): string {
-  if (sealKept) return t("duel.sealKept");
+function recordLine(verdict: Verdict): string {
+  const { attempts, improved } = verdict;
   const attempt = t("duel.attempt", { n: attempts });
-  if (!won) return `${attempt} · ${t("duel.emptyHanded")}`;
+  if (!verdict.won) {
+    return verdict.sealKept ? t("duel.sealKept") : `${attempt} · ${t("duel.emptyHanded")}`;
+  }
   return improved.correct || improved.streak || improved.time
     ? `${attempt} · <strong>${t("duel.personalBest")}</strong>`
     : attempt;
