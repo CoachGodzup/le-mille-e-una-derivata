@@ -2,6 +2,9 @@ import { byId } from "../../shared/dom";
 import { t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
 
+/** I canali che il taccuino accende uno per uno. */
+const channels = ["music", "ambient", "sfx"] as const;
+
 /**
  * Il pulsante ♪ della barra spegne e riaccende tutto; nel taccuino musica,
  * ambiente ed effetti si scelgono separatamente.
@@ -13,7 +16,6 @@ export function mountAudioControls(): void {
     ambient: byId<HTMLInputElement>("audio-ambient"),
     sfx: byId<HTMLInputElement>("audio-sfx"),
   };
-  const channels = Object.keys(boxes) as (keyof typeof boxes)[];
   const sync = (): void => {
     const on = gameAudio.isOn("master") && channels.some((channel) => gameAudio.isOn(channel));
     const label = t(on ? "hud.audioOn" : "hud.audioOff");

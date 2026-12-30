@@ -1,12 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import campaign from "../content/campaign.json";
-import { PLAIN_KINDS } from "../game/rooms/plain";
 import { equivalentExpressions, verifyDerivative } from "../shared/verify";
 
 interface Mechanism {
   id: string;
-  kind: string;
   functionSympy: string;
   derivativeSympy: string;
   exit?: boolean;
@@ -16,7 +14,6 @@ interface Mechanism {
 interface Chapter {
   name: string;
   slug: string;
-  scene: string;
   secret?: boolean;
   page?: string;
   pageFix?: string;
@@ -81,38 +78,6 @@ describe("contenuti della campagna", () => {
       false,
       ...Array<boolean>(secretRooms.length).fill(false),
     ]);
-  });
-
-  it("dà a ogni scena i tipi di meccanismo che sa disegnare", () => {
-    const kinds: Record<string, string[]> = {
-      court: ["gnomon", "step", "sigil", "gate"],
-      kitchen: ["pot", "balance", "mortar", "oven"],
-      fountains: ["dry", "channels", "well", "grand"],
-      tower: ["pair", "eccentric", "root", "great"],
-      treasure: ["chest", "scale", "casket", "sesame"],
-      madrasa: ["mosaic", "starwheel", "portals", "harmonic"],
-      bazaar: ["flask", "still", "essence", "compound"],
-      observatory: ["astrolabe", "armillary", "globe", "quadrant"],
-      mirrors: ["facets", "shattered", "twin", "echoes"],
-      hammam: ["dome", "pipes", "inscription", "hotdoor"],
-      time: [
-        "seal-gear",
-        "seal-sand",
-        "seal-orbit",
-        "seal-flame",
-        "seal-mirror",
-        "seal-water",
-        "hourglass",
-      ],
-      plain: PLAIN_KINDS,
-    };
-    for (const room of rooms) {
-      const main = room.mechanisms.filter((m) => !m.secret);
-      expect(
-        main.map((m) => m.kind),
-        room.name,
-      ).toEqual(kinds[room.scene]);
-    }
   });
 
   it("segue la progressione di docs/design/campaign.md", () => {

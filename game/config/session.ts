@@ -7,54 +7,38 @@
  * cioè il gioco come lo si pubblica oggi. Ogni campo è controllato: un valore
  * sconosciuto torna al predefinito, mai un errore.
  */
-import type { Theme } from "../../fighter/config";
-import { DEFAULT_DUEL, DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../../fighter/duel";
+import { THEMES } from "../../fighter/config";
+import { DEFAULT_DUEL, DUEL_LEVEL_NAMES, DUEL_SECONDS } from "../../fighter/duel";
+import { isObject, isOneOf } from "../../shared/guards";
 import { readJson, removeKey, writeJson } from "../../shared/storage";
+import type { SessionSettings } from "../types/session";
 
 export const SESSION_KEY = "palazzo-derivate:sessione";
-
-export interface DuelSessionSettings {
-  /** Il duello del bazar c'è; spento, il finale è quello standard, a mani vuote. */
-  enabled: boolean;
-  /** Il bonus della risposta giusta. */
-  level: DuelLevel;
-  /** Durata, in secondi. */
-  seconds: number;
-}
-
-export interface SessionSettings {
-  duel: DuelSessionSettings;
-  /** Temi sbloccati; null = tutti (gioco senza docente). */
-  themes: readonly Theme[] | null;
-}
 
 export const DEFAULT_SESSION: SessionSettings = {
   duel: { enabled: true, ...DEFAULT_DUEL },
   themes: null,
 };
 
-const isLevel = (value: unknown): value is DuelLevel =>
-  typeof value === "string" && value in DUEL_LEVELS;
+const isLevel = isOneOf(DUEL_LEVEL_NAMES);
+const isSeconds = isOneOf(DUEL_SECONDS);
+const isTheme = isOneOf(THEMES);
 
-const isSeconds = (value: unknown): value is number =>
-  (DUEL_SECONDS as readonly unknown[]).includes(value);
-
-/** Legge e controlla le impostazioni salvate; `raw` serve ai test. */
+/**
+ * Legge e controlla le impostazioni salvate; `raw` serve ai test. Of the themes
+ * only the unknown ones are dropped: a list left empty stays empty, because
+ * `null` would unlock them all.
+ */
 export function parseSession(raw: unknown): SessionSettings {
-  const saved = (raw && typeof raw === "object" ? raw : {}) as {
-    duello?: { attivo?: unknown; livello?: unknown; secondi?: unknown };
-    temi?: unknown;
-  };
-  const duel = saved.duello ?? {};
+  const saved = isObject(raw) ? raw : {};
+  const duel = isObject(saved.duello) ? saved.duello : {};
   return {
     duel: {
       enabled: typeof duel.attivo === "boolean" ? duel.attivo : DEFAULT_SESSION.duel.enabled,
       level: isLevel(duel.livello) ? duel.livello : DEFAULT_SESSION.duel.level,
       seconds: isSeconds(duel.secondi) ? duel.secondi : DEFAULT_SESSION.duel.seconds,
     },
-    themes: Array.isArray(saved.temi)
-      ? saved.temi.filter((theme): theme is Theme => typeof theme === "string")
-      : null,
+    themes: Array.isArray(saved.temi) ? saved.temi.filter(isTheme) : null,
   };
 }
 

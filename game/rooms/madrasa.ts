@@ -37,7 +37,6 @@ import campanello from "../assets/madrasa/campanello.svg";
 import girihRaw from "../assets/madrasa/girih-pannello.svg?raw";
 import dado from "../assets/tower/arch/dado.png";
 import wall from "../assets/tower/arch/wall.png";
-import type { SceneDefinition } from "../scene/scene";
 import {
   INK,
   at,
@@ -49,6 +48,7 @@ import {
   pointed,
   shadow,
 } from "../scene/svg";
+import type { SceneDefinition, SceneKind } from "../types/scene";
 import { checkerFloor, ROWS, rowY, VANISH } from "./parts/checker-floor";
 import { FLOOR } from "./parts/floor";
 import { sky } from "./parts/sky";
@@ -717,7 +717,7 @@ function harmonicMechanism(): string {
   );
 }
 
-export const MADRASA: SceneDefinition = {
+export const MADRASA: SceneDefinition<SceneKind<"madrasa">> = {
   layouts: {
     landscape: {
       focus: { x: 60, y: 20, width: 1160, height: 650 },
@@ -745,7 +745,6 @@ export const MADRASA: SceneDefinition = {
     starwheel: () => group("bounce", starwheelMechanism()),
     portals: () => group("bounce", portalsMechanism()),
   },
-  layers: ["harmonic", "mosaic", "starwheel", "portals"],
   icons: {
     mosaic: dataIcon("0 0 100 100", tileShapes()),
     starwheel: dataIcon("-60 -60 120 120", rosette(56, false)),

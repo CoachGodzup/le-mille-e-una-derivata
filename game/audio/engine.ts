@@ -248,7 +248,7 @@ class GameAudio {
 
   /** Carica in anticipo gli effetti, perché il primo non arrivi in ritardo. */
   async preload(): Promise<void> {
-    const urls = (Object.keys(SFX_GAIN) as Sfx[]).map((name) => SFX_FILES.get(name));
+    const urls = Object.keys(SFX_GAIN).map((name) => SFX_FILES.get(name));
     if (this.flags.master && this.flags.ambient) urls.push(...(this.ambientUrls.acceso ?? []));
     await Promise.all(urls.map((url) => this.buffer(url)));
   }

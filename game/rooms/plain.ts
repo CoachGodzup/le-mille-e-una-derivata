@@ -10,10 +10,7 @@
  */
 import floorTop from "../assets/tower/kenney/terrain_sand_block_top.svg";
 import medal from "../assets/ui/round_brown.png";
-import type { SceneDefinition } from "../scene/scene";
-
-/** I meccanismi della schermata semplice usano i tipi `m1` … `m4`. */
-export const PLAIN_KINDS = ["m1", "m2", "m3", "m4"];
+import { PLAIN_KINDS, type SceneDefinition } from "../types/scene";
 
 const FLOOR = 560;
 const SIZE = 190;
@@ -45,7 +42,10 @@ function medallion(glyph: string): string {
  * Crea la scena per i quattro meccanismi principali di un capitolo. `kinds`
  * permette a una stanza non ancora illustrata di usare già i propri tipi.
  */
-export function plainScene(glyphs: string[], allKinds = PLAIN_KINDS): SceneDefinition {
+export function plainScene(
+  glyphs: string[],
+  allKinds: readonly string[] = PLAIN_KINDS,
+): SceneDefinition {
   const kinds = allKinds.slice(0, glyphs.length);
   const row = (y: number, xs: number[], scale: number) =>
     Object.fromEntries(kinds.map((kind, i) => [kind, { x: xs[i] ?? 640, y, scale }]));
@@ -69,7 +69,6 @@ export function plainScene(glyphs: string[], allKinds = PLAIN_KINDS): SceneDefin
     },
     background,
     artwork: Object.fromEntries(kinds.map((kind, i) => [kind, () => medallion(glyphs[i] ?? "✦")])),
-    layers: kinds,
     icons: Object.fromEntries(
       kinds.map((kind, i) => [kind, `<span class="plain-icon">${escape(glyphs[i] ?? "✦")}</span>`]),
     ),

@@ -1,12 +1,12 @@
 import type { VerificationStatus } from "../../shared/verify";
 import { mainMechanisms } from "../campaign/campaign";
-import type { Mechanism, Room } from "../campaign/types";
+import type { Mechanism, Room } from "../types/campaign";
+import type { MechanismProgress } from "../types/progress";
 import {
   MECHANISM_MAX_SCORE,
   emptyProgress,
   emptyRecord,
   scoreFor,
-  type MechanismProgress,
   type RoomRecord,
 } from "./progress";
 import type { ProgressStore } from "./store";

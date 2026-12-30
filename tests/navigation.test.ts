@@ -3,7 +3,6 @@ import campaignData from "../content/campaign.json";
 import { DUEL_AFTER } from "../fighter/themes";
 import { chapterNumber, createCampaign, mainMechanisms } from "../game/campaign/campaign";
 import {
-  LOGGIA,
   afterLoggia,
   afterPassage,
   isRoomOpen,
@@ -12,7 +11,7 @@ import {
   selectRoom,
   type Journey,
 } from "../game/campaign/navigation";
-import type { CampaignData } from "../game/campaign/types";
+import { LOGGIA, type CampaignData } from "../game/types/campaign";
 
 const data = campaignData as CampaignData;
 const full = createCampaign(data, { duelAfter: DUEL_AFTER, endsAfterDuel: false });
@@ -85,7 +84,10 @@ describe("quale sala si apre", () => {
   });
 
   it("senza capitoli lo dice", () => {
-    const empty = createCampaign({ ...data, rooms: [] }, { duelAfter: "", endsAfterDuel: false });
+    const empty = createCampaign(
+      { ...data, rooms: [] },
+      { duelAfter: DUEL_AFTER, endsAfterDuel: false },
+    );
     expect(() => selectRoom(empty, journey(0), null)).toThrow("Nessun capitolo");
   });
 });

@@ -6,11 +6,13 @@
  */
 import arancioVespolate from "../assets/meridiane/arancio-vespolate.svg";
 import { waterSurface } from "../scene/effects/water";
-import type { Layout, MechanismKind, SceneDefinition } from "../scene/scene";
 import { INK, group, line, range } from "../scene/svg";
+import type { Layout, SceneDefinition, SceneKind } from "../types/scene";
 import { sky } from "./parts/sky";
 
-const LANDSCAPE: Layout = {
+type CourtKind = SceneKind<"court">;
+
+const LANDSCAPE: Layout<CourtKind> = {
   // Comincia in alto, sopra i merli del portale (y ~ 0), che in proporzione
   // aurea con l'arco svetta sul muro.
   focus: { x: 150, y: -40, width: 980, height: 700 },
@@ -22,7 +24,7 @@ const LANDSCAPE: Layout = {
   },
 };
 
-const PORTRAIT: Layout = {
+const PORTRAIT: Layout<CourtKind> = {
   focus: { x: 370, y: -40, width: 540, height: 860 },
   places: {
     gate: { x: 640, y: 0, scale: 1 },
@@ -655,7 +657,7 @@ function gate(): string {
 }
 
 /** Piccole icone disegnate, una per tipo di meccanismo. */
-const COURT_ICONS: Record<MechanismKind, string> = {
+const COURT_ICONS: Record<CourtKind, string> = {
   sigil:
     '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="7"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l4 4M22 22l4 4M26 6l-4 4M10 22l-4 4"/></svg>',
   // Una scala di tacche: l'ombra avanza di un passo alla volta.
@@ -665,11 +667,10 @@ const COURT_ICONS: Record<MechanismKind, string> = {
   gate: '<svg viewBox="0 0 32 32"><path d="M7 29V15c0-8 4-12 9-12s9 4 9 12v14zM16 5v24"/></svg>',
 };
 
-export const COURT: SceneDefinition = {
+export const COURT: SceneDefinition<CourtKind> = {
   layouts: { landscape: LANDSCAPE, portrait: PORTRAIT },
   background,
-  artwork: { gate, sigil, gnomon, step: shadowStep },
   // La porta sta dietro, lo gnomone davanti.
-  layers: ["gate", "sigil", "step", "gnomon"],
+  artwork: { gate, sigil, step: shadowStep, gnomon },
   icons: COURT_ICONS,
 };

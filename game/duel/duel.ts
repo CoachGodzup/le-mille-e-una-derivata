@@ -12,7 +12,8 @@ import { DUEL_AFTER, duelThemes, themesSeen } from "../../fighter/themes";
 import { catalogValue, t } from "../../shared/i18n";
 import { sessionSettings } from "../config/session";
 import { storyMusic } from "../story/book";
-import { showDialogue, type DialogueLine } from "../story/dialogue";
+import { showDialogue } from "../story/dialogue";
+import type { DialogueLine } from "../types/dialogue";
 import { openArena } from "./arena";
 
 /** Da dove parte il tema del racconto nel duello (i passaggi partono da punti diversi). */

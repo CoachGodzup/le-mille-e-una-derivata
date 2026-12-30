@@ -14,8 +14,10 @@
  * cambiano capitolo, `L` accende o spegne la scena.
  */
 
-interface PreviewRoom {
-  slug: string;
+import type { PageSlug } from "../types/campaign";
+
+export interface PreviewRoom {
+  slug: PageSlug;
   number: number;
   name: string;
 }
@@ -57,7 +59,7 @@ function setLit(on: boolean, toggle: HTMLButtonElement): void {
 /** Aggiunge la barra di anteprima, se la modalità è attiva. */
 export function initPreview(
   rooms: PreviewRoom[],
-  currentSlug: string,
+  currentSlug: PageSlug,
   completeRoom: () => void,
   /** Strumenti in più nella barra (per esempio il debug del duello). */
   tools: readonly HTMLElement[] = [],
@@ -115,7 +117,7 @@ export function initPreview(
 
   document.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    const target = event.target as HTMLElement | null;
+    const target = event.target instanceof Element ? event.target : null;
     if (target?.closest("input, textarea, select, math-field, [contenteditable]")) return;
     if (document.querySelector("dialog[open]")) return;
     if (event.key === "[" && previous) go(previous.slug);

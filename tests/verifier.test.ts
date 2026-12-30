@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import campaignData from "../content/campaign.json";
-import type { CampaignData } from "../game/campaign/types";
 import { palaceApi, type PalaceApi } from "../game/network/client";
+import type { CampaignData } from "../game/types/campaign";
 import { createVerifier } from "../game/verification/verifier";
 
 const mechanism = (campaignData as CampaignData).rooms[0]!.mechanisms[0]!;
@@ -40,7 +40,9 @@ describe("il client dell'API", () => {
   });
 
   it("rifiuta una risposta che non rispetta il contratto", async () => {
-    for (const body of [null, "correct", { status: "boh", message: "" }, { status: "correct" }]) {
+    const inherited = { status: "constructor", message: "" };
+    const unknown = { status: "boh", message: "" };
+    for (const body of [null, "correct", unknown, inherited, { status: "correct" }]) {
       stubFetch(() => Response.json(body));
       expect(await palaceApi.verifyAnswer("m", "2x", "it")).toBeNull();
     }

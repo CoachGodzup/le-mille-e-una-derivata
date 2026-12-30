@@ -1,16 +1,8 @@
 /** I progressi di una sala: forma, controllo dei dati salvati e punteggio. */
+import { counter, isFiniteNumber, isObject } from "../../shared/guards";
 import { mainMechanisms } from "../campaign/campaign";
-import type { Room } from "../campaign/types";
-
-export interface MechanismProgress {
-  solved: boolean;
-  attempts: number;
-  errors: number;
-  hintsUsed: number;
-  startedAt: number | null;
-  completedAt: number | null;
-  score: number;
-}
+import type { Room } from "../types/campaign";
+import type { MechanismProgress } from "../types/progress";
 
 /** I progressi dei meccanismi di una sala, per `id`. */
 export type RoomRecord = Record<string, MechanismProgress>;
@@ -19,12 +11,6 @@ export type RoomRecord = Record<string, MechanismProgress>;
 export interface SavedRoom {
   version: string;
   mechanisms: RoomRecord;
-}
-
-/** Lo stesso dato prima del controllo: può essere vecchio o manomesso. */
-interface UntrustedRoom {
-  version?: unknown;
-  mechanisms?: Record<string, Partial<Record<keyof MechanismProgress, unknown>> | null>;
 }
 
 export const MECHANISM_MAX_SCORE = 100;
@@ -47,23 +33,16 @@ export function emptyRecord(room: Room): RoomRecord {
   );
 }
 
-function counter(value: unknown): number {
-  return typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
-}
-
-function timestamp(value: unknown): number | null {
-  return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
-}
+const timestamp = (value: unknown): number | null =>
+  isFiniteNumber(value) && value > 0 ? value : null;
 
 /** Controlla campo per campo un salvataggio: ciò che non torna riparte da zero. */
 export function parseRecord(raw: unknown, room: Room, version: string): RoomRecord {
   const record = emptyRecord(room);
-  if (!raw || typeof raw !== "object") return record;
-  const saved = raw as UntrustedRoom;
-  if (saved.version !== version || !saved.mechanisms) return record;
+  if (!isObject(raw) || raw.version !== version || !isObject(raw.mechanisms)) return record;
   for (const mechanism of mainMechanisms(room)) {
-    const candidate = saved.mechanisms[mechanism.id];
-    if (!candidate || typeof candidate !== "object") continue;
+    const candidate = raw.mechanisms[mechanism.id];
+    if (!isObject(candidate)) continue;
     record[mechanism.id] = {
       solved: candidate.solved === true,
       attempts: counter(candidate.attempts),

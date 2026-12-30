@@ -1,13 +1,14 @@
 import { mainMechanisms } from "../campaign/campaign";
-import type { Room } from "../campaign/types";
-import type { SceneDefinition } from "../scene/scene";
+import type { Room } from "../types/campaign";
+import type { SceneDefinition, SceneKind, SceneName } from "../types/scene";
 import { plainScene } from "./plain";
 
 /**
  * The illustrated rooms, by the `scene` field of `campaign.json`. A page shows
- * one room, so each room is loaded on its own.
+ * one room, so each room is loaded on its own. Every scene is here, each with
+ * its own room.
  */
-const SCENES: Record<string, () => Promise<SceneDefinition>> = {
+const SCENES: { [Name in SceneName]: () => Promise<SceneDefinition<SceneKind<Name>>> } = {
   court: async () => (await import("./court")).COURT,
   kitchen: async () => (await import("./kitchen")).KITCHEN,
   fountains: async () => (await import("./fountains")).FOUNTAINS,
@@ -23,5 +24,6 @@ const SCENES: Record<string, () => Promise<SceneDefinition>> = {
 
 /** The scene of a room; without an illustration, the plain screen. */
 export const loadScene = async (room: Room): Promise<SceneDefinition> =>
-  (await SCENES[room.scene]?.()) ??
-  plainScene(mainMechanisms(room).map((mechanism) => mechanism.icon));
+  room.scene === "plain"
+    ? plainScene(mainMechanisms(room).map((mechanism) => mechanism.icon))
+    : SCENES[room.scene]();

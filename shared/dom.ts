@@ -11,6 +11,7 @@ export function query<T extends Element = HTMLElement>(root: ParentNode, selecto
 export function byId<T extends HTMLElement = HTMLElement>(id: string): T {
   const found = document.getElementById(id);
   if (!found) throw new Error(`Elemento mancante: #${id}`);
+  // Like `querySelector<T>`: only who writes the `id` knows which tag of the page it is.
   return found as T;
 }
 

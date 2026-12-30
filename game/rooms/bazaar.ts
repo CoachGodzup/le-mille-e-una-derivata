@@ -44,8 +44,8 @@ import dado from "../assets/tower/arch/dado.png";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
 import { steamSurface } from "../scene/effects/steam";
-import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, icon, image, imageCentered, tiled } from "../scene/svg";
+import type { SceneDefinition, SceneKind } from "../types/scene";
 import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import { SCALES_ICON, scales } from "./parts/balance-art";
 import { flame } from "./parts/flame";
@@ -886,7 +886,7 @@ const alembicIcon = `data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-136 -196 300 352">${alembicArt(true)}</svg>`,
 )}`;
 
-export const BAZAAR: SceneDefinition = {
+export const BAZAAR: SceneDefinition<SceneKind<"bazaar">> = {
   layouts: {
     // Da sinistra a destra, come si lavora: l'ultimo tavolo è l'uscita.
     landscape: {
@@ -911,12 +911,11 @@ export const BAZAAR: SceneDefinition = {
   },
   background,
   artwork: {
-    compound: compoundMechanism,
     flask: flaskMechanism,
-    essence: essenceMechanism,
     still: stillMechanism,
+    essence: essenceMechanism,
+    compound: compoundMechanism,
   },
-  layers: ["flask", "still", "essence", "compound"],
   icons: {
     flask: icon(cauldron),
     still: icon(alembicIcon),

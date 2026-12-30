@@ -78,7 +78,8 @@ export function duelDebugTool(): HTMLButtonElement {
     const { value: chosen } = query<HTMLSelectElement>(panel, '[name="level"]');
     settings.duel.enabled = query<HTMLInputElement>(panel, '[name="enabled"]').checked;
     settings.duel.level = DUEL_LEVEL_NAMES.find((level) => level === chosen) ?? settings.duel.level;
-    settings.duel.seconds = Number(query<HTMLSelectElement>(panel, '[name="seconds"]').value);
+    const seconds = Number(query<HTMLSelectElement>(panel, '[name="seconds"]').value);
+    settings.duel.seconds = DUEL_SECONDS.find((s) => s === seconds) ?? settings.duel.seconds;
     saveSession(settings);
     render(panel);
   };

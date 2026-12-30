@@ -62,8 +62,8 @@ import wall from "../assets/tower/arch/wall.png";
 import doorSky from "../assets/tower/kenney/sky_clouds.svg";
 import { steamSurface } from "../scene/effects/steam";
 import { spraySurface, waterSurface, waterThread, type SprayJet } from "../scene/effects/water";
-import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, icon, image, line, range, shadow, tiled } from "../scene/svg";
+import type { LayoutName, Placement, SceneDefinition, SceneKind } from "../types/scene";
 import { FLOOR } from "./parts/floor";
 import { portalFrame } from "./parts/portal";
 import { sky, skyPlane } from "./parts/sky";
@@ -82,18 +82,13 @@ const BRASS_LIGHT = "#f8d98a";
 const BRASS_DARK = "#b87a26";
 const RED = "#e2573a";
 
-interface Place {
-  x: number;
-  y: number;
-  scale: number;
-}
-type Layout = "landscape" | "portrait";
+type FountainKind = SceneKind<"fountains">;
 
 /**
  * Dove stanno i meccanismi. Il canale, le vasche e la canaletta (in coordinate
  * di scena) leggono qui i posti per disegnarsi nel livello giusto.
  */
-const PLACES: Record<Layout, Record<string, Place>> = {
+const PLACES: Record<LayoutName, Record<FountainKind, Placement>> = {
   landscape: {
     channels: { x: 0, y: 0, scale: 1 },
     grand: { x: 640, y: 0, scale: 1 },
@@ -112,7 +107,7 @@ const PLACES: Record<Layout, Record<string, Place>> = {
 const CANAL = { x0: 100, x1: 1200, top: 616, height: 34, waterTop: 626, waterHeight: 16 };
 
 /** Tratti di canaletta, per meccanismo e inquadratura (x0, x1). */
-const SEGMENTS: Record<Layout, Record<string, [number, number]>> = {
+const SEGMENTS: Record<LayoutName, Record<FountainKind, [number, number]>> = {
   landscape: {
     dry: [CANAL.x0 + 8, 340],
     channels: [340, 480],
@@ -152,8 +147,8 @@ const path = (d: string, fill: string, outline = O): string =>
   `<path d="${d}" fill="${fill}" ${outline}/>`;
 
 /** Il disegno di un livello in coordinate di scena, per l'inquadratura data. */
-function inScene(layout: Layout, kind: string, content: string): string {
-  const { x, y, scale } = PLACES[layout][kind] ?? { x: 0, y: 0, scale: 1 };
+function inScene(layout: LayoutName, kind: FountainKind, content: string): string {
+  const { x, y, scale } = PLACES[layout][kind];
   return group(
     `only-${layout}`,
     `<g transform="scale(${1 / scale}) translate(${-x} ${-y})">${content}</g>`,
@@ -711,8 +706,8 @@ function canalBed(): string {
  * decina di pixel sul telefono), il Voronoi non si leggeva e i quattro tratti
  * costavano quattro canvas ridisegnati 15 volte al secondo (24 dicembre 2026).
  */
-function canalWater(kind: string, layout: Layout): string {
-  const [a, b] = SEGMENTS[layout][kind] ?? [0, 0];
+function canalWater(kind: FountainKind, layout: LayoutName): string {
+  const [a, b] = SEGMENTS[layout][kind];
   const w = b - a;
   const content =
     group("when-off", glass(w, CANAL.waterHeight, Math.round(w / 120))) +
@@ -730,8 +725,8 @@ function canalWater(kind: string, layout: Layout): string {
  * Il tratto di canaletta visto da un meccanismo: da spento è acqua bloccata
  * (vetro opaco a metà del tratto), da acceso scorre.
  */
-const canalFor = (kind: string): string =>
-  (["landscape", "portrait"] as Layout[]).map((l) => canalWater(kind, l)).join("");
+const canalFor = (kind: FountainKind): string =>
+  (["landscape", "portrait"] as const).map((l) => canalWater(kind, l)).join("");
 
 /* --- Dry: il salsabil -------------------------------------------------- */
 
@@ -1153,7 +1148,7 @@ function grand(): string {
   );
 }
 
-export const FOUNTAINS: SceneDefinition = {
+export const FOUNTAINS: SceneDefinition<FountainKind> = {
   layouts: {
     landscape: {
       focus: { x: 150, y: 70, width: 980, height: 590 },
@@ -1166,12 +1161,11 @@ export const FOUNTAINS: SceneDefinition = {
   },
   background,
   artwork: {
+    channels,
     grand,
     dry: () => group("bounce", dry()) + canalFor("dry"),
-    channels,
     well: () => group("bounce", well()) + canalFor("well"),
   },
-  layers: ["channels", "grand", "dry", "well"],
   icons: {
     dry: icon(waterTop),
     channels: icon(valveHub),

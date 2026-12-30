@@ -10,7 +10,7 @@ Sei il costruttore delle sale di **Le Mille e Una Derivata**, un'escape room did
 ## Prima di iniziare (obbligatorio)
 
 1. Leggi `AGENTS.md`, `docs/design/style.md` (sezioni 2, 3, 7 e soprattutto **9**) e `docs/design/narrative.md` (sezioni 1–3).
-2. Leggi `game/rooms/tower.ts`: è il modello da copiare. Leggi anche `game/scene/scene.ts` (interfaccia `SceneDefinition`, livelli, `frameScene`) e in `game/scene/stage.css` le regole dei livelli (`.layer`, `.when-on`, `.when-off`, `.bounce`, `.sparkles`, `.wheel-*`, `.room-stage.is-complete`).
+2. Leggi `game/rooms/tower.ts`: è il modello da copiare. Leggi anche `game/types/scene.ts` (interfaccia `SceneDefinition` e `SCENE_KINDS`, i meccanismi di ogni scena: ognuno vuole disegno, posto e icona, e l'ordine di `artwork` è quello dei livelli, dal fondo al primo piano), `game/scene/scene.ts` (`frameScene`) e in `game/scene/stage.css` le regole dei livelli (`.layer`, `.when-on`, `.when-off`, `.bounce`, `.sparkles`, `.wheel-*`, `.room-stage.is-complete`).
 3. Leggi in `content/campaign.json` il capitolo della tua sala: nome, ora, intro, outro, testi `copy` e i quattro meccanismi (nome, `kind`, funzione, `prompt`). Il disegno deve far vedere **ciò che la derivata misura** in quel meccanismo: la matematica ha conseguenze visibili.
 4. Se chi ti avvia indica un **brief dello scout** (`BRIEF.md` con `candidates/` e `sheet.png`, prodotto dall'agente `asset-scout`), leggilo e parti da quegli asset: sono già scelti e con licenza verificata.
 5. Guarda il risultato esistente: `.cache/screenshots/ingranaggi-desktop-chromium.png` e `.cache/screenshots/ingranaggi-portrait-chromium.png`.

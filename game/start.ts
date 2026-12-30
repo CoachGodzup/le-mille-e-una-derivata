@@ -1,6 +1,6 @@
 import { lazy, preloadWhenIdle } from "../shared/lazy";
 import { startRoomAudio } from "./audio/room-audio";
-import { LOGGIA, resumesInLoggia } from "./campaign/navigation";
+import { resumesInLoggia } from "./campaign/navigation";
 import { duelDebugTool } from "./duel/duel-debug";
 import { duelRequested, loadDuel, startDuel } from "./duel/start";
 import { createPassage, type Passage } from "./flow/passage";
@@ -8,10 +8,11 @@ import { startRoom } from "./flow/room";
 import { goToRoom, resetEverything } from "./flow/travel";
 import { openGame, withScene, type Game, type Opening } from "./game";
 import { palaceApi } from "./network/client";
-import { initPreview, isPreview } from "./preview/preview";
+import { initPreview, isPreview, type PreviewRoom } from "./preview/preview";
 import { loadScene } from "./rooms";
 import { updateSocialCard } from "./social";
 import { preloadCover, prologueRequested, showPrologue } from "./story/prologue";
+import { LOGGIA } from "./types/campaign";
 import { mountAudioControls } from "./ui/audio-controls";
 import { mountCompletion } from "./ui/completion";
 import { mountConfirmation } from "./ui/confirm";
@@ -157,7 +158,7 @@ function openFirstPage(game: Game, passage: Passage): void {
 }
 
 /** I capitoli della barra di anteprima, con la loggia dopo la sala del duello. */
-function previewRooms({ campaign }: Game): { slug: string; number: number; name: string }[] {
+function previewRooms({ campaign }: Game): PreviewRoom[] {
   return campaign.rooms.flatMap((room) =>
     room === campaign.duelRoom
       ? [room, { slug: LOGGIA, number: room.number, name: "La loggia del Visir (duello)" }]

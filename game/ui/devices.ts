@@ -6,8 +6,8 @@ import {
 import { byId, query } from "../../shared/dom";
 import { numberWord, t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
-import type { Mechanism } from "../campaign/types";
 import type { Game } from "../game";
+import type { Mechanism } from "../types/campaign";
 
 /** Oltre questo numero, su mobile, i pulsanti diventano un carosello. */
 const MAX_IN_ROW = 4;
@@ -43,8 +43,9 @@ export function mountCarousel({ progress }: Game): void {
   const first = progress.mechanisms.findIndex(
     (mechanism) => !progress.of(mechanism).solved && !progress.isLocked(mechanism),
   );
-  const card = track.children[Math.max(0, first)] as HTMLElement | undefined;
-  if (card && first > 0) track.scrollLeft = card.offsetLeft - track.offsetLeft;
+  const card = track.children[Math.max(0, first)];
+  if (card instanceof HTMLElement && first > 0)
+    track.scrollLeft = card.offsetLeft - track.offsetLeft;
   updateArrows();
 }
 

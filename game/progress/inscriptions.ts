@@ -1,5 +1,6 @@
 /** Le iscrizioni del Visir copiate nel taccuino, di sala in sala. */
 import { readJson, writeJson } from "../../shared/storage";
+import type { RoomSlug } from "../types/campaign";
 
 export const INSCRIPTIONS_KEY = "palazzo-derivate:quaderno";
 
@@ -9,7 +10,7 @@ export function foundInscriptions(): Set<string> {
   return new Set(Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : []);
 }
 
-export function markInscriptionFound(slug: string): void {
+export function markInscriptionFound(slug: RoomSlug): void {
   const found = foundInscriptions();
   if (found.has(slug)) return;
   writeJson(INSCRIPTIONS_KEY, [...found, slug]);

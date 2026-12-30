@@ -1,6 +1,7 @@
 /** L'esito del duello salvato nel browser: quello migliore decide il finale. */
 import { bestOutcome, isDuelOutcome, type DuelOutcome } from "../../fighter/duel";
 import { DUEL_AFTER } from "../../fighter/themes";
+import { counter, isFiniteNumber, isObject } from "../../shared/guards";
 import { readJson, removeKey, writeJson } from "../../shared/storage";
 import { sessionSettings } from "../config/session";
 
@@ -72,16 +73,8 @@ function parseBest(raw: unknown): DuelBest | undefined {
   };
 }
 
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-const isFiniteNumber = (value: unknown): value is number => Number.isFinite(value);
-
 const isDate = (value: unknown): value is string =>
   typeof value === "string" && !Number.isNaN(Date.parse(value));
-
-const counter = (value: unknown): number =>
-  isFiniteNumber(value) ? Math.max(0, Math.floor(value)) : 0;
 
 /** Azzera l'esito del duello: dopo la Galleria degli Specchi il Visir sfiderà di nuovo il ladro. */
 export function resetDuel(): void {

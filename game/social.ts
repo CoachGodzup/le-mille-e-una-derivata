@@ -5,7 +5,7 @@
  * do execute the page and for share tools reading the live DOM.
  */
 import { t } from "../shared/i18n";
-import type { Room } from "./campaign/types";
+import type { Room } from "./types/campaign";
 
 const SITE = "https://coachgodzup.github.io/palazzo_derivate/";
 

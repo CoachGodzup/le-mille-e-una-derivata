@@ -5,8 +5,8 @@
  */
 import { lang } from "../../shared/i18n";
 import { verifyDerivative, type VerificationResult } from "../../shared/verify";
-import type { Mechanism } from "../campaign/types";
 import type { PalaceApi } from "../network/client";
+import type { Mechanism } from "../types/campaign";
 
 export interface AnswerVerifier {
   /** Vero se risponde SymPy, falso se si usa la verifica di prova. */

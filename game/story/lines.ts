@@ -1,6 +1,6 @@
-import type { Room, RoomLine } from "../campaign/types";
 import { sessionSettings } from "../config/session";
 import { duelRecord } from "../duel/record";
+import type { LineMoment, Room, RoomLine } from "../types/campaign";
 
 /** L'esito del duello per chi racconta: saltarlo vale come perderlo. */
 function duelOutcome(): RoomLine["duel"] {
@@ -11,7 +11,7 @@ function duelOutcome(): RoomLine["duel"] {
 }
 
 /** Le battute di una sala per un momento (`RoomLine.when`), secondo l'esito del duello. */
-export function linesFor(room: Room, when: string, outcome = duelOutcome()): RoomLine[] {
+export function linesFor(room: Room, when: LineMoment, outcome = duelOutcome()): RoomLine[] {
   return (room.lines ?? []).filter(
     (line) => line.when === when && (!line.duel || line.duel === outcome),
   );

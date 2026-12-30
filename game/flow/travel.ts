@@ -3,9 +3,10 @@ import type { Destination } from "../campaign/navigation";
 import { roomSearch } from "../preview/preview";
 import { clearEverything, clearGame } from "../progress/reset";
 import { showDemoEnd } from "../story/prologue";
+import type { PageSlug } from "../types/campaign";
 
 /** Va a un capitolo; in anteprima l'indirizzo conserva `?anteprima`. */
-export function goToRoom(slug: string): void {
+export function goToRoom(slug: PageSlug): void {
   window.location.search = roomSearch(slug);
 }
 

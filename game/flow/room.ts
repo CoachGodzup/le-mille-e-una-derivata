@@ -2,11 +2,11 @@
 import { quote, t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
 import { restartRoomAudio } from "../audio/room-audio";
-import type { Mechanism } from "../campaign/types";
 import { resetDuel } from "../duel/record";
 import type { Game } from "../game";
 import { showDialogue } from "../story/dialogue";
 import { linesFor } from "../story/lines";
+import type { Mechanism } from "../types/campaign";
 import { focusDevice, renderDevices } from "../ui/devices";
 import { renderHud } from "../ui/hud";
 import { mountPuzzle, type Solved } from "../ui/puzzle";

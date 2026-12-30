@@ -4,7 +4,7 @@
  * mandarli anche al server, senza toccare il resto (`docs/design/backend.md`).
  */
 import { readJson, writeJson } from "../../shared/storage";
-import type { Room } from "../campaign/types";
+import type { Room } from "../types/campaign";
 import { parseRecord, type RoomRecord, type SavedRoom } from "./progress";
 
 export interface ProgressStore {

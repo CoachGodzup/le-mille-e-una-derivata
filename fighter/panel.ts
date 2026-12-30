@@ -39,6 +39,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 function mathField(readOnly: boolean, label: string): MathfieldElement {
+  // The page has loaded MathLive, which defines this tag; the DOM types do not know it.
   const field = document.createElement("math-field") as MathfieldElement;
   if (readOnly) field.setAttribute("read-only", "");
   field.setAttribute("aria-label", label);

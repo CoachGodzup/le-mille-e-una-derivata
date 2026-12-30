@@ -1,3 +1,4 @@
+import { counter, isObject } from "../../shared/guards";
 import { readJson, writeJson } from "../../shared/storage";
 
 const ROUNDS_KEY = "palazzo-derivate:giri";
@@ -8,7 +9,7 @@ const ROUNDS_KEY = "palazzo-derivate:giri";
  * non cancella. Si conta una volta per giro (riascoltare il finale non conta).
  */
 export function markRoundCompleted(): void {
-  const saved = readJson(ROUNDS_KEY) as { completati?: unknown } | null;
-  const done = typeof saved?.completati === "number" ? saved.completati : 0;
+  const saved = readJson(ROUNDS_KEY);
+  const done = isObject(saved) ? counter(saved.completati) : 0;
   writeJson(ROUNDS_KEY, { completati: done + 1, ultimo: new Date().toISOString() });
 }

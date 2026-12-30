@@ -4,9 +4,9 @@ import { t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
 import { chapterNumber } from "../campaign/campaign";
 import { isRoomOpen } from "../campaign/navigation";
-import type { Room } from "../campaign/types";
 import { isComplete, type Game } from "../game";
 import { isPreview } from "../preview/preview";
+import type { Room } from "../types/campaign";
 
 export function mountMap(game: Game): void {
   const dialog = byId<HTMLDialogElement>("map-dialog");

@@ -48,8 +48,8 @@ import star from "../assets/observatory/star.svg";
 import tessera from "../assets/observatory/tessera.svg";
 import portal from "../assets/portale/portal.svg";
 import glow from "../assets/sky/glow.png";
-import type { SceneDefinition } from "../scene/scene";
 import { INK, arch, at, group, image, imageCentered, range, rect, stroked } from "../scene/svg";
+import type { SceneDefinition, SceneKind } from "../types/scene";
 import { FLOOR } from "./parts/floor";
 import { portalFrame } from "./parts/portal";
 import { sky } from "./parts/sky";
@@ -657,7 +657,7 @@ function quadrantExit(): string {
   );
 }
 
-export const OBSERVATORY: SceneDefinition = {
+export const OBSERVATORY: SceneDefinition<SceneKind<"observatory">> = {
   layouts: {
     landscape: {
       focus: { x: 150, y: 70, width: 980, height: 590 },
@@ -680,12 +680,11 @@ export const OBSERVATORY: SceneDefinition = {
   },
   background,
   artwork: {
-    astrolabe: hangingAstrolabe,
     quadrant: quadrantExit,
+    astrolabe: hangingAstrolabe,
     globe: () => group("bounce", globe()),
     armillary: () => group("bounce", armillary()),
   },
-  layers: ["quadrant", "astrolabe", "globe", "armillary"],
   icons: {
     astrolabe: `<img src="${iconAstrolabe}" alt="" />`,
     armillary: `<img src="${iconArmillary}" alt="" />`,

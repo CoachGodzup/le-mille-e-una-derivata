@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ambientFor, ambientTracks, musicFor } from "../game/audio/tracks";
+import { ambientFor, ambientTracks, musicFor, type AmbientRoom } from "../game/audio/tracks";
 
 const sfx = ["click", "open", "close", "page", "hint", "wrong", "solved", "unlock", "complete"];
 
@@ -25,10 +25,10 @@ describe("audio", () => {
       ["acceso", "uccelli.mp3"],
       ["spento", "vento.mp3"],
     ]);
-    const torre = { slug: "torre", theme: "officina", ambient: "chiusa" };
+    const torre = { slug: "torre", theme: "officina", ambient: "chiusa" } satisfies AmbientRoom;
     expect(ambientFor(torre, "acceso", files)).toBe("ingranaggi.mp3");
     expect(ambientFor(torre, "spento", files)).toBe("vento-oltre-i-muri.mp3");
-    const bazar = { slug: "bazar", theme: "officina", ambient: "chiusa" };
+    const bazar = { slug: "bazar", theme: "officina", ambient: "chiusa" } satisfies AmbientRoom;
     expect(ambientFor(bazar, "acceso", files)).toBe("vento-oltre-i-muri.mp3");
     expect(ambientFor({ slug: "specchi", theme: "notte" }, "acceso", files)).toBe("grilli.mp3");
     expect(ambientFor({ slug: "corte", theme: "fiaba-solare" }, "acceso", files)).toBe(
@@ -42,7 +42,11 @@ describe("audio", () => {
       ["chiusa-spento", "fondo.mp3"],
       ["cucina-spento-strato", "pentole.mp3"],
     ]);
-    const cucina = { slug: "cucina", theme: "fiaba-solare", ambient: "chiusa" };
+    const cucina = {
+      slug: "cucina",
+      theme: "fiaba-solare",
+      ambient: "chiusa",
+    } satisfies AmbientRoom;
     expect(ambientTracks(cucina, "spento", files)).toEqual(["fondo.mp3", "pentole.mp3"]);
     expect(ambientTracks(cucina, "acceso", files)).toEqual(["fondo.mp3"]);
     expect(
