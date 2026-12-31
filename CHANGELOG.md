@@ -4,12 +4,15 @@ What changed in each published version of the game, written for people who play
 or teach with it. Earlier versions are in the
 [GitHub Releases](https://github.com/CoachGodzup/palazzo_derivate/releases).
 
+## v0.17.0
+
+- If the saved result of the duel is damaged, the Vizier challenges the thief again instead of taking it as played.
+
 ## v0.16.0
 
 - Water and steam move again in the lit Court, Kitchen, Bazaar and Hammam, where they froze right after the lights came on.
 - The water of the Fountains flows more smoothly; iPhone and iPad keep the lighter pace, to stay cool.
 - In the book that covers a wait, the turning page now shows both its sides instead of vanishing halfway, and it also turns during the very first wait.
-- If the saved result of the duel is damaged, the Vizier challenges the thief again instead of taking it as played.
 
 ## v0.15.0
 
