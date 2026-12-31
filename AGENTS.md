@@ -68,6 +68,8 @@ Per Claude Code: `.claude/agents/asset-scout.md` (modello Opus) cerca e verifica
 
 `.claude/agents/type-smith.md` (Opus) designs the TypeScript types: it replaces loose types and unproven casts and checks the result with the compiler. The pre-commit hook, not CI, also stops new unproven casts (`eslint.commit.config.js`, accepted ones in `.githooks/accepted-casts.json`). Decisions in `docs/design/testing.md`, section "Types".
 
+`.claude/agents/clean-code.md` (Opus, read-only) reviews a branch or a pull request with the principles of _Clean Code_. It uses three skills, which also work on their own: `.claude/skills/find-duplicates/` (copied code, with jscpd), `.claude/skills/function-index/` (which functions exist and where a shared one goes: look there before writing a helper) and `.claude/skills/naming/` (names, in the words of the project). The index is `scripts/function-index.mjs`. Decisions in `docs/design/testing.md`, section "Clean code and duplicates".
+
 MCP in `opencode.json`: `playwright` e `chrome-devtools` per il browser, `context7` per le documentazioni, `github` per repository e avvisi di sicurezza, `release` per creare release GitHub (usa il token di `gh`). Il server `supabase` è predisposto in sola lettura ma disabilitato finché non esiste un progetto di test (`project_ref`).
 
 MathLive rimane un elemento HTML nel `dialog`. Ogni meccanismo della scena ha il suo pulsante HTML, così il gioco si usa anche da tastiera e touch.
