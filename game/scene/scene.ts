@@ -6,50 +6,17 @@
  * HTML, quindi i filtri CSS dello stato "spento" funzionano su tutti i browser.
  */
 
+import type { SceneDefinition } from "../types/scene";
 import { sceneStyles, splitPlanes } from "./planes";
 import { startTicker } from "./ticker";
 
-/** Tipo di meccanismo: la chiave del suo disegno dentro la scena. */
-export type MechanismKind = string;
-
-interface Placement {
-  x: number;
-  y: number;
-  scale: number;
-}
-
-export interface Layout {
-  /** Rettangolo che deve restare sempre visibile tra HUD e pulsanti. */
-  focus: { x: number; y: number; width: number; height: number };
-  places: Record<MechanismKind, Placement>;
-}
-
-export interface SceneDefinition {
-  layouts: { landscape: Layout; portrait: Layout };
-  background: () => string;
-  artwork: Record<MechanismKind, () => string>;
-  /** Ordine di sovrapposizione, dal fondo al primo piano. */
-  layers: MechanismKind[];
-  /** Icone dei pulsanti, come markup. */
-  icons: Record<MechanismKind, string>;
-  /**
-   * Finale della sala, per una scena che ne ha uno lungo (la Camera del
-   * Tempo): il brano che entra a sala completa, dopo quanti millisecondi dalla
-   * reazione della scena, e quando arriva il passaggio. Senza, il passaggio
-   * arriva come nelle altre sale.
-   */
-  finale?: { music?: string; musicAt: number; passageAt: number };
-}
-
 export function mountScene(container: HTMLElement, scene: SceneDefinition): void {
-  const svg = (className: string, content: string, kind?: MechanismKind): string =>
+  const svg = (className: string, content: string, kind?: string): string =>
     `<svg class="layer ${className}"${kind ? ` data-kind="${kind}"` : ""} xmlns="http://www.w3.org/2000/svg" focusable="false">${content}</svg>`;
   container.innerHTML =
     svg("layer-background", scene.background()) +
-    scene.layers
-      .map((kind) =>
-        svg("layer-mechanism", `<g class="place">${scene.artwork[kind]?.() ?? ""}</g>`, kind),
-      )
+    Object.entries(scene.artwork)
+      .map(([kind, draw]) => svg("layer-mechanism", `<g class="place">${draw()}</g>`, kind))
       .join("");
   // Cielo dietro, sala ferma, animazioni davanti: si ridipinge solo ciò che si muove.
   splitPlanes(container, sceneStyles(Array.from(document.styleSheets)));

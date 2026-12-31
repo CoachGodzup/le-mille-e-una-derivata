@@ -8,15 +8,17 @@ import {
   type Theme,
 } from "./config";
 
-export type Family = "power" | "product" | "quotient" | "trig" | "logexp" | "chain";
-export type StepKey = "product" | "quotient" | "trig" | "logexp" | "inner";
-
 /**
  * Famiglie del gioco normale, tutte a regole «secche». Le funzioni composte
  * (`chain`) restano fuori dal mazzo: arrivano solo come boss.
  */
-export const FAMILIES: readonly Family[] = ["power", "product", "quotient", "trig", "logexp"];
-export const BOSS_FAMILY: Family = "chain";
+export const FAMILIES = ["power", "product", "quotient", "trig", "logexp"] as const;
+export const BOSS_FAMILY = "chain";
+export type Family = (typeof FAMILIES)[number] | typeof BOSS_FAMILY;
+
+/** I passaggi che un esercizio può rivelare: li usano le tecniche speciali. */
+export const STEP_KEYS = ["product", "quotient", "trig", "logexp", "inner"] as const;
+export type StepKey = (typeof STEP_KEYS)[number];
 
 /** L'esercizio è ammesso dall'interruttore della demo e dai temi scelti. */
 export const allowed = (exercise: Exercise): boolean =>
@@ -71,7 +73,11 @@ export interface Exercise {
   steps: Partial<Record<StepKey, Step>>;
 }
 
-/** Gli esercizi sono generati e verificati con SymPy (`scripts/fighter_content.py`). */
+/**
+ * Gli esercizi sono generati e verificati con SymPy (`scripts/fighter_content.py`).
+ * The compiler reads the strings of a `.json` as `string`, so the cast stays:
+ * `tests/content-types.test.ts` checks every exercise against the same lists.
+ */
 export const POOL: readonly Exercise[] = content.exercises as Exercise[];
 
 export type Random = () => number;
@@ -88,12 +94,13 @@ export function seededRandom(seed: number): Random {
   };
 }
 
-function shuffled<T>(items: readonly T[], random: Random): T[] {
+function shuffled<T extends string>(items: readonly T[], random: Random): T[] {
   const copy = [...items];
   for (let index = copy.length - 1; index > 0; index -= 1) {
     const other = Math.floor(random() * (index + 1));
-    const item = copy[index] as T;
-    copy[index] = copy[other] as T;
+    const [item, swapped] = [copy[index], copy[other]];
+    if (item === undefined || swapped === undefined) continue;
+    copy[index] = swapped;
     copy[other] = item;
   }
   return copy;

@@ -124,7 +124,10 @@ Il pannello non esiste ancora. Il gioco legge già queste impostazioni
 ```
 
 Quando ci sarà il pannello, la sessione arriverà dal backend allo stesso
-formato. Ogni valore sconosciuto torna al predefinito. Per provare senza
+formato. Ogni valore sconosciuto torna al predefinito. In `temi`
+unknown themes are dropped and the known ones stay (30 December 2026); without the field
+every theme is unlocked, with an empty list none is, and the duel falls back to
+monomials. Per provare senza
 pannello: `?duello=facile` (o `normale`, `difficile`). Le tarature stanno in
 `DUEL_LEVELS` (`fighter/duel.ts`).
 

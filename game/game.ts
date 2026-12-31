@@ -3,14 +3,14 @@ import campaignData from "../content/campaign.json";
 import { DUEL_AFTER } from "../fighter/themes";
 import { localizeCampaign } from "../shared/i18n";
 import { createCampaign, type Campaign } from "./campaign/campaign";
-import { LOGGIA, roomAfter, selectRoom, type Journey } from "./campaign/navigation";
-import type { CampaignData, Room } from "./campaign/types";
+import { roomAfter, selectRoom, type Journey } from "./campaign/navigation";
 import { DEMO_ENDS_AFTER_DUEL } from "./config/demo";
 import { duelDue, sealWon } from "./duel/record";
 import { RoomProgress } from "./progress/room-progress";
 import { createLocalStore } from "./progress/store";
 import { loadScene } from "./rooms";
-import type { SceneDefinition } from "./scene/scene";
+import { LOGGIA, type CampaignData, type Room } from "./types/campaign";
+import type { SceneDefinition } from "./types/scene";
 
 export interface Game {
   campaign: Campaign;
@@ -26,9 +26,15 @@ export interface Game {
 /** The game before the drawing of the room has arrived. */
 export type Opening = Omit<Game, "scene">;
 
+/**
+ * The compiler reads the strings of a `.json` as `string`, so the cast stays
+ * here: `tests/content-types.test.ts` checks the file against the lists in `types/`.
+ */
+const CONTENT = campaignData as CampaignData;
+
 export function openGame(): Opening {
   const slug = new URLSearchParams(window.location.search).get("stanza");
-  const campaign = createCampaign(localizeCampaign(campaignData as CampaignData), {
+  const campaign = createCampaign(localizeCampaign(CONTENT), {
     duelAfter: DUEL_AFTER,
     endsAfterDuel: DEMO_ENDS_AFTER_DUEL,
   });

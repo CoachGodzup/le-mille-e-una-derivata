@@ -121,8 +121,8 @@ function collectRules(rules: CSSRuleList, moving: Set<string>, whole: Set<string
       if (WHOLE.some((name) => style[name] !== "")) {
         for (const subject of subjects) whole.add(subject);
       }
-    } else if ("cssRules" in rule) {
-      collectRules((rule as CSSGroupingRule).cssRules, moving, whole);
+    } else if ("cssRules" in rule && rule.cssRules instanceof CSSRuleList) {
+      collectRules(rule.cssRules, moving, whole);
     }
   }
 }
@@ -146,13 +146,16 @@ export function sceneStyles(sheets: Iterable<CSSStyleSheet>): SceneStyles {
   return { moving: [...moving].join(", "), whole: [...whole].join(", ") };
 }
 
+/** The element without its children. `cloneNode` returns the same kind of element, but says `Node`. */
+const emptyCopy = <T extends Element>(element: T): T => element.cloneNode(false) as T;
+
 /** Copie vuote dei gruppi intorno agli elementi spostati, nel gemello del livello. */
 function shells(layer: SVGSVGElement, twin: SVGSVGElement): (element: Element) => Element {
   const copies = new Map<Element, Element>([[layer, twin]]);
   const shell = (element: Element): Element => {
     let copy = copies.get(element);
     if (!copy) {
-      copy = element.cloneNode(false) as Element;
+      copy = emptyCopy(element);
       copy.removeAttribute("id");
       copies.set(element, copy);
       shell(element.parentElement ?? layer).append(copy);
@@ -168,7 +171,7 @@ function moveSky(layer: SVGSVGElement, plane: HTMLElement): void {
     (element) => element.parentElement?.closest(SKY) === null,
   );
   if (skies.length === 0) return;
-  const twin = layer.cloneNode(false) as SVGSVGElement;
+  const twin = emptyCopy(layer);
   const shell = shells(layer, twin);
   for (const element of skies) shell(element.parentElement ?? layer).append(element);
   plane.append(twin);
@@ -179,7 +182,7 @@ function moveSky(layer: SVGSVGElement, plane: HTMLElement): void {
  * fratelli che lo seguono e, risalendo, quelli che seguono ogni suo gruppo.
  */
 function moveFrom(layer: SVGSVGElement, first: Element, plane: HTMLElement): void {
-  const twin = layer.cloneNode(false) as SVGSVGElement;
+  const twin = emptyCopy(layer);
   const shell = shells(layer, twin);
   // La catena dei gruppi originali, presa prima di spostare: dopo, il genitore di
   // `first` è già la sua copia nel gemello.

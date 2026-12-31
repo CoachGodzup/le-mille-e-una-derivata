@@ -1,5 +1,6 @@
 /** La campagna: quali sale si giocano, in che ordine e con quali deviazioni. */
-import type { CampaignData, Mechanism, Room } from "./types";
+import type { ChapterId } from "../../fighter/themes";
+import type { CampaignData, Mechanism, Room } from "../types/campaign";
 
 export interface Campaign {
   title: string;
@@ -20,7 +21,7 @@ export interface Campaign {
 
 export interface CampaignOptions {
   /** `id` della sala del duello. */
-  duelAfter: string;
+  duelAfter: ChapterId;
   endsAfterDuel: boolean;
 }
 

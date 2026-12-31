@@ -8,11 +8,11 @@ import { byId, query } from "../../shared/dom";
 import { plural, t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
 import { chapterNumber } from "../campaign/campaign";
-import type { Room } from "../campaign/types";
 import { isComplete, type Game } from "../game";
 import { foundInscriptions, markInscriptionFound } from "../progress/inscriptions";
 import { showPrologue } from "../story/prologue";
 import { showTangentLesson } from "../story/tangent";
+import type { Room } from "../types/campaign";
 import type { AnswerVerifier } from "../verification/verifier";
 
 export function mountNotebook(game: Game, verifier: AnswerVerifier): void {

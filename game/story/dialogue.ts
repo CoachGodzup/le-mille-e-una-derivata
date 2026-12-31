@@ -20,18 +20,8 @@ import visirPortrait from "../assets/personaggi/ritratto-visir.webp";
 import sherazadeFigure from "../assets/personaggi/sherazade.webp";
 import visirFigure from "../assets/personaggi/visir.webp";
 import { gameAudio } from "../audio/engine";
-import type { Speaker } from "../campaign/types";
+import type { DialogueLine, Speaker } from "../types/dialogue";
 import { backButton, turnWithKeys } from "./turning";
-
-export interface DialogueLine {
-  who: Speaker;
-  text: string;
-  /**
-   * Solo per la Voce: vero dopo la rivelazione del finale (è un alter ego del
-   * Visir). Nel dialogo a tutto schermo ha allora un volto, il riflesso del Visir.
-   */
-  revealed?: boolean;
-}
 
 /** Il nome di chi parla, nella lingua del gioco (`speakers.*` nel catalogo). */
 export const speakerName = (who: Speaker): string => t(`speakers.${who}`);

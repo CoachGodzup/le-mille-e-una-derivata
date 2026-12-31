@@ -1,18 +1,28 @@
-import type { Room, RoomLine } from "../campaign/types";
+import type { DuelOutcome, PlayedOutcome } from "../../fighter/duel";
 import { sessionSettings } from "../config/session";
 import { duelRecord } from "../duel/record";
+import type { LineMoment, Room, RoomLine } from "../types/campaign";
 
-/** L'esito del duello per chi racconta: saltarlo vale come perderlo. */
-function duelOutcome(): RoomLine["duel"] {
-  // Col duello spento dal docente l'eco non parla, anche se c'è un esito vecchio.
-  const best = sessionSettings().duel.enabled ? duelRecord()?.migliore : undefined;
-  if (!best) return undefined;
+/**
+ * How the characters remember the duel: skipping it counts as losing it. With the
+ * duel switched off by the teacher nobody speaks of it, not even of an old result.
+ */
+export function rememberedOutcome(
+  duelEnabled: boolean,
+  best: DuelOutcome | undefined,
+): PlayedOutcome | undefined {
+  if (!duelEnabled || !best) return undefined;
   return best === "vinto" ? "vinto" : "perso";
 }
 
-/** Le battute di una sala per un momento (`RoomLine.when`), secondo l'esito del duello. */
-export function linesFor(room: Room, when: string, outcome = duelOutcome()): RoomLine[] {
-  return (room.lines ?? []).filter(
-    (line) => line.when === when && (!line.duel || line.duel === outcome),
-  );
-}
+/** The outcome of the saved duel, to pass to {@link linesFor}. */
+export const duelOutcome = (): PlayedOutcome | undefined =>
+  rememberedOutcome(sessionSettings().duel.enabled, duelRecord()?.migliore);
+
+/** The lines of a room for one moment, without those about another outcome of the duel. */
+export const linesFor = (
+  room: Pick<Room, "lines">,
+  when: LineMoment,
+  outcome: PlayedOutcome | undefined,
+): RoomLine[] =>
+  (room.lines ?? []).filter((line) => line.when === when && (!line.duel || line.duel === outcome));

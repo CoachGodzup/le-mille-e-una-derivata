@@ -30,8 +30,19 @@ const LAYERS = [
   {
     target: ["./game/campaign", "./game/progress", "./game/network", "./game/verification"],
     from: "./game",
-    except: ["./campaign", "./progress", "./network", "./verification"],
+    except: ["./campaign", "./progress", "./network", "./verification", "./types"],
     message: "Regole e dati non dipendono dall'interfaccia: passa ciò che serve da fuori.",
+  },
+  {
+    target: "./game/types",
+    from: "./game",
+    except: ["./types"],
+    message: "game/types/ is the shared vocabulary: it imports only from shared/ and fighter/.",
+  },
+  {
+    target: "./game/types",
+    from: "./design-system",
+    message: "game/types/ is the shared vocabulary: it imports only from shared/ and fighter/.",
   },
 ];
 

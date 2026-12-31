@@ -16,3 +16,4 @@ docs/GDD.md
 .playwright-mcp/
 docs/design/fonti/
 content/fighter.json
+.githooks/accepted-casts.json

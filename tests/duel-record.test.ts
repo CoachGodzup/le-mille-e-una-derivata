@@ -6,6 +6,7 @@ import {
   duelDue,
   duelRecord,
   forceDuelOutcome,
+  parseDuelRecord,
   resetDuel,
   saveOutcome,
   sealWon,
@@ -79,6 +80,70 @@ describe("l'esito salvato del duello", () => {
     expect(duelRecord()).toBeNull();
     localStorage.setItem(DUEL_KEY, '{"tentativi":2}');
     expect(duelRecord()).toBeNull();
+  });
+
+  it("loads a valid save exactly as it was written", () => {
+    const won = {
+      migliore: "vinto",
+      tentativi: 3,
+      ultimo: "2026-12-20T18:30:00.000Z",
+      meglio: { giuste: 5, serie: 4, vintoInMs: 20_123.4 },
+    };
+    const lost = { ...won, migliore: "perso", meglio: { giuste: 2, serie: 1 } };
+    const skipped = { migliore: "saltato", tentativi: 0, ultimo: won.ultimo };
+    for (const save of [won, lost, skipped]) {
+      localStorage.setItem(DUEL_KEY, JSON.stringify(save));
+      expect(duelRecord()).toStrictEqual(save);
+    }
+  });
+
+  it("an unknown outcome is no record, so the duel is offered again", () => {
+    for (const migliore of ["pareggio", "", "toString", 2, null, ["vinto"]]) {
+      localStorage.setItem(DUEL_KEY, JSON.stringify({ migliore, tentativi: 1 }));
+      expect(duelRecord()).toBeNull();
+      expect(duelDue(DUEL_AFTER)).toBe(true);
+    }
+    for (const raw of [null, undefined, "vinto", 1, [], {}]) {
+      expect(parseDuelRecord(raw)).toBeNull();
+    }
+  });
+
+  it("a known outcome survives damage to the other fields", () => {
+    const repaired = { migliore: "vinto", tentativi: 0, ultimo: null };
+    expect(parseDuelRecord({ migliore: "vinto" })).toStrictEqual(repaired);
+    for (const broken of [null, "three", -1, {}, Number.NaN]) {
+      const save = { migliore: "vinto", tentativi: broken, ultimo: broken, meglio: broken };
+      expect(parseDuelRecord(save)).toMatchObject(repaired);
+    }
+    localStorage.setItem(DUEL_KEY, '{"migliore":"vinto","tentativi":"3","meglio":[]}');
+    expect(sealWon()).toBe(true);
+    expect(duelDue(DUEL_AFTER)).toBe(false);
+  });
+
+  it("repairs the personal bests one by one", () => {
+    const best = (meglio: unknown) => parseDuelRecord({ migliore: "vinto", meglio })?.meglio;
+    expect(best({ giuste: "5", serie: 3, vintoInMs: 9_000 })).toStrictEqual({
+      giuste: 0,
+      serie: 3,
+      vintoInMs: 9_000,
+    });
+    for (const vintoInMs of [null, "9000", 0, -1, Number.POSITIVE_INFINITY]) {
+      expect(best({ giuste: 5, serie: 3, vintoInMs })).toStrictEqual({ giuste: 5, serie: 3 });
+    }
+    for (const meglio of [null, [], "5", 5]) expect(best(meglio)).toBeUndefined();
+  });
+
+  it("an attempt after a damaged save writes a sound record", () => {
+    localStorage.setItem(
+      DUEL_KEY,
+      '{"migliore":"vinto","tentativi":"3","meglio":{"giuste":"x","vintoInMs":null}}',
+    );
+    saveOutcome("vinto", { correct: 4, maxCombo: 2, winMs: 20_000 });
+    expect(duelRecord()).toMatchObject({
+      migliore: "vinto",
+      tentativi: 1,
+      meglio: { giuste: 4, serie: 2, vintoInMs: 20_000 },
+    });
   });
 
   it("senza localStorage si gioca lo stesso", () => {

@@ -28,7 +28,8 @@ export function mountArenaDebug(
   dialog.append(strip);
 
   strip.addEventListener("click", (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLElement>("[data-debug]");
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLElement>("[data-debug]");
     if (!button) return;
     if (button.dataset.debug === "tempo") events.onTimeUp();
     else events.onAnswer(button.dataset.debug === "giusta");

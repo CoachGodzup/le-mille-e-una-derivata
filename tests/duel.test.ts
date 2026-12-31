@@ -1,7 +1,15 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { MODE } from "../fighter/config";
-import { DEFAULT_DUEL, DUEL, Duel, bestOutcome, type DuelSettings } from "../fighter/duel";
+import {
+  DEFAULT_DUEL,
+  DUEL,
+  DUEL_SECONDS,
+  Duel,
+  bestOutcome,
+  type DuelSettings,
+} from "../fighter/duel";
 import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
+import type { Verdict } from "../game/duel/verdict-text";
 
 const themes = () => duelThemes(themesSeen(DUEL_AFTER), null);
 
@@ -113,7 +121,7 @@ describe("Il duello del bazar", () => {
   });
 
   it("il docente sceglie la durata: cambia il tempo, non le risposte che servono", () => {
-    for (const seconds of [20, 30, 45]) {
+    for (const seconds of DUEL_SECONDS) {
       const settings: DuelSettings = { level: "normale", seconds };
       const duel = new Duel(themes(), settings, 1);
       duel.advance(DUEL.countdownMs);
@@ -122,6 +130,20 @@ describe("Il duello del bazar", () => {
       expect(play(3, 0, settings).outcome).toBe("perso");
       expect(play(4, 0, settings).outcome).toBe("vinto");
     }
+  });
+
+  it("only a lost duel can say that the seal was already won", () => {
+    const numbers = {
+      correct: 4,
+      maxCombo: 4,
+      seconds: 20,
+      attempts: 2,
+      improved: { correct: false, streak: false, time: false },
+    };
+    const lost: Verdict = { ...numbers, won: false, sealKept: true, missing: 1 };
+    // @ts-expect-error a won verdict would show the line of a defeat
+    const won: Verdict = { ...numbers, won: true, sealKept: true };
+    expect([lost.won, won.won]).toEqual([false, true]);
   });
 
   it("conta il risultato migliore; saltare vale meno di perdere", () => {

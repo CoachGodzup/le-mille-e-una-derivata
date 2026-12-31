@@ -3,7 +3,8 @@
  * vincoli: la specifica (`docs/design/deriv-fighter.md`) li lascia aperti.
  */
 
-export type Difficulty = "easy" | "medium" | "hard";
+export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
 
 /** Livello dell'attacco ricevuto: decide la difficoltà del prossimo esercizio. */
 export type AttackLevel = "medium" | "hard" | "boss";
@@ -30,18 +31,20 @@ export const MODE: { demoOnly: boolean; duel: boolean; themes: readonly Theme[] 
 };
 
 /** Temi delle derivate, con i nomi del pannello docente e della campagna. */
-export type Theme =
-  | "monomi"
-  | "polinomi"
-  | "radicali"
-  | "potenze-negative"
-  | "prodotto"
-  | "quoziente"
-  | "goniometriche"
-  | "goniometriche-avanzate"
-  | "esponenziali"
-  | "logaritmi"
-  | "catena";
+export const THEMES = [
+  "monomi",
+  "polinomi",
+  "radicali",
+  "potenze-negative",
+  "prodotto",
+  "quoziente",
+  "goniometriche",
+  "goniometriche-avanzate",
+  "esponenziali",
+  "logaritmi",
+  "catena",
+] as const;
+export type Theme = (typeof THEMES)[number];
 
 export const BALANCE = {
   durationMs: 60_000,

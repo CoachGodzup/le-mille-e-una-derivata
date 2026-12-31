@@ -22,8 +22,15 @@ export default defineConfig({
           lines: 90,
         },
         "shared/verify.ts": { statements: 90, branches: 80, functions: 90, lines: 90 },
+        "shared/guards.ts": { statements: 90, branches: 80, functions: 90, lines: 90 },
         "shared/storage.ts": { statements: 90, branches: 80, functions: 90, lines: 90 },
         "game/{campaign,network,progress,verification}/*.ts": {
+          statements: 90,
+          branches: 80,
+          functions: 90,
+          lines: 90,
+        },
+        "game/{duel/verdict-text,story/lines,ui/map-status}.ts": {
           statements: 90,
           branches: 80,
           functions: 90,

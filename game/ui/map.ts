@@ -1,12 +1,12 @@
 /** La mappa del palazzo: i capitoli completati, aperti e chiusi. */
 import { byId } from "../../shared/dom";
-import { t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
 import { chapterNumber } from "../campaign/campaign";
 import { isRoomOpen } from "../campaign/navigation";
-import type { Room } from "../campaign/types";
 import { isComplete, type Game } from "../game";
 import { isPreview } from "../preview/preview";
+import type { Room } from "../types/campaign";
+import { mapStatus } from "./map-status";
 
 export function mountMap(game: Game): void {
   const dialog = byId<HTMLDialogElement>("map-dialog");
@@ -17,17 +17,6 @@ export function mountMap(game: Game): void {
     byId("close-map").focus();
   });
   byId("close-map").addEventListener("click", () => dialog.close());
-}
-
-/** Simbolo e nota di un capitolo sulla mappa. */
-function mapStatus(chapter: { complete: boolean; current: boolean; open: boolean }): {
-  symbol: string;
-  note: string;
-} {
-  if (chapter.complete) return { symbol: "★", note: t("map.completed") };
-  const note = chapter.open ? "" : t("map.closed");
-  if (chapter.current) return { symbol: "●", note };
-  return { symbol: chapter.open ? "›" : "🔒", note };
 }
 
 function mapItem(game: Game, room: Room): HTMLLIElement {

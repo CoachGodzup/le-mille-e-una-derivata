@@ -177,6 +177,15 @@ shake and the halo only fades. The effect is triggered in `Board.judge`
 (`game/duel/board.ts`). Known limit: the answer that ends the duel switches to
 the result at once, so its effect is not visible.
 
+## A damaged save (30 December 2026)
+
+The saved outcome is checked field by field (`parseDuelRecord` in
+`game/duel/record.ts`). `migliore` decides everything: if it is not one of the
+known outcomes there is no record, and the Vizier challenges the thief again; if
+it is, the record stays, because it decides the ending. The other fields are
+repaired one by one: counters go back to 0, a missing date is `null`, a personal
+best that makes no sense is dropped. Valid saves load exactly as before.
+
 ## Esercizi: temi visti ∩ temi del docente
 
 Ogni esercizio di `content/fighter.json` ha un `theme`, calcolato da
@@ -256,6 +265,7 @@ Il motore (`fighter/duel.ts`) non sa niente della pagina; tutto il resto sta in
 | `arena.ts`                        | il tentativo: tempo, risposte, fine, salto e nuovo tentativo       |
 | `board.ts`                        | il campo di gioco: borsa, tempo, termine, risposta                 |
 | `verdict.ts`                      | l'esito: numeri, record personali e pulsanti                       |
+| `verdict-text.ts`                 | what the verdict says, as pure functions with unit tests           |
 | `record.ts`                       | l'esito salvato, senza pagina: test in `tests/duel-record.test.ts` |
 | `arena-markup.ts`, `ornaments.ts` | l'HTML dell'arena e le sue figure                                  |
 | `viewport.ts`                     | la carta sopra la tastiera di sistema dei telefoni                 |

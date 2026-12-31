@@ -2,10 +2,10 @@
 import { byId } from "../../shared/dom";
 import { quote } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
-import type { RoomLine } from "../campaign/types";
 import type { Game } from "../game";
 import { PORTRAITS, portrait, speakerName } from "../story/dialogue";
-import { linesFor } from "../story/lines";
+import { duelOutcome, linesFor } from "../story/lines";
+import type { RoomLine } from "../types/campaign";
 
 const enteredKey = ({ room }: Game): string => `palazzo-derivate:gioco-entered:${room.slug}`;
 
@@ -21,7 +21,7 @@ export function mountWelcome(game: Game): void {
   byId("tutorial-steps").hidden = pastFirst;
   byId("welcome-footnote").hidden = pastFirst;
 
-  const lines = linesFor(game.room, "welcome").map(speechBubble);
+  const lines = linesFor(game.room, "welcome", duelOutcome()).map(speechBubble);
   byId("welcome-lines").replaceChildren(...lines);
   byId("welcome-lines").hidden = lines.length === 0;
 

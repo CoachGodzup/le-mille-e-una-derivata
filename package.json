@@ -1,6 +1,6 @@
 {
   "name": "le-mille-e-una-derivata",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -30,6 +30,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:ts": "eslint .",
+    "lint:casts": "eslint --config eslint.commit.config.js --suppressions-location .githooks/accepted-casts.json game fighter shared design-system",
+    "lint:casts:accept": "npm run lint:casts -- --suppress-rule @typescript-eslint/no-unsafe-type-assertion",
+    "lint:casts:prune": "npm run lint:casts -- --prune-suppressions",
     "lint": "UV_PROJECT_ENVIRONMENT=.venv uv run --project server ruff check server && eslint . && prettier --check . && tsc --noEmit",
     "i18n:gate": "node scripts/i18n-gate.mjs && vitest run tests/i18n.test.ts"
   },

@@ -143,6 +143,81 @@ Decisioni del 23 dicembre 2026.
   Husky né lint-staged: `npm install` lo attiva con `core.hooksPath`. Se un file è
   aggiunto solo in parte, viene controllata la versione su disco. La CI ripete i controlli su tutto.
 
+## Types
+
+Decisions of 30 December 2026.
+
+- **The compiler and ESLint enforce the types, not a library.** The agent
+  `.claude/agents/type-smith.md` designs them: unions instead of `string`, no
+  impossible states, `unknown` at the borders, no unproven casts.
+- **`game/types/` holds the shared vocabulary**: closed lists of values, the
+  types that come from them and their guards, one file per subject. A type goes
+  there when at least two folders use it; the options and events of a single
+  module stay beside it. A folder with every type would become a store that
+  everything imports, far from the code that explains each type. It contains no
+  logic, and ESLint lets it import only `shared/` and `fighter/`. Generic guards
+  for unknown data are in `shared/guards.ts`.
+- **The two JSON files of the contents are cast once and proved by a test.** The
+  compiler reads their strings as `string`. `tests/content-types.test.ts` checks
+  `campaign.json` (in both languages), the dialogues of the catalogs and
+  `fighter.json` against the same lists the types come from.
+  `tests/scene-types.test.ts` holds the values that must not compile.
+- **The commit hook stops new casts, CI only warns.** The hook runs ESLint with
+  `eslint.commit.config.js`: the project's rules plus `no-unsafe-type-assertion`.
+  `npm run lint` keeps `eslint.config.js`, and CI runs `npm run lint:casts` as a
+  warning that never fails, so an urgent commit made with `--no-verify` is still
+  published. The warning is needed because two branches can each accept one cast
+  in the same file: git merges the two identical counts without a conflict.
+  The hook also stops a commit while `accepted-casts.json` has unstaged changes,
+  because ESLint reads it from disk.
+- **The 39 casts of that day are accepted**, counted file by file in
+  `.githooks/accepted-casts.json`. One more in a file stops the commit. When a
+  cast is removed, `npm run lint:casts:prune` lowers the count, and the hook
+  asks for it; when a new one cannot be avoided, `npm run lint:casts:accept`
+  adds it, and the change shows in the pull request. `npm run lint:casts` checks
+  every file. Tests are left out: there a wrong cast is a failing test.
+- **No schema library for now.** The borders are few and small (the two
+  answers of the API, the data in `localStorage`) and are checked by hand.
+- **Valibot is the candidate** when nested data arrives from outside, as the
+  teacher panel will need. Weight of the same two-field check, bundled with
+  esbuild, minified and gzipped, against an entry of 37 KB:
+
+  | Library      | Weight |
+  | ------------ | -----: |
+  | Valibot 1.6  | 1.3 KB |
+  | Zod Mini 4.6 | 4.8 KB |
+  | Zod 4.6      |  25 KB |
+  | Effect 4.2   | 107 KB |
+  | ArkType 3.0  | 129 KB |
+
+- **Effect was rejected.** It is a way of writing the whole program (errors,
+  concurrency, dependencies), not a tool for types: besides the weight, every
+  module would have to change style.
+
+## Clean code and duplicates
+
+Decisions of 31 December 2026.
+
+- **A reviewer, not a gate.** The agent `.claude/agents/clean-code.md` reports and
+  changes nothing. Neither CI nor the commit hook counts duplicates: a tool finds
+  the same text, and only a reader can tell whether it is the same knowledge.
+- **Functional style is preferred**: chains of methods, pure functions with a
+  unit test each, effects kept at the edge. A shared function has a comment: its
+  first sentence is what the function index shows and searches, and `{@link …}`
+  points to the related ones. Loops stay where they are clearer and
+  in code that runs on every frame.
+- **jscpd is not a dependency.** The skill `find-duplicates` runs it through `npx`
+  at a fixed version, with its settings beside the skill. It compares the branch
+  with `pre-release` and shows only the new copies. SVG and HTML are left out,
+  because they repeat by nature.
+- **The function index is not a file.** `scripts/function-index.mjs` reads the
+  source on every run: a committed list would go out of date and cause conflicts
+  between branches. `--same-name` finds what jscpd cannot, the same helper written
+  twice in different words.
+- **The library is several places, each with one subject** (`shared/`,
+  `game/scene/svg.ts`, `game/rooms/parts/`), not one `utils` file. A function moves
+  there when a second module needs it.
+
 ## Copertura
 
 Decisione del 23 dicembre 2026. `npm run test:coverage` (o `make copertura`)

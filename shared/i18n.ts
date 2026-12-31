@@ -14,6 +14,7 @@
 import enCampaign from "../content/locales/campaign/en.json";
 import en from "../content/locales/en.json";
 import it from "../content/locales/it.json";
+import { isOneOf } from "./guards";
 
 export const LANGS = ["it", "en"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -24,7 +25,7 @@ export type Catalog = typeof it;
 const CATALOGS: Record<Lang, unknown> = { it, en };
 const STORAGE_KEY = "palazzo-derivate:lingua";
 
-const isLang = (value: unknown): value is Lang => LANGS.includes(value as Lang);
+const isLang = isOneOf(LANGS);
 
 /** `?lang=`, la scelta salvata, la lingua del browser, l'italiano. */
 export function detectLang(): Lang {
@@ -72,16 +73,25 @@ export function setLang(next: Lang): void {
   window.location.replace(url);
 }
 
+/** Objects and lists: a key of the catalog goes through both (`plates.0.text`). */
+const hasFields = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
 function lookup(catalog: unknown, key: string): unknown {
-  return key.split(".").reduce<unknown>((value, part) => {
-    if (value && typeof value === "object" && part in value) {
-      return (value as Record<string, unknown>)[part];
-    }
-    return undefined;
-  }, catalog);
+  return key
+    .split(".")
+    .reduce<unknown>(
+      (value, part) => (hasFields(value) && part in value ? value[part] : undefined),
+      catalog,
+    );
 }
 
-/** Il valore di una chiave nella lingua attiva, con l'italiano di riserva. */
+/**
+ * Il valore di una chiave nella lingua attiva, con l'italiano di riserva. The
+ * shape is a promise of the caller, not a check: the key is a string, so the
+ * compiler cannot follow it into the catalog. `tests/content-types.test.ts`
+ * checks the lines of the dialogues.
+ */
 export function catalogValue<T>(key: string): T {
   const value = lookup(CATALOGS[active], key) ?? lookup(CATALOGS[DEFAULT_LANG], key);
   if (value === undefined) throw new Error(`[i18n] Testo mancante: ${key}`);
@@ -149,31 +159,36 @@ interface Overlay {
   [key: string]: string | string[] | Overlay | Overlay[] | undefined;
 }
 
-function merge<T>(base: T, overlay: unknown): T {
-  if (overlay === undefined || overlay === null) return base;
-  if (typeof base === "string") return (typeof overlay === "string" ? overlay : base) as T;
+function merge(base: unknown, overlay: unknown): unknown {
+  if (typeof base === "string") return typeof overlay === "string" ? overlay : base;
+  if (!hasFields(base) || !hasFields(overlay)) return base;
   if (Array.isArray(base)) {
-    if (!Array.isArray(overlay)) return base;
-    return (base as unknown[]).map((item, i) => merge(item, (overlay as unknown[])[i])) as T;
+    return Array.isArray(overlay) ? base.map((item, i) => merge(item, overlay[i])) : base;
   }
-  if (base && typeof base === "object") {
-    if (typeof overlay !== "object") return base;
-    const result: Record<string, unknown> = { ...(base as Record<string, unknown>) };
-    for (const [field, value] of Object.entries(base)) {
-      result[field] = merge(value, (overlay as Record<string, unknown>)[field]);
-    }
-    return result as T;
-  }
-  return base;
+  return Object.fromEntries(
+    Object.entries(base).map(([field, value]) => [field, merge(value, overlay[field])]),
+  );
 }
+
+/**
+ * `merge` only puts a string in the place of a string, so the shape stays the
+ * same. The overlays translate texts and never a value of a union (`who`,
+ * `when`): `tests/content-types.test.ts` checks the translated campaign.
+ */
+const translated = <T>(base: T, overlay: unknown): T => merge(base, overlay) as T;
 
 interface CampaignLike {
   title: string;
   rooms: { id: string; mechanisms: { id: string }[] }[];
 }
 
+interface CampaignOverlay {
+  title?: string;
+  rooms?: Record<string, Overlay & { mechanisms?: Record<string, Overlay> }>;
+}
+
 /** Gli overlay delle lingue diverse dall'italiano, per id. */
-const CAMPAIGN_OVERLAYS: Partial<Record<Lang, unknown>> = { en: enCampaign };
+const CAMPAIGN_OVERLAYS: Partial<Record<Lang, CampaignOverlay>> = { en: enCampaign };
 
 /**
  * La campagna nella lingua attiva: struttura, formule e derivate restano
@@ -181,12 +196,7 @@ const CAMPAIGN_OVERLAYS: Partial<Record<Lang, unknown>> = { en: enCampaign };
  * campo per campo. Ciò che manca resta in italiano.
  */
 export function localizeCampaign<T extends CampaignLike>(campaign: T, target = active): T {
-  const overlay = CAMPAIGN_OVERLAYS[target] as
-    | {
-        title?: string;
-        rooms?: Record<string, Overlay & { mechanisms?: Record<string, Overlay> }>;
-      }
-    | undefined;
+  const overlay = CAMPAIGN_OVERLAYS[target];
   if (!overlay) return campaign;
   return {
     ...campaign,
@@ -195,11 +205,11 @@ export function localizeCampaign<T extends CampaignLike>(campaign: T, target = a
       const roomOverlay = overlay.rooms?.[room.id];
       if (!roomOverlay) return room;
       const { mechanisms: mechanismOverlays, ...fields } = roomOverlay;
-      const localized = merge(room, fields);
+      const localized = translated(room, fields);
       return {
         ...localized,
         mechanisms: room.mechanisms.map((mechanism) =>
-          merge(mechanism, mechanismOverlays?.[mechanism.id]),
+          translated(mechanism, mechanismOverlays?.[mechanism.id]),
         ),
       };
     }),

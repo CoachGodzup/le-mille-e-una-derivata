@@ -299,7 +299,8 @@ export function startSurfaces(effect: SurfaceEffect): void {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const target = entry.target as HTMLCanvasElement;
+          const { target } = entry;
+          if (!(target instanceof HTMLCanvasElement)) continue;
           if (entry.isIntersecting && target.isConnected) visible.add(target);
           else visible.delete(target);
           let flat = straight.get(target);
@@ -324,8 +325,8 @@ export function startSurfaces(effect: SurfaceEffect): void {
     );
     /** Starts observing the surfaces not seen yet (the scene can add some later). */
     const discover = (): void => {
-      for (const surface of Array.from(surfaces) as HTMLCanvasElement[]) {
-        if (signatures.has(surface)) continue;
+      for (const surface of Array.from(surfaces)) {
+        if (!(surface instanceof HTMLCanvasElement) || signatures.has(surface)) continue;
         signatures.set(surface, signature(surface));
         observer.observe(surface);
       }

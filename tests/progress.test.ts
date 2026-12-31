@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import campaignData from "../content/campaign.json";
-import type { CampaignData } from "../game/campaign/types";
 import { foundInscriptions, markInscriptionFound } from "../game/progress/inscriptions";
 import { emptyRecord, formatTime, parseRecord, scoreFor } from "../game/progress/progress";
 import { clearEverything, clearGame } from "../game/progress/reset";
 import { RoomProgress } from "../game/progress/room-progress";
 import { markRoundCompleted } from "../game/progress/rounds";
 import { createLocalStore } from "../game/progress/store";
+import type { CampaignData } from "../game/types/campaign";
 import { useMemoryStorage } from "./memory-storage";
 
 const VERSION = "test-1";

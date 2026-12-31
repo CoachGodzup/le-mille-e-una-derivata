@@ -9,11 +9,15 @@ export const PLAYABLE_THEMES: ReadonlySet<Theme> = new Set(
   POOL.filter((exercise) => exercise.demo || exercise.duel).map((exercise) => exercise.theme),
 );
 
+/** Le sale ufficiali della campagna, nell'ordine in cui si giocano (`campaign.md`). */
+export const CHAPTER_IDS = ["c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"] as const;
+export type ChapterId = (typeof CHAPTER_IDS)[number];
+
 /**
  * Temi introdotti da ogni sala ufficiale della campagna (`campaign.md`,
  * sezione 0). Le stanze extra approfondiscono temi già visti e non ne aggiungono.
  */
-export const CHAPTER_THEMES: Record<string, readonly Theme[]> = {
+export const CHAPTER_THEMES: Record<ChapterId, readonly Theme[]> = {
   c0: ["monomi", "polinomi"],
   c1: ["radicali"],
   c2: ["potenze-negative"],
@@ -25,13 +29,10 @@ export const CHAPTER_THEMES: Record<string, readonly Theme[]> = {
   c8: [],
 };
 
-export const CHAPTER_ORDER = Object.keys(CHAPTER_THEMES);
-
 /** Temi visti fino al capitolo indicato, compreso. */
-export function themesSeen(upTo: string): Theme[] {
-  const last = CHAPTER_ORDER.indexOf(upTo);
-  if (last < 0) throw new Error(`capitolo sconosciuto: ${upTo}`);
-  return [...new Set(CHAPTER_ORDER.slice(0, last + 1).flatMap((id) => CHAPTER_THEMES[id] ?? []))];
+export function themesSeen(upTo: ChapterId): Theme[] {
+  const seen = CHAPTER_IDS.slice(0, CHAPTER_IDS.indexOf(upTo) + 1);
+  return [...new Set(seen.flatMap((id) => CHAPTER_THEMES[id]))];
 }
 
 /**
@@ -51,4 +52,4 @@ export function duelThemes(seen: readonly Theme[], teacher: readonly Theme[] | n
  * 19 dicembre 2026; prima veniva dopo il Bazar e poi dopo gli Ingranaggi). Così
  * nel mazzo entrano anche k·eˣ e k·ln x, senza funzioni composte.
  */
-export const DUEL_AFTER = "c5";
+export const DUEL_AFTER = "c5" satisfies ChapterId;
