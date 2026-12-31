@@ -7,8 +7,8 @@ import { t } from "../../shared/i18n";
 import { mountKeyboard, readAnswer } from "../../shared/keyboard";
 
 const FEEDBACK_MS = 1800;
-/** Quanto resta acceso il lampo prima di sfumare. */
-const FLASH_MS = 420;
+/** How long the frame keeps the verdict colour: as long as the halo (`duel-halo` in `tablet.css`). */
+const FLASH_MS = 750;
 /** Quanti termini già giocati restano scritti sotto quello nuovo. */
 const CHAIN_LENGTH = 4;
 
