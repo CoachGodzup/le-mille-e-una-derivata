@@ -1,7 +1,7 @@
 {
   "format": ["typescript", "javascript", "css", "python", "bash"],
   "ignore": ["**/*.stories.ts", "**/themes/**"],
-  "ignorePattern": ["(?s)import\\s[^;]*?;"],
+  "ignorePattern": ["import\\s[^;]*?\\sfrom\\s+\"[^\"]+\";"],
   "minTokens": 50,
   "reporters": ["console"],
   "noTips": true
