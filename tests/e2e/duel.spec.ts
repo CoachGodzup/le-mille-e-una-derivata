@@ -4,7 +4,8 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 async function openDuel(page: Page): Promise<Locator> {
   await page.goto("/?stanza=specchi&anteprima&duello");
   const next = page.locator("dialog.arrival .book-next");
-  await expect(next).toBeVisible();
+  // The first test of the suite: the server may still be preparing the modules.
+  await expect(next).toBeVisible({ timeout: 30_000 });
   while (await next.isVisible()) await next.click();
   const duel = page.locator("dialog.duel");
   await expect(duel.locator(".duel-play")).toHaveClass(/is-live/, { timeout: 10_000 });

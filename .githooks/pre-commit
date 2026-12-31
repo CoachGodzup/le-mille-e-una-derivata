@@ -19,6 +19,12 @@ staged '*.ts' '*.js' '*.mjs' |
   xargs -0 sh -c '[ $# -eq 0 ] || npx --no-install eslint --config eslint.commit.config.js \
     --suppressions-location .githooks/accepted-casts.json --max-warnings 0 --no-warn-ignored "$@"' _ || status=1
 
+# ESLint legge i cast accettati dal disco: se il file non è nel commit, il controllo non vale.
+if ! git diff --quiet -- .githooks/accepted-casts.json; then
+  echo "pre-commit: aggiungi al commit .githooks/accepted-casts.json (git add)." >&2
+  status=1
+fi
+
 if [ $status -ne 0 ]; then
   echo "pre-commit: commit fermato, correggi i file qui sopra." >&2
   echo "Cast (no-unsafe-type-assertion): usa un tipo migliore; se è inevitabile, npm run lint:casts:accept." >&2
