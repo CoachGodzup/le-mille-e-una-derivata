@@ -4,6 +4,8 @@ What changed in each published version of the game, written for people who play
 or teach with it. Earlier versions are in the
 [GitHub Releases](https://github.com/CoachGodzup/palazzo_derivate/releases).
 
+## v0.18.0
+
 ## v0.17.0
 
 - If the saved result of the duel is damaged, the Vizier challenges the thief again instead of taking it as played.
