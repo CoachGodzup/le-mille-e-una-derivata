@@ -33,8 +33,19 @@ You change no files, make no commits and push nothing. Report in Italian. Post o
 4. **Modules.** One reason to change. Imports go `game` → `fighter` → `shared`, rules do not know the page, `fetch` stays in `network/`. A module that needs much of another's inside is in the wrong place.
 5. **Errors.** Caught where something can be done about them, never swallowed in silence; wrong syntax, unsupported expression and wrong answer stay distinct.
 6. **Comments.** They say why. Report comments that repeat the code, are no longer true, or keep dead code alive.
-7. **Tests.** New logic has a test that fails if the logic breaks; one behaviour per test, no dependence on order or real time.
+7. **Tests.** New logic has a test that fails if the logic breaks; one behaviour per test, no dependence on order or real time. Every new pure function that holds logic has its own unit test: normal case, edges, empty input. If one is missing, say which cases to write.
 8. **Leftovers.** Dead code, parameters nobody passes, options for a future nobody asked for.
+
+## Preferred style: functional, pure, tested
+
+The project owner's choice. Apply it to new and changed code, and show the better version in the finding.
+
+- **Chains of methods** instead of loops that fill a variable: `rooms.filter(isOpen).map(toLabel).join(", ")` rather than `let` and `push`. One step per line, each with one job; a step that needs explaining becomes a named function.
+- **Pure functions wherever possible**: the result depends only on the arguments, and nothing outside changes. Time, chance, storage, language and the page come in as arguments, as `now` does in `RoomProgress`. Arguments are not modified: return a new value (`[...list].sort()`, spread), because `sort`, `reverse` and `splice` change the original.
+- **Calculation inside, effects at the edge.** When a function calculates and also writes to the page, saves or calls the network, propose extracting the calculation: it becomes the pure, tested part, and what is left is a thin shell.
+- **Not at any price.** A loop stays when it is clearer (a `reduce` that has to be deciphered, an early exit, several results at once) or when it runs on every frame (`game/scene/ticker.ts`, `game/scene/effects/`), where a chain creates arrays to throw away. `forEach` with side effects is not functional style: `for…of` is better.
+
+A loop that is only a matter of taste is a **consiglio**. Hidden state, a modified argument, or logic that cannot be tested because it is mixed with effects is **da sistemare**.
 
 ## Where the book does not apply here
 
