@@ -182,6 +182,30 @@ Decisions of 30 December 2026.
   concurrency, dependencies), not a tool for types: besides the weight, every
   module would have to change style.
 
+## Clean code and duplicates
+
+Decisions of 31 December 2026.
+
+- **A reviewer, not a gate.** The agent `.claude/agents/clean-code.md` reports and
+  changes nothing. Neither CI nor the commit hook counts duplicates: a tool finds
+  the same text, and only a reader can tell whether it is the same knowledge.
+- **Functional style is preferred**: chains of methods, pure functions with a
+  unit test each, effects kept at the edge. A shared function has a comment: its
+  first sentence is what the function index shows and searches, and `{@link …}`
+  points to the related ones. Loops stay where they are clearer and
+  in code that runs on every frame.
+- **jscpd is not a dependency.** The skill `find-duplicates` runs it through `npx`
+  at a fixed version, with its settings beside the skill. It compares the branch
+  with `pre-release` and shows only the new copies. SVG and HTML are left out,
+  because they repeat by nature.
+- **The function index is not a file.** `scripts/function-index.mjs` reads the
+  source on every run: a committed list would go out of date and cause conflicts
+  between branches. `--same-name` finds what jscpd cannot, the same helper written
+  twice in different words.
+- **The library is several places, each with one subject** (`shared/`,
+  `game/scene/svg.ts`, `game/rooms/parts/`), not one `utils` file. A function moves
+  there when a second module needs it.
+
 ## Copertura
 
 Decisione del 23 dicembre 2026. `npm run test:coverage` (o `make copertura`)

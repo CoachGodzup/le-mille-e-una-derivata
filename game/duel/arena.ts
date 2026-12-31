@@ -174,16 +174,18 @@ class Arena {
     gameAudio.play(won ? "unlock" : "wrong");
     this.card.dataset.state = "result";
     this.board.hide();
-    this.verdict.show({
-      won,
-      sealKept: !won && record.migliore === "vinto",
-      correct,
-      maxCombo,
-      seconds: won ? Math.max(1, Math.round(battle.elapsed / 1000)) : this.options.settings.seconds,
-      missing: Math.floor(-bag / tuning.pull) + 1,
-      attempts: record.tentativi,
-      improved,
-    });
+    const numbers = { correct, maxCombo, attempts: record.tentativi, improved };
+    this.verdict.show(
+      won
+        ? { ...numbers, won, seconds: Math.max(1, Math.round(battle.elapsed / 1000)) }
+        : {
+            ...numbers,
+            won,
+            seconds: this.options.settings.seconds,
+            sealKept: record.migliore === "vinto",
+            missing: Math.floor(-bag / tuning.pull) + 1,
+          },
+    );
   }
 
   private close(outcome: DuelOutcome): void {

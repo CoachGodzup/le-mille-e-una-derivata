@@ -5,6 +5,7 @@ import visirFigure from "../assets/personaggi/visir.webp";
 import loggiaPlate from "../assets/tavole/torre.webp";
 import { PORTRAITS, speakerName } from "../story/dialogue";
 import { BAG_SVG, CORNERS, THIEF_AVATAR, banner } from "./ornaments";
+import type { Improved } from "./record";
 
 /** Il dialogo dell'arena, già nella pagina ma ancora chiuso. */
 export function createArenaDialog(seconds: number): HTMLDialogElement {
@@ -90,7 +91,7 @@ function keyboardButton(mode: "matematica" | "dispositivo"): string {
   return `<button type="button" data-mode="${mode}" aria-pressed="${math}" aria-label="${label}" title="${title}"><span class="duel-switch-icon" aria-hidden="true">${math ? "∑" : "Aa"}</span><span class="duel-switch-label" aria-hidden="true">${label}</span></button>`;
 }
 
-const stat = (name: string): string =>
+const stat = (name: keyof Improved): string =>
   `<p class="duel-stat" data-stat="${name}"><b></b><small></small></p>`;
 
 const verdict = (): string => `

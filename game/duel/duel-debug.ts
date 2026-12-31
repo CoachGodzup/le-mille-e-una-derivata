@@ -5,7 +5,13 @@
  * apre il duello. Strumento di revisione: testi solo in italiano, come la
  * barra dell'anteprima.
  */
-import { DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../../fighter/duel";
+import {
+  DUEL_LEVEL_NAMES,
+  DUEL_LEVELS,
+  DUEL_SECONDS,
+  isDuelOutcome,
+  type DuelLevel,
+} from "../../fighter/duel";
 import { query } from "../../shared/dom";
 import { clearSession, saveSession, sessionSettings } from "../config/session";
 import { duelRecord, forceDuelOutcome, resetDuel, sealWon } from "./record";
@@ -38,12 +44,9 @@ function render(panel: HTMLElement): void {
       <legend>Sessione (come dal pannello docente)</legend>
       <label><input type="checkbox" name="enabled" ${session.duel.enabled ? "checked" : ""} /> Duello acceso</label>
       <label>Bonus
-        <select name="level">${Object.keys(DUEL_LEVELS)
-          .map(
-            (level) =>
-              `<option ${level === session.duel.level ? "selected" : ""}>${level}</option>`,
-          )
-          .join("")}</select>
+        <select name="level">${DUEL_LEVEL_NAMES.map(
+          (level) => `<option ${level === session.duel.level ? "selected" : ""}>${level}</option>`,
+        ).join("")}</select>
       </label>
       <label>Durata
         <select name="seconds">${DUEL_SECONDS.map(
@@ -71,27 +74,25 @@ export function duelDebugTool(): HTMLButtonElement {
   document.body.append(panel);
 
   const save = (): void => {
-    const form = (name: string) =>
-      query<HTMLInputElement & HTMLSelectElement>(panel, `[name="${name}"]`);
     const settings = sessionSettings();
-    settings.duel.enabled = form("enabled").checked;
-    settings.duel.level = form("level").value as DuelLevel;
-    settings.duel.seconds = Number(form("seconds").value);
+    const { value: chosen } = query<HTMLSelectElement>(panel, '[name="level"]');
+    settings.duel.enabled = query<HTMLInputElement>(panel, '[name="enabled"]').checked;
+    settings.duel.level = DUEL_LEVEL_NAMES.find((level) => level === chosen) ?? settings.duel.level;
+    settings.duel.seconds = Number(query<HTMLSelectElement>(panel, '[name="seconds"]').value);
     saveSession(settings);
     render(panel);
   };
 
   panel.addEventListener("change", save);
   panel.addEventListener("click", (event) => {
-    const action = (event.target as HTMLElement).closest<HTMLElement>("[data-action]")?.dataset
-      .action;
+    if (!(event.target instanceof Element)) return;
+    const action = event.target.closest<HTMLElement>("[data-action]")?.dataset.action;
     if (!action) return;
     if (action === "close") panel.hidden = true;
     else if (action === "default-session") clearSession();
     else if (action === "reset") resetDuel();
-    else if (action === "vinto" || action === "perso" || action === "saltato") {
-      forceDuelOutcome(action);
-    } else if (action === "open") {
+    else if (isDuelOutcome(action)) forceDuelOutcome(action);
+    else if (action === "open") {
       panel.hidden = true;
       void startDuel({ onDone: () => undefined });
       return;
