@@ -63,7 +63,6 @@ import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
 import sunOrange from "../assets/sky/sun-orange.png";
-import type { SceneDefinition } from "../scene/scene";
 import {
   INK,
   arch,
@@ -77,6 +76,7 @@ import {
   shadow,
   stroked,
 } from "../scene/svg";
+import type { Placement, SceneDefinition, SceneKind } from "../types/scene";
 import { FLOOR } from "./parts/floor";
 import { skyView } from "./parts/sky";
 
@@ -394,12 +394,8 @@ function background(): string {
 
 /* --- Fasci di luce --------------------------------------------------------- */
 
-interface Place {
-  x: number;
-  y: number;
-  scale: number;
-}
-type Places = Record<string, Place>;
+type MirrorKind = SceneKind<"mirrors">;
+type Places = Record<MirrorKind, Placement>;
 
 const LANDSCAPE_PLACES: Places = {
   echoes: { x: AXIS, y: 0, scale: 1 },
@@ -415,7 +411,7 @@ const PORTRAIT_PLACES: Places = {
 };
 
 /** Fascio dallo specchio (coordinate del meccanismo) al sigillo, per un layout. */
-function beamPolygon(place: Place, from: { x: number; y: number }): string {
+function beamPolygon(place: Placement, from: { x: number; y: number }): string {
   const tx = (SEAL.x - place.x) / place.scale;
   const ty = (SEAL.y - place.y) / place.scale;
   const dx = tx - from.x;
@@ -442,10 +438,9 @@ function beamPolygon(place: Place, from: { x: number; y: number }): string {
 }
 
 /** Il fascio del meccanismo `kind`: due versioni, una per layout, mostrata da `data-layout`. */
-function beam(kind: string, from: { x: number; y: number }, delay = 0): string {
+function beam(kind: MirrorKind, from: { x: number; y: number }, delay = 0): string {
   const land = LANDSCAPE_PLACES[kind];
   const port = PORTRAIT_PLACES[kind];
-  if (!land || !port) return "";
   return group(
     "when-on",
     group(
@@ -702,7 +697,7 @@ function echoes(): string {
   );
 }
 
-export const MIRRORS: SceneDefinition = {
+export const MIRRORS: SceneDefinition<MirrorKind> = {
   layouts: {
     landscape: {
       focus: { x: 150, y: 70, width: 980, height: 590 },
@@ -715,7 +710,6 @@ export const MIRRORS: SceneDefinition = {
   },
   background,
   artwork: { echoes, facets, shattered, twin },
-  layers: ["echoes", "facets", "shattered", "twin"],
   icons: {
     facets: icon(iconFacets),
     shattered: icon(paneCracked),

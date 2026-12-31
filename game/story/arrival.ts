@@ -9,9 +9,10 @@
  */
 import { catalogValue, t } from "../../shared/i18n";
 import { lazy } from "../../shared/lazy";
+import type { DialogueLine } from "../types/dialogue";
 import { withLoader } from "../ui/loader";
 import { loadPicture } from "./book";
-import { figuresIn, showDialogue, type DialogueLine } from "./dialogue";
+import { figuresIn, showDialogue } from "./dialogue";
 
 /** Le battute dell'arrivo nella lingua del gioco (`story.arrival.lines`). */
 export const arrivalLines = (): DialogueLine[] =>

@@ -43,8 +43,8 @@ import gemGreen from "../assets/treasure/gem_verde.svg";
 import ladder from "../assets/treasure/ladder_mid.svg";
 import rock from "../assets/treasure/rock_center.svg";
 import { torch } from "../scene/effects/torch";
-import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, icon, image, tiled } from "../scene/svg";
+import type { SceneDefinition, SceneKind } from "../types/scene";
 import { ROWS, rowY, VANISH } from "./parts/checker-floor";
 import { FLOOR } from "./parts/floor";
 import { sky } from "./parts/sky";
@@ -583,7 +583,7 @@ function sesame(): string {
   );
 }
 
-export const TREASURE: SceneDefinition = {
+export const TREASURE: SceneDefinition<SceneKind<"treasure">> = {
   layouts: {
     landscape: {
       focus: { x: 90, y: 70, width: 1100, height: 590 },
@@ -605,8 +605,7 @@ export const TREASURE: SceneDefinition = {
     },
   },
   background,
-  artwork: { sesame, chest, scale, casket },
-  layers: ["sesame", "chest", "casket", "scale"],
+  artwork: { sesame, chest, casket, scale },
   icons: {
     chest: icon(chestClosed),
     scale: icon(beam),

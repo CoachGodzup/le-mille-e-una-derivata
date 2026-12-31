@@ -48,25 +48,21 @@ import gearTeal from "../assets/tower/kenney/gear_teal.svg";
 import weight from "../assets/tower/kenney/weight.svg";
 import ladder from "../assets/treasure/ladder_mid.svg";
 import { torch } from "../scene/effects/torch";
-import type { SceneDefinition } from "../scene/scene";
 import { at, group, icon, image, tiled } from "../scene/svg";
+import type { LayoutName, Placement, SceneDefinition, SceneKind } from "../types/scene";
 import { FLOOR } from "./parts/floor";
 import { portalFrame } from "./parts/portal";
 import { sky } from "./parts/sky";
 
-interface Place {
-  x: number;
-  y: number;
-  scale: number;
-}
-type FloorKind = "pair" | "eccentric" | "root";
+const FLOOR_KINDS = ["eccentric", "root", "pair"] as const;
+type FloorKind = (typeof FLOOR_KINDS)[number];
 
 /**
  * Dove stanno i tre meccanismi a terra: tutti sul pavimento, con i piedi
  * alla stessa quota, così lo sfondo sa dove stendere l'albero di
  * trasmissione e le cinghie.
  */
-const PLACES: Record<"landscape" | "portrait", Record<FloorKind, Place>> = {
+const PLACES: Record<LayoutName, Record<FloorKind, Placement>> = {
   landscape: {
     eccentric: { x: 262, y: 582, scale: 0.84 },
     root: { x: 495, y: 582, scale: 0.84 },
@@ -308,24 +304,22 @@ function windowFrames(): string {
  * meccanismi: una cinghia sale da una puleggia dell'albero al perno di
  * ognuno. È tutta una macchina: ogni ruota ne trascina un'altra.
  */
-function drive(layout: "landscape" | "portrait"): string {
+function drive(layout: LayoutName): string {
   const places = PLACES[layout];
   const axle = places.pair.y + 14;
   const xs = Object.values(places).map((p) => p.x);
   const [x1, x2] = [Math.min(...xs) - 60, Math.max(...xs) + 60];
-  const belts = (Object.keys(DRIVE) as FloorKind[])
-    .map((kind) => {
-      const place = places[kind];
-      const hx = place.x + DRIVE[kind].x * place.scale;
-      const hy = place.y + DRIVE[kind].y * place.scale;
-      const belt = `M ${hx - 9} ${hy} L ${hx - 14} ${axle} M ${hx + 9} ${hy} L ${hx + 14} ${axle}`;
-      return (
-        `<path d="${belt}" stroke="#3a2418" stroke-width="7" stroke-linecap="round"/>` +
-        `<path d="${belt}" stroke="#8a4a2a" stroke-width="3" stroke-linecap="round"/>` +
-        `<rect x="${hx - 13}" y="${axle - 11}" width="26" height="22" rx="6" fill="#b07a2a" stroke="#3a2418" stroke-width="4"/>`
-      );
-    })
-    .join("");
+  const belts = FLOOR_KINDS.map((kind) => {
+    const place = places[kind];
+    const hx = place.x + DRIVE[kind].x * place.scale;
+    const hy = place.y + DRIVE[kind].y * place.scale;
+    const belt = `M ${hx - 9} ${hy} L ${hx - 14} ${axle} M ${hx + 9} ${hy} L ${hx + 14} ${axle}`;
+    return (
+      `<path d="${belt}" stroke="#3a2418" stroke-width="7" stroke-linecap="round"/>` +
+      `<path d="${belt}" stroke="#8a4a2a" stroke-width="3" stroke-linecap="round"/>` +
+      `<rect x="${hx - 13}" y="${axle - 11}" width="26" height="22" rx="6" fill="#b07a2a" stroke="#3a2418" stroke-width="4"/>`
+    );
+  }).join("");
   return group(
     `tw-drive only-${layout}`,
     `<line x1="${x1}" y1="${axle}" x2="${x2}" y2="${axle}" stroke="#3a2418" stroke-width="11" stroke-linecap="round"/>` +
@@ -626,7 +620,7 @@ function great(): string {
   );
 }
 
-export const TOWER: SceneDefinition = {
+export const TOWER: SceneDefinition<SceneKind<"tower">> = {
   layouts: {
     landscape: {
       focus: { x: 150, y: 70, width: 980, height: 590 },
@@ -638,8 +632,7 @@ export const TOWER: SceneDefinition = {
     },
   },
   background,
-  artwork: { great, pair, eccentric, root },
-  layers: ["great", "eccentric", "root", "pair"],
+  artwork: { great, eccentric, root, pair },
   icons: {
     pair: icon(gearBrass),
     eccentric: icon(gearTeal),

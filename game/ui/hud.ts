@@ -1,6 +1,6 @@
 /** La barra in alto: punteggio, stelle, lingua, menu e i due «ricomincia». */
 import { byId } from "../../shared/dom";
-import { LANGS, lang, setLang, t, type Lang } from "../../shared/i18n";
+import { LANGS, lang, setLang, t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
 import type { Game } from "../game";
 import { askConfirmation } from "./confirm";
@@ -62,8 +62,8 @@ export function renderHud({ room, progress }: Game): void {
  */
 function mountLanguage(): void {
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-lang]")) {
-    const choice = button.dataset.lang as Lang;
-    if (!LANGS.includes(choice)) continue;
+    const choice = LANGS.find((name) => name === button.dataset.lang);
+    if (!choice) continue;
     button.setAttribute("aria-pressed", String(choice === lang()));
     button.addEventListener("click", () => setLang(choice));
   }
@@ -91,7 +91,8 @@ function mountMenu(): void {
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   byId("hud-more").addEventListener("click", () => setOpen(false));
   document.addEventListener("click", (event) => {
-    if (!actions.contains(event.target as Node)) setOpen(false);
+    const inside = event.target instanceof Node && actions.contains(event.target);
+    if (!inside) setOpen(false);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setOpen(false);

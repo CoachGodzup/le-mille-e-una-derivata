@@ -1,16 +1,8 @@
 /** I progressi di una sala: forma, controllo dei dati salvati e punteggio. */
+import { countFrom, isFiniteNumber, isObject } from "../../shared/guards";
 import { mainMechanisms } from "../campaign/campaign";
-import type { Room } from "../campaign/types";
-
-export interface MechanismProgress {
-  solved: boolean;
-  attempts: number;
-  errors: number;
-  hintsUsed: number;
-  startedAt: number | null;
-  completedAt: number | null;
-  score: number;
-}
+import type { Mechanism, Room } from "../types/campaign";
+import type { MechanismProgress } from "../types/progress";
 
 /** I progressi dei meccanismi di una sala, per `id`. */
 export type RoomRecord = Record<string, MechanismProgress>;
@@ -19,12 +11,6 @@ export type RoomRecord = Record<string, MechanismProgress>;
 export interface SavedRoom {
   version: string;
   mechanisms: RoomRecord;
-}
-
-/** Lo stesso dato prima del controllo: può essere vecchio o manomesso. */
-interface UntrustedRoom {
-  version?: unknown;
-  mechanisms?: Record<string, Partial<Record<keyof MechanismProgress, unknown>> | null>;
 }
 
 export const MECHANISM_MAX_SCORE = 100;
@@ -47,34 +33,35 @@ export function emptyRecord(room: Room): RoomRecord {
   );
 }
 
-function counter(value: unknown): number {
-  return typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+const timestamp = (value: unknown): number | null =>
+  isFiniteNumber(value) && value > 0 ? value : null;
+
+/** Checks the saved progress of a mechanism field by field: what makes no sense starts from zero. */
+function parseProgress(raw: unknown, { hints }: Mechanism): MechanismProgress {
+  if (!isObject(raw)) return emptyProgress();
+  return {
+    solved: raw.solved === true,
+    attempts: countFrom(raw.attempts),
+    errors: countFrom(raw.errors),
+    hintsUsed: Math.min(countFrom(raw.hintsUsed), hints.length),
+    startedAt: timestamp(raw.startedAt),
+    completedAt: timestamp(raw.completedAt),
+    score: Math.min(MECHANISM_MAX_SCORE, countFrom(raw.score)),
+  };
 }
 
-function timestamp(value: unknown): number | null {
-  return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
-}
-
-/** Controlla campo per campo un salvataggio: ciò che non torna riparte da zero. */
+/** The progress of a room from a save; everything starts from zero if the contents have changed. */
 export function parseRecord(raw: unknown, room: Room, version: string): RoomRecord {
-  const record = emptyRecord(room);
-  if (!raw || typeof raw !== "object") return record;
-  const saved = raw as UntrustedRoom;
-  if (saved.version !== version || !saved.mechanisms) return record;
-  for (const mechanism of mainMechanisms(room)) {
-    const candidate = saved.mechanisms[mechanism.id];
-    if (!candidate || typeof candidate !== "object") continue;
-    record[mechanism.id] = {
-      solved: candidate.solved === true,
-      attempts: counter(candidate.attempts),
-      errors: counter(candidate.errors),
-      hintsUsed: Math.min(counter(candidate.hintsUsed), mechanism.hints.length),
-      startedAt: timestamp(candidate.startedAt),
-      completedAt: timestamp(candidate.completedAt),
-      score: Math.min(MECHANISM_MAX_SCORE, counter(candidate.score)),
-    };
+  if (!isObject(raw) || raw.version !== version || !isObject(raw.mechanisms)) {
+    return emptyRecord(room);
   }
-  return record;
+  const saved = raw.mechanisms;
+  return Object.fromEntries(
+    mainMechanisms(room).map((mechanism) => [
+      mechanism.id,
+      parseProgress(saved[mechanism.id], mechanism),
+    ]),
+  );
 }
 
 /**

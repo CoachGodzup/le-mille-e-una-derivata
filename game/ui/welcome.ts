@@ -2,10 +2,10 @@
 import { byId } from "../../shared/dom";
 import { quote } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
-import type { RoomLine } from "../campaign/types";
 import type { Game } from "../game";
 import { PORTRAITS, portrait, speakerName } from "../story/dialogue";
 import { linesFor } from "../story/lines";
+import type { RoomLine } from "../types/campaign";
 
 const enteredKey = ({ room }: Game): string => `palazzo-derivate:gioco-entered:${room.slug}`;
 

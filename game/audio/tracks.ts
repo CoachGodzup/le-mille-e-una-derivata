@@ -5,6 +5,8 @@
  * codice li trova da sé.
  */
 
+import type { Room, RoomSlug, RoomTheme } from "../types/campaign";
+
 /** Stato della stanza per il suono d'ambiente: meccanismi spenti o stanza riaccesa. */
 export type AmbientState = "spento" | "acceso";
 
@@ -48,12 +50,7 @@ const AMBIENT_FILES = byName(
 );
 
 /** Quel che serve di una stanza per sceglierne i suoni d'ambiente. */
-export interface AmbientRoom {
-  slug: string;
-  theme: string;
-  /** Fondo condiviso da più stanze, per esempio `chiusa` per le sale al chiuso. */
-  ambient?: string;
-}
+export type AmbientRoom = Pick<Room, "slug" | "theme" | "ambient">;
 
 /**
  * Fondo d'ambiente di un capitolo in uno stato: `ambient/<slug>-<stato>.mp3`,
@@ -94,7 +91,11 @@ export function ambientTracks(
  * Brano di un capitolo: `music/<slug>.mp3`, altrimenti quello del suo tema
  * (`music/<tema>.mp3`), altrimenti il brano comune `music/palazzo.mp3`.
  */
-export function musicFor(slug: string, theme: string, files = MUSIC_FILES): string | undefined {
+export function musicFor(
+  slug: RoomSlug,
+  theme: RoomTheme,
+  files = MUSIC_FILES,
+): string | undefined {
   return files.get(slug) ?? files.get(theme) ?? files.get("palazzo");
 }
 

@@ -12,7 +12,8 @@ mutevole:
 
 1. **Regole e dati** (`campaign/`, `progress/`, `network/`, `verification/`): capitoli
    e percorso, progressi e punteggio, rete, verifica. Non toccano la pagina e si
-   provano con test unitari; ESLint vieta loro di importare il resto.
+   provano con test unitari; ESLint vieta loro di importare il resto, tranne il
+   vocabolario comune di `game/types/` (`testing.md`, section "Types").
 2. **Pagina** (`ui/`): un modulo per parte visibile. `mountX` collega gli eventi
    una volta sola, `renderX` ridisegna dallo stato; le conseguenze delle azioni
    escono come funzioni ricevute da chi monta.

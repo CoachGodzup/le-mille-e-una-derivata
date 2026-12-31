@@ -2,16 +2,8 @@
  * Dove si va: quale sala si apre, quale viene dopo, quando si passa dal duello
  * e dal tesoro. Solo funzioni pure: la pagina si cambia in `flow/travel.ts`.
  */
+import { LOGGIA, type PageSlug, type Room, type RoomId } from "../types/campaign";
 import type { Campaign } from "./campaign";
-import type { Room } from "./types";
-
-/**
- * La loggia del Visir (`?stanza=loggia`): la stanza del duello, fra la Galleria
- * degli Specchi e il capitolo successivo. La sala si chiude col suo passaggio
- * come le altre e porta qui; la loggia apre il duello e, finito, prosegue. Usa
- * la scena della sala (già accesa) dietro l'arena.
- */
-export const LOGGIA = "loggia";
 
 /** Quello che è successo finora nella partita. */
 export interface Journey {
@@ -19,11 +11,11 @@ export interface Journey {
   /** Il ladro ha vinto il sigillo del Visir. */
   sealWon(): boolean;
   /** La sala ha il duello e il duello non è ancora stato giocato. */
-  duelDue(roomId: string): boolean;
+  duelDue(roomId: RoomId): boolean;
 }
 
 export type Destination =
-  | { to: "room"; slug: string }
+  | { to: "room"; slug: PageSlug }
   /** L'ultima tavola della demo. */
   | { to: "demo-end" }
   | { to: "stay" };

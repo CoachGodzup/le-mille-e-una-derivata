@@ -44,7 +44,6 @@ import pestello from "../assets/kitchen/pestello-legno.svg";
 import cloud from "../assets/sky/cloud2.png";
 import dado from "../assets/tower/arch/dado.png";
 import { steamSurface } from "../scene/effects/steam";
-import type { SceneDefinition } from "../scene/scene";
 import {
   INK,
   at,
@@ -58,6 +57,7 @@ import {
   shadow,
   tiled,
 } from "../scene/svg";
+import type { SceneDefinition, SceneKind } from "../types/scene";
 import { SCALES_ICON, scales } from "./parts/balance-art";
 import { checkerFloor } from "./parts/checker-floor";
 import { flame } from "./parts/flame";
@@ -669,7 +669,7 @@ function ovenMechanism(): string {
   );
 }
 
-export const KITCHEN: SceneDefinition = {
+export const KITCHEN: SceneDefinition<SceneKind<"kitchen">> = {
   layouts: {
     landscape: {
       focus: { x: 60, y: 20, width: 1160, height: 640 },
@@ -694,10 +694,9 @@ export const KITCHEN: SceneDefinition = {
   artwork: {
     oven: ovenMechanism,
     pot: () => group("bounce", potMechanism()),
-    mortar: () => group("bounce", mortarMechanism()),
     balance: () => group("bounce", balanceMechanism()),
+    mortar: () => group("bounce", mortarMechanism()),
   },
-  layers: ["oven", "pot", "balance", "mortar"],
   icons: {
     pot: icon(pentola),
     balance: icon(SCALES_ICON),

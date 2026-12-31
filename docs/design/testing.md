@@ -150,6 +150,18 @@ Decisions of 30 December 2026.
 - **The compiler and ESLint enforce the types, not a library.** The agent
   `.claude/agents/type-smith.md` designs them: unions instead of `string`, no
   impossible states, `unknown` at the borders, no unproven casts.
+- **`game/types/` holds the shared vocabulary**: closed lists of values, the
+  types that come from them and their guards, one file per subject. A type goes
+  there when at least two folders use it; the options and events of a single
+  module stay beside it. A folder with every type would become a store that
+  everything imports, far from the code that explains each type. It contains no
+  logic, and ESLint lets it import only `shared/` and `fighter/`. Generic guards
+  for unknown data are in `shared/guards.ts`.
+- **The two JSON files of the contents are cast once and proved by a test.** The
+  compiler reads their strings as `string`. `tests/content-types.test.ts` checks
+  `campaign.json` (in both languages), the dialogues of the catalogs and
+  `fighter.json` against the same lists the types come from.
+  `tests/scene-types.test.ts` holds the values that must not compile.
 - **The commit hook stops new casts, CI only warns.** The hook runs ESLint with
   `eslint.commit.config.js`: the project's rules plus `no-unsafe-type-assertion`.
   `npm run lint` keeps `eslint.config.js`, and CI runs `npm run lint:casts` as a

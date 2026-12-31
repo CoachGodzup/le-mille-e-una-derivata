@@ -40,9 +40,11 @@ import torre from "../assets/tavole/torre.webp";
 import visir from "../assets/tavole/visir.webp";
 import { gameAudio } from "../audio/engine";
 import { musicFile } from "../audio/tracks";
+import type { RoomSlug } from "../types/campaign";
+import type { DialogueLine } from "../types/dialogue";
 import { loadArrivalFigures, showArrival } from "./arrival";
 import { loadPicture, showTale, type TalePlate } from "./book";
-import { showDialogue, type DialogueLine } from "./dialogue";
+import { showDialogue } from "./dialogue";
 
 const SEEN_KEY = "palazzo-derivate:prologo-visto";
 
@@ -87,7 +89,7 @@ const creditsPicture = (): { image: string; alt: string } => ({
 const prologuePlates = (): TalePlate[] => withImages("story.prologue.plates", PROLOGUE_IMAGES);
 
 /** La tavola di ogni passaggio, per slug del capitolo appena finito. */
-const PASSAGE_IMAGES: Record<string, string> = {
+const PASSAGE_IMAGES: Record<RoomSlug, string | null> = {
   corte,
   cucina,
   fontane,
@@ -98,15 +100,17 @@ const PASSAGE_IMAGES: Record<string, string> = {
   osservatorio,
   tesoro,
   madrasa,
+  // The Time Chamber ends with the finale, which has its own plates.
+  camera: null,
 };
 
-function passagePlate(slug: string): { image: string; alt: string } | undefined {
+function passagePlate(slug: RoomSlug): { image: string; alt: string } | undefined {
   const image = PASSAGE_IMAGES[slug];
   return image ? { image, alt: t(`story.passage.plates.${slug}`) } : undefined;
 }
 
 export interface PassageRoom {
-  slug: string;
+  slug: RoomSlug;
   number: number;
   outro: string;
   /** Il dialogo a sala completata, se c'è. */

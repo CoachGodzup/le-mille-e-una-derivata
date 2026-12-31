@@ -43,9 +43,9 @@ import gearCopper from "../assets/tower/kenney/gear_copper.svg";
 import star from "../assets/tower/kenney/star.svg";
 import { musicFile } from "../audio/tracks";
 import { sandSurface } from "../scene/effects/sand";
-import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, image, imageCentered, line, rect, shadow } from "../scene/svg";
 import { subscribe } from "../scene/ticker";
+import type { Placement, SceneDefinition, SceneKind } from "../types/scene";
 import { FLOOR } from "./parts/floor";
 import { sky, skyline, skyPlane } from "./parts/sky";
 
@@ -61,12 +61,18 @@ const CRIMSON = "#d3202a";
 /** L'arco a ferro di cavallo del portale della clessidra: centro e raggio medio. */
 const ARCH = { cx: 640, cy: 205 };
 
-/** I sei sigilli negli stipiti del portale: tre a sinistra, tre a destra, dall'alto. */
-const SEALS = ["seal-gear", "seal-sand", "seal-orbit", "seal-flame", "seal-mirror", "seal-water"];
-const SEAL_ROWS = [300, 386, 472];
-const SEAL_PLACES = Object.fromEntries(
-  SEALS.map((kind, i) => [kind, { x: i < 3 ? 488 : 792, y: SEAL_ROWS[i % 3], scale: 0.86 }]),
-);
+type TimeKind = SceneKind<"time">;
+type SealKind = Exclude<TimeKind, "hourglass">;
+
+/** The six seals on the jambs of the portal: three on the left, three on the right, from the top. */
+const SEAL_PLACES: Record<SealKind, Placement> = {
+  "seal-gear": { x: 488, y: 300, scale: 0.86 },
+  "seal-sand": { x: 488, y: 386, scale: 0.86 },
+  "seal-orbit": { x: 488, y: 472, scale: 0.86 },
+  "seal-flame": { x: 792, y: 300, scale: 0.86 },
+  "seal-mirror": { x: 792, y: 386, scale: 0.86 },
+  "seal-water": { x: 792, y: 472, scale: 0.86 },
+};
 
 /** Numeri pseudo-casuali ripetibili, per braci e foglie sempre negli stessi posti. */
 function random(seed: number): () => number {
@@ -822,7 +828,7 @@ function background(): string {
 /* --- I sei sigilli ------------------------------------------------------------- */
 
 /** Emblemi in un quadrato di 32: ingranaggio, sabbia, orbita, fiamma, specchio, acqua. */
-const EMBLEMS: Record<string, string> = {
+const EMBLEMS: Record<SealKind, string> = {
   "seal-gear":
     '<circle cx="16" cy="16" r="6.5"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M25.2 6.8l-3.5 3.5M10.3 21.7l-3.5 3.5"/>',
   "seal-sand":
@@ -836,11 +842,11 @@ const EMBLEMS: Record<string, string> = {
     '<path d="M16 3c5 8 9 12 9 17a9 9 0 0 1-18 0c0-5 4-9 9-17z"/><path d="M11 21c2 2 4 2 5 0s3-2 5 0"/>',
 };
 
-const emblem = (kind: string, color: string): string =>
+const emblem = (kind: SealKind, color: string): string =>
   `<g transform="translate(-26 -26) scale(1.625)" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${EMBLEMS[kind]}</g>`;
 
 /** Un sigillo: spento è un disco carminio con l'emblema che arde, acceso è lapislazzuli e oro. */
-function seal(kind: string): () => string {
+function seal(kind: SealKind): () => string {
   return () =>
     group(
       "when-off",
@@ -925,14 +931,14 @@ function hourglass(): string {
   );
 }
 
-const icon = (kind: string): string => `<svg viewBox="0 0 32 32">${EMBLEMS[kind]}</svg>`;
+const icon = (kind: SealKind): string => `<svg viewBox="0 0 32 32">${EMBLEMS[kind]}</svg>`;
 
 /** Il brano della vittoria: entra con l'onda di luce, dopo il capovolgimento. */
 const VICTORY = musicFile("vittoria");
 
 const PLACES = { hourglass: { x: 640, y: FLOOR, scale: 1 }, ...SEAL_PLACES };
 
-export const TIME: SceneDefinition = {
+export const TIME: SceneDefinition<TimeKind> = {
   layouts: {
     landscape: { focus: { x: 150, y: -34, width: 980, height: 700 }, places: PLACES },
     portrait: { focus: { x: 384, y: -34, width: 512, height: 640 }, places: PLACES },
@@ -940,13 +946,22 @@ export const TIME: SceneDefinition = {
   background,
   artwork: {
     hourglass,
-    ...Object.fromEntries(SEALS.map((kind) => [kind, seal(kind)])),
+    "seal-gear": seal("seal-gear"),
+    "seal-sand": seal("seal-sand"),
+    "seal-orbit": seal("seal-orbit"),
+    "seal-flame": seal("seal-flame"),
+    "seal-mirror": seal("seal-mirror"),
+    "seal-water": seal("seal-water"),
   },
-  layers: ["hourglass", ...SEALS],
   icons: {
     hourglass:
       '<svg viewBox="0 0 32 32"><path d="M8 4h16M8 28h16M10 4c0 8 12 8 12 12s-12 4-12 12M22 4c0 8-12 8-12 12s12 4 12 12M12 25h8"/></svg>',
-    ...Object.fromEntries(SEALS.map((kind) => [kind, icon(kind)])),
+    "seal-gear": icon("seal-gear"),
+    "seal-sand": icon("seal-sand"),
+    "seal-orbit": icon("seal-orbit"),
+    "seal-flame": icon("seal-flame"),
+    "seal-mirror": icon("seal-mirror"),
+    "seal-water": icon("seal-water"),
   },
   finale: { music: VICTORY, musicAt: 2000, passageAt: 7000 },
 };

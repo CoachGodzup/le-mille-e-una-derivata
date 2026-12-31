@@ -3,6 +3,7 @@
  * rete. Ogni metodo corrisponde a un endpoint e restituisce `null` se il
  * server manca, tarda o risponde qualcosa di inatteso: decide chi chiama.
  */
+import { isObject } from "../../shared/guards";
 import type { Lang } from "../../shared/i18n";
 import type { VerificationResult, VerificationStatus } from "../../shared/verify";
 
@@ -17,9 +18,11 @@ const STATUSES: Record<VerificationStatus, true> = {
 };
 
 function isVerificationResult(body: unknown): body is VerificationResult {
-  if (!body || typeof body !== "object") return false;
-  const { status, message } = body as Record<keyof VerificationResult, unknown>;
-  return typeof status === "string" && status in STATUSES && typeof message === "string";
+  if (!isObject(body)) return false;
+  const { status, message } = body;
+  return (
+    typeof status === "string" && Object.hasOwn(STATUSES, status) && typeof message === "string"
+  );
 }
 
 async function request(path: string, timeoutMs: number, init: RequestInit = {}): Promise<unknown> {
@@ -44,7 +47,7 @@ export interface PalaceApi {
 export const palaceApi: PalaceApi = {
   async isAvailable() {
     const body = await request("/health", HEALTH_TIMEOUT_MS);
-    return (body as { status?: unknown } | null)?.status === "ok";
+    return isObject(body) && body.status === "ok";
   },
 
   async verifyAnswer(puzzleId, answer, lang) {

@@ -175,7 +175,8 @@ function blockLatexMode(field: MathfieldElement): void {
 export function prepareMathField(field: MathfieldElement): void {
   enableItalianNames(field);
   blockLatexMode(field);
-  // Senza, MathLive disegna «2,5» come un elenco: «2, 5».
+  // Senza, MathLive disegna «2,5» come un elenco: «2, 5». The class comes from the
+  // field: importing it would load MathLive with the entry of the page.
   if (lang() === "it") (field.constructor as typeof MathfieldElement).decimalSeparator = ",";
 }
 

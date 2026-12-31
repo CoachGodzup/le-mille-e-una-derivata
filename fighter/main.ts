@@ -7,7 +7,7 @@ import "mathlive";
 import { Battle, type BattleEvent, type PlayerIndex } from "./battle";
 import { CHARACTERS, characterById, type Character } from "./characters";
 import { checkDerivativeAnswer } from "./check";
-import { CpuController, type CpuLevel } from "./cpu";
+import { CPU_LEVEL_NAMES, CpuController } from "./cpu";
 import { seededRandom, type Exercise } from "./exercises";
 import { Panel, portrait } from "./panel";
 import {
@@ -20,7 +20,9 @@ import {
   stopMusic,
 } from "./sound";
 
-type Mode = "2p" | CpuLevel;
+/** Gli avversari: i valori di `data-mode` nei pulsanti di `index.html`. */
+const MODES = ["2p", ...CPU_LEVEL_NAMES] as const;
+type Mode = (typeof MODES)[number];
 
 const params = new URLSearchParams(location.search);
 const choice: { mode: Mode; characters: [string, string] } = {
@@ -90,7 +92,7 @@ function setupGrid(): void {
     };
     const delta = step[event.key];
     if (delta === undefined) return;
-    const index = tiles.indexOf(document.activeElement as HTMLButtonElement);
+    const index = tiles.findIndex((tile) => tile === document.activeElement);
     const next = tiles[index + delta];
     if (next) {
       event.preventDefault();
@@ -144,8 +146,10 @@ function renderRosters(): void {
 
 function setupSelect(): void {
   for (const button of document.querySelectorAll<HTMLButtonElement>(".mode")) {
+    const mode = MODES.find((name) => name === button.dataset.mode);
+    if (!mode) continue;
     button.addEventListener("click", () => {
-      choice.mode = button.dataset.mode as Mode;
+      choice.mode = mode;
       for (const other of document.querySelectorAll(".mode")) {
         other.setAttribute("aria-pressed", String(other === button));
       }

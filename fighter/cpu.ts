@@ -9,7 +9,8 @@ import type { Random } from "./exercises";
  * degli attacchi (vede solo il proprio esercizio corrente).
  */
 
-export type CpuLevel = "facile" | "normale" | "difficile";
+export const CPU_LEVEL_NAMES = ["facile", "normale", "difficile"] as const;
+export type CpuLevel = (typeof CPU_LEVEL_NAMES)[number];
 
 export interface CpuProfile {
   /** Tempo di risposta medio, in secondi (minimo e massimo). */

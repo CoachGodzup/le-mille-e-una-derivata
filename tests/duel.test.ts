@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { MODE } from "../fighter/config";
-import { DEFAULT_DUEL, DUEL, Duel, bestOutcome, type DuelSettings } from "../fighter/duel";
+import {
+  DEFAULT_DUEL,
+  DUEL,
+  DUEL_SECONDS,
+  Duel,
+  bestOutcome,
+  type DuelSettings,
+} from "../fighter/duel";
 import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
 import type { Verdict } from "../game/duel/verdict";
 
@@ -114,7 +121,7 @@ describe("Il duello del bazar", () => {
   });
 
   it("il docente sceglie la durata: cambia il tempo, non le risposte che servono", () => {
-    for (const seconds of [20, 30, 45]) {
+    for (const seconds of DUEL_SECONDS) {
       const settings: DuelSettings = { level: "normale", seconds };
       const duel = new Duel(themes(), settings, 1);
       duel.advance(DUEL.countdownMs);

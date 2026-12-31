@@ -1,3 +1,4 @@
+import { isOneOf } from "../shared/guards";
 import { Battle, type BattleEvent, type PlayerState } from "./battle";
 import type { Character } from "./characters";
 import { MODE, comboMultiplier, type Theme } from "./config";
@@ -44,10 +45,11 @@ export const DUEL_LEVELS: Record<DuelLevel, DuelTuning> = {
 
 /** Durate che il docente può scegliere, in secondi. */
 export const DUEL_SECONDS = [20, 30, 45] as const;
+export type DuelSeconds = (typeof DUEL_SECONDS)[number];
 
 export interface DuelSettings {
   level: DuelLevel;
-  seconds: number;
+  seconds: DuelSeconds;
 }
 
 export const DEFAULT_DUEL: DuelSettings = { level: "normale", seconds: 45 };
@@ -56,12 +58,15 @@ export const DUEL = {
   countdownMs: 3_000,
 } as const;
 
+/** Come finisce un duello giocato. */
+export const PLAYED_OUTCOMES = ["vinto", "perso"] as const;
+export type PlayedOutcome = (typeof PLAYED_OUTCOMES)[number];
+
 /** Esito salvato: saltare vale come sconfitta, ma si distingue nei risultati. */
-const DUEL_OUTCOMES = ["vinto", "perso", "saltato"] as const;
+const DUEL_OUTCOMES = [...PLAYED_OUTCOMES, "saltato"] as const;
 export type DuelOutcome = (typeof DUEL_OUTCOMES)[number];
 
-export const isDuelOutcome = (value: unknown): value is DuelOutcome =>
-  DUEL_OUTCOMES.some((outcome) => outcome === value);
+export const isDuelOutcome = isOneOf(DUEL_OUTCOMES);
 
 /** Dal peggiore al migliore: conta il risultato migliore fra i tentativi. */
 export const OUTCOME_RANK: Record<DuelOutcome, number> = { saltato: 0, perso: 1, vinto: 2 };
@@ -84,7 +89,7 @@ const contender = (id: string, name: string, hue: number): Character => ({
 export const THIEF = contender("ladro", "Il ladro", 32);
 export const VIZIER = contender("visir", "Il Visir", 350);
 
-export type DuelEvent = BattleEvent | { type: "duel-over"; outcome: "vinto" | "perso" };
+export type DuelEvent = BattleEvent | { type: "duel-over"; outcome: PlayedOutcome };
 
 export class Duel {
   readonly battle: Battle;
@@ -109,7 +114,7 @@ export class Duel {
     });
   }
 
-  get outcome(): "vinto" | "perso" {
+  get outcome(): PlayedOutcome {
     return this.bag > 0 ? "vinto" : "perso";
   }
 

@@ -30,8 +30,8 @@ import tabletIcon from "../assets/hammam/tablet.svg";
 import portal from "../assets/portale/portal.svg";
 import { steamSurface } from "../scene/effects/steam";
 import { waterSurface, waterThread } from "../scene/effects/water";
-import type { SceneDefinition } from "../scene/scene";
 import { INK, at, box, group, icon, image, pointed } from "../scene/svg";
+import type { SceneDefinition, SceneKind } from "../types/scene";
 import { FLOOR } from "./parts/floor";
 import { portalFrame } from "./parts/portal";
 
@@ -582,7 +582,7 @@ function hotDoor(): string {
   );
 }
 
-export const HAMMAM: SceneDefinition = {
+export const HAMMAM: SceneDefinition<SceneKind<"hammam">> = {
   layouts: {
     landscape: {
       focus: { x: 60, y: 20, width: 1160, height: 640 },
@@ -606,11 +606,10 @@ export const HAMMAM: SceneDefinition = {
   background,
   artwork: {
     dome: () => group("bounce", domeMechanism()),
+    hotdoor: hotDoor,
     pipes: () => group("bounce", pipesMechanism()),
     inscription: () => group("bounce", inscriptionMechanism()),
-    hotdoor: hotDoor,
   },
-  layers: ["dome", "hotdoor", "pipes", "inscription"],
   icons: {
     dome: icon(domeIcon),
     pipes: icon(pipeIcon),
