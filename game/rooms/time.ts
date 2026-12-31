@@ -61,11 +61,10 @@ const CRIMSON = "#d3202a";
 /** L'arco a ferro di cavallo del portale della clessidra: centro e raggio medio. */
 const ARCH = { cx: 640, cy: 205 };
 
-/** I sei sigilli negli stipiti del portale: tre a sinistra, tre a destra, dall'alto. */
 type TimeKind = SceneKind<"time">;
 type SealKind = Exclude<TimeKind, "hourglass">;
 
-/** I sei sigilli, tre per parte ai lati della clessidra. */
+/** The six seals on the jambs of the portal: three on the left, three on the right, from the top. */
 const SEAL_PLACES: Record<SealKind, Placement> = {
   "seal-gear": { x: 488, y: 300, scale: 0.86 },
   "seal-sand": { x: 488, y: 386, scale: 0.86 },

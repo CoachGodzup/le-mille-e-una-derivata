@@ -1,7 +1,7 @@
 /** L'esito del duello salvato nel browser: quello migliore decide il finale. */
 import { bestOutcome, isDuelOutcome, type DuelOutcome } from "../../fighter/duel";
 import { DUEL_AFTER } from "../../fighter/themes";
-import { counter, isFiniteNumber, isObject } from "../../shared/guards";
+import { countFrom, isFiniteNumber, isObject } from "../../shared/guards";
 import { readJson, removeKey, writeJson } from "../../shared/storage";
 import { sessionSettings } from "../config/session";
 
@@ -56,7 +56,7 @@ export function parseDuelRecord(raw: unknown): DuelRecord | null {
   const best = parseBest(raw.meglio);
   return {
     migliore: raw.migliore,
-    tentativi: counter(raw.tentativi),
+    tentativi: countFrom(raw.tentativi),
     ultimo: isDate(raw.ultimo) ? raw.ultimo : null,
     ...(best ? { meglio: best } : {}),
   };
@@ -66,8 +66,8 @@ function parseBest(raw: unknown): DuelBest | undefined {
   if (!isObject(raw)) return undefined;
   const { vintoInMs } = raw;
   return {
-    giuste: counter(raw.giuste),
-    serie: counter(raw.serie),
+    giuste: countFrom(raw.giuste),
+    serie: countFrom(raw.serie),
     // Zero or less would be a time that nobody can beat.
     ...(isFiniteNumber(vintoInMs) && vintoInMs > 0 ? { vintoInMs } : {}),
   };

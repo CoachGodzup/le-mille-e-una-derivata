@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { counter, isFiniteNumber, isObject, isOneOf } from "../shared/guards";
+import { countFrom, isFiniteNumber, isObject, isOneOf } from "../shared/guards";
 
 describe("guards for data from outside", () => {
   it("isObject accepts objects with named fields only", () => {
@@ -15,9 +15,9 @@ describe("guards for data from outside", () => {
     expect([Number.NaN, Infinity, "3", null, undefined].some(isFiniteNumber)).toBe(false);
   });
 
-  it("counter is whole and never negative, zero for anything else", () => {
-    expect([3, 2.9, 0].map(counter)).toEqual([3, 2, 0]);
-    expect([-1, Number.NaN, Infinity, "3", null, undefined, {}].map(counter)).toEqual(
+  it("countFrom is whole and never negative, zero for anything else", () => {
+    expect([3, 2.9, 0].map(countFrom)).toEqual([3, 2, 0]);
+    expect([-1, Number.NaN, Infinity, "3", null, undefined, {}].map(countFrom)).toEqual(
       Array<number>(7).fill(0),
     );
   });

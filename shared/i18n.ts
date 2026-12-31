@@ -14,6 +14,7 @@
 import enCampaign from "../content/locales/campaign/en.json";
 import en from "../content/locales/en.json";
 import it from "../content/locales/it.json";
+import { isOneOf } from "./guards";
 
 export const LANGS = ["it", "en"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -24,7 +25,7 @@ export type Catalog = typeof it;
 const CATALOGS: Record<Lang, unknown> = { it, en };
 const STORAGE_KEY = "palazzo-derivate:lingua";
 
-const isLang = (value: unknown): value is Lang => LANGS.some((name) => name === value);
+const isLang = isOneOf(LANGS);
 
 /** `?lang=`, la scelta salvata, la lingua del browser, l'italiano. */
 export function detectLang(): Lang {

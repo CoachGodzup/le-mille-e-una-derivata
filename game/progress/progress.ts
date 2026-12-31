@@ -1,7 +1,7 @@
 /** I progressi di una sala: forma, controllo dei dati salvati e punteggio. */
-import { counter, isFiniteNumber, isObject } from "../../shared/guards";
+import { countFrom, isFiniteNumber, isObject } from "../../shared/guards";
 import { mainMechanisms } from "../campaign/campaign";
-import type { Room } from "../types/campaign";
+import type { Mechanism, Room } from "../types/campaign";
 import type { MechanismProgress } from "../types/progress";
 
 /** I progressi dei meccanismi di una sala, per `id`. */
@@ -36,24 +36,32 @@ export function emptyRecord(room: Room): RoomRecord {
 const timestamp = (value: unknown): number | null =>
   isFiniteNumber(value) && value > 0 ? value : null;
 
-/** Controlla campo per campo un salvataggio: ciò che non torna riparte da zero. */
+/** Checks the saved progress of a mechanism field by field: what makes no sense starts from zero. */
+function parseProgress(raw: unknown, { hints }: Mechanism): MechanismProgress {
+  if (!isObject(raw)) return emptyProgress();
+  return {
+    solved: raw.solved === true,
+    attempts: countFrom(raw.attempts),
+    errors: countFrom(raw.errors),
+    hintsUsed: Math.min(countFrom(raw.hintsUsed), hints.length),
+    startedAt: timestamp(raw.startedAt),
+    completedAt: timestamp(raw.completedAt),
+    score: Math.min(MECHANISM_MAX_SCORE, countFrom(raw.score)),
+  };
+}
+
+/** The progress of a room from a save; everything starts from zero if the contents have changed. */
 export function parseRecord(raw: unknown, room: Room, version: string): RoomRecord {
-  const record = emptyRecord(room);
-  if (!isObject(raw) || raw.version !== version || !isObject(raw.mechanisms)) return record;
-  for (const mechanism of mainMechanisms(room)) {
-    const candidate = raw.mechanisms[mechanism.id];
-    if (!isObject(candidate)) continue;
-    record[mechanism.id] = {
-      solved: candidate.solved === true,
-      attempts: counter(candidate.attempts),
-      errors: counter(candidate.errors),
-      hintsUsed: Math.min(counter(candidate.hintsUsed), mechanism.hints.length),
-      startedAt: timestamp(candidate.startedAt),
-      completedAt: timestamp(candidate.completedAt),
-      score: Math.min(MECHANISM_MAX_SCORE, counter(candidate.score)),
-    };
+  if (!isObject(raw) || raw.version !== version || !isObject(raw.mechanisms)) {
+    return emptyRecord(room);
   }
-  return record;
+  const saved = raw.mechanisms;
+  return Object.fromEntries(
+    mainMechanisms(room).map((mechanism) => [
+      mechanism.id,
+      parseProgress(saved[mechanism.id], mechanism),
+    ]),
+  );
 }
 
 /**
