@@ -7,7 +7,7 @@
  */
 .duel-tablet,
 .duel-result {
-  --band: var(--duel-terra);
+  --band: var(--duel-lapis);
 
   position: relative;
   margin: 26px 8px 12px;
@@ -147,7 +147,7 @@
 }
 
 .duel-chain .is-missed {
-  color: var(--theme-danger);
+  color: var(--duel-missed);
 }
 
 /* Il riscontro: un bollino sul bordo basso della tavoletta. */
@@ -170,7 +170,7 @@
 }
 
 .duel-feedback.is-wrong {
-  color: var(--theme-danger);
+  color: var(--duel-missed);
   background: var(--theme-paper-light);
   animation: duel-fade 1.8s ease-in forwards;
 }
@@ -206,15 +206,15 @@
   --band: #4f9440;
   --duel-gold: #6fbe68;
 
-  filter: drop-shadow(0 0 10px rgb(232 184 74 / 80%));
+  filter: drop-shadow(0 0 10px rgb(79 148 64 / 85%));
   transition: none;
 }
 
 .duel-tablet.is-wrong {
-  --band: #d92d1c;
-  --duel-gold: #e8604a;
+  --band: #dd6b1a;
+  --duel-gold: #f09a4a;
 
-  filter: drop-shadow(0 0 10px rgb(217 45 28 / 80%));
+  filter: drop-shadow(0 0 10px rgb(221 107 26 / 85%));
   transition: none;
 }
 
@@ -241,7 +241,7 @@
 }
 
 .duel-halo {
-  --halo: 232 184 74;
+  --halo: 79 148 64;
 
   position: absolute;
   top: 50%;
@@ -264,9 +264,9 @@
 }
 
 .duel-halo.is-wrong {
-  --halo: 184 62 42;
+  --halo: 221 107 26;
 
-  color: var(--theme-danger);
+  color: #b34e0c;
 }
 
 @keyframes duel-halo {

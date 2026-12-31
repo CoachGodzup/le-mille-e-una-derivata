@@ -7,12 +7,15 @@
  *
  * I colori vengono dalla piastrella del bazar: terracotta per il Visir,
  * turchese per il ladro; l'oro solo per i filetti, come nelle pagine miniate.
+ * The tablet is lapis at rest, so that only a verdict is green or orange.
  */
 .duel {
   --duel-gold: #b8862e;
   --duel-gold-light: #e8b84a;
   --duel-terra: #c4562f;
   --duel-turq: #2f9c93;
+  --duel-lapis: #2b4c80;
+  --duel-missed: #a8460a;
   --duel-tray: #f6e3bd;
 
   width: 100vw;
