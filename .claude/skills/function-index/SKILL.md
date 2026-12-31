@@ -50,7 +50,30 @@ Imports go one way, `game` → `fighter` → `shared`, and ESLint enforces it. P
 function in the lowest layer that knows the concept; `shared/` never knows about
 rooms or duels.
 
-When you move a function there: export it, give it a one-line comment (it becomes
-its entry in the index), give it a name that is clear outside its old file (skill
+When you move a function there: export it, document it as below, give it a name that is clear outside its old file (skill
 `naming`), replace **every** copy, and add a unit test if it holds logic. A
 function that draws must give the same markup as before.
+
+## Documenting a function so that it is found
+
+The index shows the first sentence of the `/** … */` comment, and searches it. A
+function without one can be found only by its name.
+
+```ts
+/**
+ * The columns of an arcade, from the center outwards, as x coordinates.
+ * For the shape of the arch see {@link pointed}; the rules for drawing a room are
+ * in `docs/design/style.md`, section 9.
+ */
+```
+
+- **First sentence:** what it gives back, in the words somebody would search for. Not
+  how it works, and not the name again.
+- **Then, only if useful:** the unit of the arguments, the edge case that surprises,
+  what it does not do.
+- **Links:** `{@link name}` for the function to use together with it or instead of it.
+  The editor follows it and renames it with the function; the linked name must be
+  declared or imported in the file, otherwise write its path. For a decision, the
+  path of the document.
+- Do not list callers or copy the signature: the editor and the index show them, and
+  a hand-written list goes out of date.
