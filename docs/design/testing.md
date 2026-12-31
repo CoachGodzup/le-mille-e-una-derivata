@@ -143,6 +143,45 @@ Decisioni del 23 dicembre 2026.
   Husky né lint-staged: `npm install` lo attiva con `core.hooksPath`. Se un file è
   aggiunto solo in parte, viene controllata la versione su disco. La CI ripete i controlli su tutto.
 
+## Types
+
+Decisions of 30 December 2026.
+
+- **The compiler and ESLint enforce the types, not a library.** The agent
+  `.claude/agents/type-smith.md` designs them: unions instead of `string`, no
+  impossible states, `unknown` at the borders, no unproven casts.
+- **The commit hook stops new casts, CI only warns.** The hook runs ESLint with
+  `eslint.commit.config.js`: the project's rules plus `no-unsafe-type-assertion`.
+  `npm run lint` keeps `eslint.config.js`, and CI runs `npm run lint:casts` as a
+  warning that never fails, so an urgent commit made with `--no-verify` is still
+  published. The warning is needed because two branches can each accept one cast
+  in the same file: git merges the two identical counts without a conflict.
+  The hook also stops a commit while `accepted-casts.json` has unstaged changes,
+  because ESLint reads it from disk.
+- **The 39 casts of that day are accepted**, counted file by file in
+  `.githooks/accepted-casts.json`. One more in a file stops the commit. When a
+  cast is removed, `npm run lint:casts:prune` lowers the count, and the hook
+  asks for it; when a new one cannot be avoided, `npm run lint:casts:accept`
+  adds it, and the change shows in the pull request. `npm run lint:casts` checks
+  every file. Tests are left out: there a wrong cast is a failing test.
+- **No schema library for now.** The borders are few and small (the two
+  answers of the API, the data in `localStorage`) and are checked by hand.
+- **Valibot is the candidate** when nested data arrives from outside, as the
+  teacher panel will need. Weight of the same two-field check, bundled with
+  esbuild, minified and gzipped, against an entry of 37 KB:
+
+  | Library      | Weight |
+  | ------------ | -----: |
+  | Valibot 1.6  | 1.3 KB |
+  | Zod Mini 4.6 | 4.8 KB |
+  | Zod 4.6      |  25 KB |
+  | Effect 4.2   | 107 KB |
+  | ArkType 3.0  | 129 KB |
+
+- **Effect was rejected.** It is a way of writing the whole program (errors,
+  concurrency, dependencies), not a tool for types: besides the weight, every
+  module would have to change style.
+
 ## Copertura
 
 Decisione del 23 dicembre 2026. `npm run test:coverage` (o `make copertura`)
