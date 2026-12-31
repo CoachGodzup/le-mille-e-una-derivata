@@ -30,6 +30,12 @@ export default defineConfig({
           functions: 90,
           lines: 90,
         },
+        "game/{duel/verdict-text,story/lines,ui/map-status}.ts": {
+          statements: 90,
+          branches: 80,
+          functions: 90,
+          lines: 90,
+        },
         "game/duel/record.ts": { statements: 90, branches: 80, functions: 90, lines: 90 },
         "game/audio/tracks.ts": { statements: 90, branches: 80, functions: 80, lines: 90 },
       },

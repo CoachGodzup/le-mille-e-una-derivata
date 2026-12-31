@@ -2,7 +2,7 @@
 import { sessionSettings } from "../config/session";
 import type { Game } from "../game";
 import { gameAudio } from "./engine";
-import { ambientTracks, musicFile, musicFor } from "./tracks";
+import { ambientTracks, musicFor, upcomingAudio, type NextMoments } from "./tracks";
 
 /** I pulsanti grandi (entra, verifica, prosegui, conferme) e la scelta della tastiera. */
 const CLICKING_BUTTONS =
@@ -25,7 +25,7 @@ export function startRoomAudio(game: Game): void {
     void gameAudio
       .unlock()
       .then(() => gameAudio.preload())
-      .then(() => gameAudio.prefetch(upcomingAudio(game)));
+      .then(() => gameAudio.prefetch(upcomingAudio(nextMoments(game))));
   };
   document.addEventListener("pointerdown", unlock, { capture: true, passive: true });
   document.addEventListener("keydown", unlock, { capture: true });
@@ -45,25 +45,9 @@ export function restartRoomAudio({ room }: Game): void {
   gameAudio.changeTrack(musicFor(room.slug, room.theme));
 }
 
-/**
- * I file audio che serviranno dopo questa sala, nell'ordine in cui arrivano: il
- * racconto del passaggio, il duello o il finale, poi la sala successiva.
- */
-function upcomingAudio({ campaign, room, scene, nextRoom }: Game): {
-  music: string[];
-  ambient: string[];
-} {
-  const duelNext = room === campaign.duelRoom && sessionSettings().duel.enabled;
-  const music = [
-    musicFile("prologo"),
-    duelNext ? musicFile("duello") : undefined,
-    scene.finale?.music,
-    nextRoom && musicFor(nextRoom.slug, nextRoom.theme),
-  ];
-  return {
-    music: music.filter((url): url is string => !!url),
-    ambient: nextRoom
-      ? [...ambientTracks(nextRoom, "spento"), ...ambientTracks(nextRoom, "acceso")]
-      : [],
-  };
-}
+/** What the game knows of the next moments, for {@link upcomingAudio}. */
+const nextMoments = ({ campaign, room, scene, nextRoom }: Game): NextMoments => ({
+  duel: room === campaign.duelRoom && sessionSettings().duel.enabled,
+  finaleMusic: scene.finale?.music,
+  nextRoom,
+});

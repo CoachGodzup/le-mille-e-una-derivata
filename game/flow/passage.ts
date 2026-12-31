@@ -9,7 +9,7 @@ import { sealWon } from "../duel/record";
 import { startDuel } from "../duel/start";
 import type { Game } from "../game";
 import { markRoundCompleted } from "../progress/rounds";
-import { linesFor } from "../story/lines";
+import { duelOutcome, linesFor } from "../story/lines";
 import { showPassage, showPassageStory, type PassageRoom } from "../story/prologue";
 import { showCompletion } from "../ui/completion";
 import { admireAfterFlip } from "../ui/stage";
@@ -43,7 +43,7 @@ export function createPassage(game: Game): Passage {
     slug: room.slug,
     number: room.number,
     outro: room.outro,
-    dialogue: linesFor(room, "complete"),
+    dialogue: linesFor(room, "complete", duelOutcome()),
   });
 
   const cancel = (): void => {

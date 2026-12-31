@@ -5,7 +5,7 @@ import { restartRoomAudio } from "../audio/room-audio";
 import { resetDuel } from "../duel/record";
 import type { Game } from "../game";
 import { showDialogue } from "../story/dialogue";
-import { linesFor } from "../story/lines";
+import { duelOutcome, linesFor } from "../story/lines";
 import type { Mechanism } from "../types/campaign";
 import { focusDevice, renderDevices } from "../ui/devices";
 import { renderHud } from "../ui/hud";
@@ -97,9 +97,10 @@ export function startRoom(game: Game, verifier: AnswerVerifier, passage: Passage
  * (`progress:<n>`). A sala completa parla invece il dialogo del passaggio.
  */
 function speakAfterSolve({ room, progress }: Game, mechanism: Mechanism): void {
+  const outcome = duelOutcome();
   const lines = [
-    ...linesFor(room, `progress:${progress.solvedCount}`),
-    ...linesFor(room, `solved:${mechanism.id}`),
+    ...linesFor(room, `progress:${progress.solvedCount}`, outcome),
+    ...linesFor(room, `solved:${mechanism.id}`, outcome),
   ];
   if (lines.length === 0) return;
   const speak = (): void => {
