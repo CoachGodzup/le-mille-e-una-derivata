@@ -4,6 +4,8 @@ What changed in each published version of the game, written for people who play
 or teach with it. Earlier versions are in the
 [GitHub Releases](https://github.com/CoachGodzup/palazzo_derivate/releases).
 
+## v0.19.0
+
 ## v0.18.0
 
 - In the Vizier's duel the frame is now blue while you think, green for a right answer and orange for a wrong one, so a right answer no longer looks like a mistake.
