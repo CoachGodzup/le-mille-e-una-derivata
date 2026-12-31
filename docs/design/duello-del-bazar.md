@@ -119,7 +119,7 @@ Sherazade, «La storia proseguirà alla prossima derivata».
   con la stessa scelta fra «Matematica» e «Sistema».
 - Come nel Fighter:
   - i termini già derivati si vedono in fila sopra la risposta;
-  - chi sbaglia o passa vede la soluzione in rosso che sfuma.
+  - chi sbaglia o passa vede la soluzione in arancio che sfuma.
 - Schermate: intro, conto alla rovescia, duello, vittoria o sconfitta, chiusa.
   Finché si gioca c'è «Salta il duello».
 
@@ -137,7 +137,7 @@ turchese per il ladro, oro solo per i filetti.
   tira e dà uno strattone a ogni risposta giusta. Sotto, «◂ tira il Visir /
   tira il ladro ▸».
 - **La tavoletta della derivata.** Cornice miniata in CSS (doppio filetto d'oro,
-  fascia terracotta), quattro angoli girih (`assets/ui/corner_girih.svg`,
+  fascia lapislazzulo), quattro angoli girih (`assets/ui/corner_girih.svg`,
   Openclipart 205664, CC0) e il cartiglio (toranj) disegnato in codice con
   «Deriva». Dentro: il termine grande, il conto alla rovescia, la catena dei
   termini fatti, la combo in alto a destra e il riscontro come bollino sul bordo
@@ -169,13 +169,27 @@ turchese per il ladro, oro solo per i filetti.
 ## Answer feedback (27 December 2026)
 
 Chosen by the user from interactive mocks. Right and wrong answers share one
-grammar: the tablet frame flashes and a halo expands from its centre, green and
-gold with ✓ or red with ✗. A wrong answer also shakes the tablet, and the
+grammar: the tablet frame flashes and a halo expands from its centre, green
+with ✓ or orange with ✗. A wrong answer also shakes the tablet, and the
 correct derivative stays in the badge as before. «Passa» and syntax errors get
 no effect: they are not wrong answers. With `prefers-reduced-motion` there is no
 shake and the halo only fades. The effect is triggered in `Board.judge`
 (`game/duel/board.ts`). Known limit: the answer that ends the duel switches to
 the result at once, so its effect is not visible.
+
+### Lapis at rest (31 December 2026)
+
+The green ✓ could read as a mistake: its glow and ring were amber, and the frame
+went back to terracotta (420 ms) while the ✓ was still on screen (750 ms).
+Chosen by the user from four proposals and an interactive mock:
+
+- at rest the band is lapis (`--duel-lapis`), a colour that is never a verdict;
+- right is all green, wrong is all orange (it was red), glow and ring included;
+- the frame keeps the verdict colour for 750 ms, as long as the halo;
+- the derivative that was missed, in the badge and in the chain, is a darker
+  orange (`--duel-missed`), readable on paper.
+
+The result screen keeps terracotta when the thief loses: there it does mean a defeat.
 
 ## A damaged save (30 December 2026)
 

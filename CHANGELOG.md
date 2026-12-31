@@ -6,6 +6,8 @@ or teach with it. Earlier versions are in the
 
 ## v0.18.0
 
+- In the Vizier's duel the frame is now blue while you think, green for a right answer and orange for a wrong one, so a right answer no longer looks like a mistake.
+
 ## v0.17.0
 
 - If the saved result of the duel is damaged, the Vizier challenges the thief again instead of taking it as played.
