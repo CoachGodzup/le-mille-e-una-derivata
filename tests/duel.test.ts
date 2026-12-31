@@ -9,7 +9,7 @@ import {
   type DuelSettings,
 } from "../fighter/duel";
 import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
-import type { Verdict } from "../game/duel/verdict";
+import type { Verdict } from "../game/duel/verdict-text";
 
 const themes = () => duelThemes(themesSeen(DUEL_AFTER), null);
 

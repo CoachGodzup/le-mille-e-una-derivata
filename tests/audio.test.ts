@@ -1,6 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ambientFor, ambientTracks, musicFor, type AmbientRoom } from "../game/audio/tracks";
+import {
+  ambientFor,
+  ambientTracks,
+  musicFor,
+  upcomingAudio,
+  type AmbientRoom,
+} from "../game/audio/tracks";
 
 const sfx = ["click", "open", "close", "page", "hint", "wrong", "solved", "unlock", "complete"];
 
@@ -81,6 +87,47 @@ describe("audio", () => {
       expect(existsSync(`game/assets/audio/sfx/${name}.mp3`), name).toBe(true);
       expect(credits, name).toContain(`${name}.mp3`);
     }
+  });
+});
+
+describe("the audio needed after a room", () => {
+  const music = new Map([
+    ["prologo", "prologo.mp3"],
+    ["duello", "duello.mp3"],
+    ["palazzo", "palazzo.mp3"],
+    ["hammam", "hammam.mp3"],
+  ]);
+  const ambient = new Map([
+    ["spento", "vento.mp3"],
+    ["acceso", "uccelli.mp3"],
+    ["hammam-spento-strato", "gocce.mp3"],
+  ]);
+  const hammam = { slug: "hammam", theme: "tramonto" } satisfies AmbientRoom;
+
+  it("is the passage, the duel and the next room, in the order they play", () => {
+    const next = { duel: true, finaleMusic: undefined, nextRoom: hammam };
+    expect(upcomingAudio(next, music, ambient)).toEqual({
+      music: ["prologo.mp3", "duello.mp3", "hammam.mp3"],
+      ambient: ["vento.mp3", "gocce.mp3", "uccelli.mp3"],
+    });
+  });
+
+  it("leaves the duel out when it does not come next", () => {
+    const next = { duel: false, finaleMusic: undefined, nextRoom: hammam };
+    expect(upcomingAudio(next, music, ambient).music).toEqual(["prologo.mp3", "hammam.mp3"]);
+  });
+
+  it("after the last room is only the passage and the ending", () => {
+    const next = { duel: false, finaleMusic: "vittoria.mp3", nextRoom: undefined };
+    expect(upcomingAudio(next, music, ambient)).toEqual({
+      music: ["prologo.mp3", "vittoria.mp3"],
+      ambient: [],
+    });
+  });
+
+  it("skips the files that do not exist", () => {
+    const next = { duel: true, finaleMusic: undefined, nextRoom: hammam };
+    expect(upcomingAudio(next, new Map(), new Map())).toEqual({ music: [], ambient: [] });
   });
 });
 

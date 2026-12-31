@@ -8,7 +8,8 @@
 import type { Room, RoomSlug, RoomTheme } from "../types/campaign";
 
 /** Stato della stanza per il suono d'ambiente: meccanismi spenti o stanza riaccesa. */
-export type AmbientState = "spento" | "acceso";
+const AMBIENT_STATES = ["spento", "acceso"] as const;
+export type AmbientState = (typeof AMBIENT_STATES)[number];
 
 /** Da `./assets/audio/sfx/click.mp3` a `click`; a parità di nome vince l'mp3. */
 function byName(files: Record<string, string>): Map<string, string> {
@@ -102,4 +103,35 @@ export function musicFor(
 /** Il brano di un momento preciso (per esempio `vittoria`), senza ripieghi. */
 export function musicFile(name: string, files = MUSIC_FILES): string | undefined {
   return files.get(name);
+}
+
+/** What comes after a room, as far as the sound is concerned. */
+export interface NextMoments {
+  /** The Vizier's duel comes before the next room. */
+  duel: boolean;
+  /** The music of the ending, only in the last room. */
+  finaleMusic: string | undefined;
+  nextRoom: AmbientRoom | undefined;
+}
+
+/**
+ * The audio files needed after a room, in the order they will play: the story of
+ * the passage, the duel or the ending, then the next room.
+ */
+export function upcomingAudio(
+  { duel, finaleMusic, nextRoom }: NextMoments,
+  music = MUSIC_FILES,
+  ambient = AMBIENT_FILES,
+): { music: string[]; ambient: string[] } {
+  return {
+    music: [
+      musicFile("prologo", music),
+      duel ? musicFile("duello", music) : undefined,
+      finaleMusic,
+      nextRoom && musicFor(nextRoom.slug, nextRoom.theme, music),
+    ].filter((url): url is string => !!url),
+    ambient: nextRoom
+      ? AMBIENT_STATES.flatMap((state) => ambientTracks(nextRoom, state, ambient))
+      : [],
+  };
 }

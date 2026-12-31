@@ -265,6 +265,7 @@ Il motore (`fighter/duel.ts`) non sa niente della pagina; tutto il resto sta in
 | `arena.ts`                        | il tentativo: tempo, risposte, fine, salto e nuovo tentativo       |
 | `board.ts`                        | il campo di gioco: borsa, tempo, termine, risposta                 |
 | `verdict.ts`                      | l'esito: numeri, record personali e pulsanti                       |
+| `verdict-text.ts`                 | what the verdict says, as pure functions with unit tests           |
 | `record.ts`                       | l'esito salvato, senza pagina: test in `tests/duel-record.test.ts` |
 | `arena-markup.ts`, `ornaments.ts` | l'HTML dell'arena e le sue figure                                  |
 | `viewport.ts`                     | la carta sopra la tastiera di sistema dei telefoni                 |
