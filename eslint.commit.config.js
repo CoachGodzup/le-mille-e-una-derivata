@@ -3,7 +3,7 @@ import base from "./eslint.config.js";
 
 /**
  * The rules of the project plus the ban on unproven casts (`as T`). Only the
- * pre-commit hook and `npm run lint:casts` use it: CI runs `eslint.config.js`.
+ * pre-commit hook and `npm run lint:casts` use it (CI only warns with it).
  * The casts already accepted are counted, file by file, in
  * `.githooks/accepted-casts.json` (`docs/design/testing.md`, section "Types").
  */

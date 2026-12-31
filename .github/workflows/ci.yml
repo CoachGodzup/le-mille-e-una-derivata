@@ -34,6 +34,8 @@ jobs:
       - run: uv sync --project server
 
       - run: npm run lint
+      # A warning, not a failure: each branch can pass the hook and their merge still drift.
+      - run: npm run lint:casts || echo "::warning::Casts differ from .githooks/accepted-casts.json"
       - run: npm run build
       - run: npm run coverage:api
       - run: npm run coverage:unit

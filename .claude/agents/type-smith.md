@@ -11,7 +11,7 @@ Read `AGENTS.md` first, then the types in the area you were given and **every pl
 
 ## Scope
 
-- Work only on the files or the area you were asked about. With no area given, use the files changed since `origin/pre-release`: `git diff --name-only origin/pre-release -- '*.ts'`, plus the untracked ones.
+- Work only on the files or the area you were asked about. With no area given, use the files changed since the branch left `origin/pre-release`: `git diff --name-only --diff-filter=d --merge-base origin/pre-release -- '*.ts'`, plus the untracked ones.
 - Behaviour does not change. If a better type uncovers a bug, report it and fix it only if asked.
 - `server/` is off limits, even for a contract that looks wrong: report it.
 - Do not commit or push.
@@ -54,7 +54,7 @@ Read `AGENTS.md` first, then the types in the area you were given and **every pl
    npx vitest run
    ```
 
-   `lint:casts` is what the pre-commit hook enforces, and CI does not: `.githooks/accepted-casts.json` counts the casts accepted in each file, and one more is an error. After removing a cast run `npm run lint:casts:prune`. Run `npm run lint:casts:accept` only for a cast that rule 8 justifies: it accepts every new cast in the tree, so check the diff of that file and name each one in the report. To see the accepted casts of a file: `npx eslint --config eslint.commit.config.js <file>`.
+   `lint:casts` is what the pre-commit hook enforces, while CI only warns: `.githooks/accepted-casts.json` counts the casts accepted in each file, and one more is an error. After removing a cast run `npm run lint:casts:prune`. Run `npm run lint:casts:accept` only for a cast that rule 8 justifies: it accepts every new cast in the tree, so check the diff of that file and name each one in the report. To see the accepted casts of a file: `npx eslint --config eslint.commit.config.js <file>`.
 
 ## Report
 

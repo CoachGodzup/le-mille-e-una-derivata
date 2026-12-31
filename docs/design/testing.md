@@ -150,10 +150,14 @@ Decisions of 30 December 2026.
 - **The compiler and ESLint enforce the types, not a library.** The agent
   `.claude/agents/type-smith.md` designs them: unions instead of `string`, no
   impossible states, `unknown` at the borders, no unproven casts.
-- **The commit hook stops new casts, CI does not.** The hook runs ESLint with
+- **The commit hook stops new casts, CI only warns.** The hook runs ESLint with
   `eslint.commit.config.js`: the project's rules plus `no-unsafe-type-assertion`.
-  CI and `npm run lint` keep `eslint.config.js`, so an urgent commit made with
-  `--no-verify` is still published.
+  `npm run lint` keeps `eslint.config.js`, and CI runs `npm run lint:casts` as a
+  warning that never fails, so an urgent commit made with `--no-verify` is still
+  published. The warning is needed because two branches can each accept one cast
+  in the same file: git merges the two identical counts without a conflict.
+  The hook also stops a commit while `accepted-casts.json` has unstaged changes,
+  because ESLint reads it from disk.
 - **The 39 casts of that day are accepted**, counted file by file in
   `.githooks/accepted-casts.json`. One more in a file stops the commit. When a
   cast is removed, `npm run lint:casts:prune` lowers the count, and the hook
