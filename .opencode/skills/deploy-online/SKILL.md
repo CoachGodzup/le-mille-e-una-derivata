@@ -67,7 +67,7 @@ Actions.
 Riporta all'utente:
 
 - hash breve del commit e numero del run;
-- URL `https://coachgodzup.github.io/palazzo_derivate/`;
+- URL `https://coachgodzup.github.io/le-mille-e-una-derivata/`;
 - eventuali pagine fallite e il link ai log.
 
 Se il browser mostra la versione vecchia, è cache: suggerisci un refresh forzato

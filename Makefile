@@ -9,7 +9,7 @@
 .PHONY: help setup gioco statico fighter storybook stop test test-veloce copertura lint format build anteprima deploy online
 
 URL_LOCALE := http://localhost:5173/
-URL_ONLINE := https://coachgodzup.github.io/palazzo_derivate/
+URL_ONLINE := https://coachgodzup.github.io/le-mille-e-una-derivata/
 UV         := UV_PROJECT_ENVIRONMENT=.venv uv
 
 # `open` su macOS, `xdg-open` su Linux.

@@ -1,4 +1,4 @@
-<a href="https://coachgodzup.github.io/palazzo_derivate/?stanza=fontane">
+<a href="https://coachgodzup.github.io/le-mille-e-una-derivata/?stanza=fontane">
   <img src="docs/assets/header-fontane.png" width="549" height="118" alt="Il Cortile delle Fontane, il livello delle fontane del gioco, nella sua scena attiva">
 </a>
 
@@ -26,7 +26,7 @@
 
 ## Breve descrizione
 
-Un'escape room didattica in cui ogni derivata calcolata rimette in moto una stanza di un palazzo fermo nel tempo. **Gioca online:** https://coachgodzup.github.io/palazzo_derivate/
+Un'escape room didattica in cui ogni derivata calcolata rimette in moto una stanza di un palazzo fermo nel tempo. **Gioca online:** https://coachgodzup.github.io/le-mille-e-una-derivata/
 
 ## Descrizione del progetto
 

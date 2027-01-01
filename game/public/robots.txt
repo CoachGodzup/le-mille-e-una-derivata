@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://coachgodzup.github.io/palazzo_derivate/sitemap.xml
+Sitemap: https://coachgodzup.github.io/le-mille-e-una-derivata/sitemap.xml
