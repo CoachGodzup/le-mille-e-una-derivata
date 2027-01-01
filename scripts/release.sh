@@ -26,7 +26,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 REMOTE="${REMOTE:-origin}"
-PAGES_BASE="${PAGES_BASE:-https://coachgodzup.github.io/palazzo_derivate}"
+PAGES_BASE="${PAGES_BASE:-https://coachgodzup.github.io/le-mille-e-una-derivata}"
 VERSION_FILES=(package.json package-lock.json server/pyproject.toml server/uv.lock)
 
 die() {
