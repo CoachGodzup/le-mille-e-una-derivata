@@ -2,7 +2,15 @@
 
 Status: **implemented** on 27 December 2026.
 
-The game is a static single-page app published at `https://coachgodzup.github.io/palazzo_derivate/`. Search engines and generative answer engines mostly read the raw `game/index.html` and the files in `game/public/`, so those carry the canonical metadata. Nothing visible on the prologue cover changes.
+The game is a static single-page app published at `https://coachgodzup.github.io/le-mille-e-una-derivata/`. Search engines and generative answer engines mostly read the raw `game/index.html` and the files in `game/public/`, so those carry the canonical metadata. Nothing visible on the prologue cover changes.
+
+## Public address
+
+From v0.19.0 the address ends in `/le-mille-e-una-derivata/`, like the title of the game; before it was `/palazzo_derivate/`. It comes from the name of the GitHub repository, so the two change together:
+
+- rename the repository just before `scripts/release.sh publish`: the old address stops working at the rename, and GitHub Pages does not redirect it (GitHub redirects only the repository pages and git);
+- old links need redirect pages in a separate `coachgodzup.github.io` repository, under `palazzo_derivate/`. Do not create a new repository called `palazzo_derivate`: it would end GitHub's own redirect;
+- the `palazzo-derivate:` prefix of the `localStorage` keys stays. Saves belong to the host, which does not change, so players keep their progress; renaming the keys would lose it.
 
 ## Head metadata
 
@@ -56,7 +64,7 @@ The JSON-LD is static: it describes both languages through `inLanguage` and keep
 
 Vite copies them to the root of `dist/`:
 
-- `robots.txt`: allows everything and points to the sitemap. Crawlers read it only at the root of a host, so under `/palazzo_derivate/` it has no effect: the sitemap has to be submitted by hand, once indexing is on;
+- `robots.txt`: allows everything and points to the sitemap. Crawlers read it only at the root of a host, so under `/le-mille-e-una-derivata/` it has no effect: the sitemap has to be submitted by hand, once indexing is on;
 - `sitemap.xml`: the Italian root and `?lang=en`, with `xhtml:link` alternates and last-modified date (update it when publishing content);
 - `favicon.svg`: the code-drawn open book on the night purple of the loader;
 - `og-cover.jpg`: 1200×630 social card, Dulac's palace cover (`game/assets/prologue/copertina.webp`) with the title in IM Fell English and the game's fonts.
@@ -71,7 +79,7 @@ Every room in `content/campaign.json` has a 1200×630 card in `game/public/socia
 - every other chapter uses a screenshot of the lit room background, captured at 1200×630 from `?stanza=<slug>&anteprima` with every layer on and the interface hidden;
 - the card adds the brand, the room eyebrow from `campaign.json` (chapter number and hour, or secret room), the room name in IM Fell English and the tagline “Escape room sulle derivate · Nel browser, gratis”.
 
-The static share pages in `game/public/stanza/<slug>/index.html` give social crawlers, which do not execute JavaScript, the chapter title, the description from `meta.chapterTitle` / `meta.chapterDescription`, and the card image. They are `noindex, follow`, keep the root canonical, set `og:url` to their own address (crawlers follow it and must find the chapter tags again) and redirect to `../../?stanza=<slug>` with both `meta refresh` and `location.replace`, with a visible fallback link; the script keeps a `?lang=` query. To share a card on platforms that do not run JavaScript, share `/palazzo_derivate/stanza/<slug>/` rather than `/?stanza=<slug>`.
+The static share pages in `game/public/stanza/<slug>/index.html` give social crawlers, which do not execute JavaScript, the chapter title, the description from `meta.chapterTitle` / `meta.chapterDescription`, and the card image. They are `noindex, follow`, keep the root canonical, set `og:url` to their own address (crawlers follow it and must find the chapter tags again) and redirect to `../../?stanza=<slug>` with both `meta refresh` and `location.replace`, with a visible fallback link; the script keeps a `?lang=` query. To share a card on platforms that do not run JavaScript, share `/le-mille-e-una-derivata/stanza/<slug>/` rather than `/?stanza=<slug>`.
 
 When a chapter opens in the game, `game/social.ts` updates the live title, description and image tags (`meta.chapterTitle`, `meta.chapterDescription`, `meta.chapterImageAlt` in the catalogs) for crawlers that do execute the page. The English live tags use the localized chapter name and hour; the static share pages and cards are Italian.
 

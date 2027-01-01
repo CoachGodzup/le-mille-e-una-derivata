@@ -2,9 +2,11 @@
 
 What changed in each published version of the game, written for people who play
 or teach with it. Earlier versions are in the
-[GitHub Releases](https://github.com/CoachGodzup/palazzo_derivate/releases).
+[GitHub Releases](https://github.com/CoachGodzup/le-mille-e-una-derivata/releases).
 
 ## v0.19.0
+
+- The game has a new address, https://coachgodzup.github.io/le-mille-e-una-derivata/. Progress saved in the browser is kept.
 
 ## v0.18.0
 

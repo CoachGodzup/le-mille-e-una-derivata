@@ -13,7 +13,7 @@ import itCatalog from "../content/locales/it.json";
 const read = (path: string): string => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const exists = (path: string): boolean => existsSync(new URL(`../${path}`, import.meta.url));
 
-const SITE = "https://coachgodzup.github.io/palazzo_derivate/";
+const SITE = "https://coachgodzup.github.io/le-mille-e-una-derivata/";
 const EN_SITE = `${SITE}?lang=en`;
 const IMAGE = `${SITE}og-cover.jpg`;
 

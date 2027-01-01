@@ -7,7 +7,7 @@
 import { t } from "../shared/i18n";
 import type { Room } from "./types/campaign";
 
-const SITE = "https://coachgodzup.github.io/palazzo_derivate/";
+const SITE = "https://coachgodzup.github.io/le-mille-e-una-derivata/";
 
 function setMeta(selector: string, content: string): void {
   const element = document.querySelector<HTMLMetaElement>(selector);

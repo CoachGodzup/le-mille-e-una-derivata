@@ -9,7 +9,7 @@ Il prodotto si divide in due parti:
 | Il gioco         | `/`         | in sviluppo, descritto qui                                   |
 | Pannello docente | `/docente/` | da costruire, requisiti in `docs/design/teacher-sessions.md` |
 
-URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indirizzi `/demo-2/` e `/demo-3/` rimandano al gioco.
+URL pubblico: `https://coachgodzup.github.io/le-mille-e-una-derivata/`. I vecchi indirizzi `/demo-2/` e `/demo-3/` rimandano al gioco.
 
 ## Esperienza
 

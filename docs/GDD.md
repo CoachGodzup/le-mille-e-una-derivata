@@ -461,7 +461,7 @@ Nessun account studente e nessun dato personale nella versione attuale: tutto st
 - `make deploy` (da `main`, albero pulito) esegue `scripts/deploy-online.sh`: test, build, push, attesa del workflow e verifica delle pagine.
 - Ogni push su `main` attiva `.github/workflows/deploy-pages.yml`: costruisce `dist/` e `dist/fighter/`, poi pubblica su GitHub Pages.
 - Un workflow avviato a mano da un altro ramo pubblica il ramo in `/anteprima/` senza toccare il sito di `main`.
-- URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indirizzi `/demo-2/` e `/demo-3/` rimandano al gioco.
+- URL pubblico: `https://coachgodzup.github.io/le-mille-e-una-derivata/`. I vecchi indirizzi `/demo-2/` e `/demo-3/` rimandano al gioco.
 
 ### 8.4 Derivator e duello
 

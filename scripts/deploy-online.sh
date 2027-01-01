@@ -25,7 +25,7 @@ cd "$ROOT"
 
 REMOTE="${REMOTE:-origin}"
 BRANCH="${BRANCH:-main}"
-PAGES_BASE="${PAGES_BASE:-https://coachgodzup.github.io/palazzo_derivate}"
+PAGES_BASE="${PAGES_BASE:-https://coachgodzup.github.io/le-mille-e-una-derivata}"
 MESSAGE="chore: aggiorna il gioco online"
 CHECK_MODE="default"
 WAIT_DEPLOY=1
